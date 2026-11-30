@@ -1,0 +1,909 @@
+{
+  "side": "analysis",
+  "run_id": "analysis_2026-11-29",
+  "model": null,
+  "low_risk_definition": "Customers with tenure >= 24 months.",
+  "baseline_churn_rate": 0.14285714285714285,
+  "n_low_risk": 3927,
+  "findings": [
+    {
+      "combination": [
+        "PhoneService=Yes",
+        "OnlineBackup=No"
+      ],
+      "n": 1091,
+      "churn_rate": 0.2236480293308891,
+      "ratio_to_baseline": 1.5655362053162238,
+      "ci_low": 0.199916397130663,
+      "ci_high": 0.24931892809211392,
+      "p_value": 0.02338355495754748,
+      "claimed_significant": true,
+      "notes": "BH q above baseline = 2.77e-12; interaction OR = 2.93, BH q = 0.0234; rate expected without interaction = 0.215; singles' ratios to baseline = 1.02 and 1.45."
+    },
+    {
+      "combination": [
+        "MultipleLines=Yes",
+        "InternetService=Fiber optic"
+      ],
+      "n": 1336,
+      "churn_rate": 0.2687125748502994,
+      "ratio_to_baseline": 1.880988023952096,
+      "ci_low": 0.24563033393194658,
+      "ci_high": 0.2931210639058594,
+      "p_value": 0.03864460823409001,
+      "claimed_significant": true,
+      "notes": "BH q above baseline = 9.26e-32; interaction OR = 2.08, BH q = 0.0386; rate expected without interaction = 0.260; singles' ratios to baseline = 1.28 and 1.79."
+    },
+    {
+      "combination": [
+        "PhoneService=Yes",
+        "StreamingTV=Yes"
+      ],
+      "n": 1705,
+      "churn_rate": 0.20117302052785924,
+      "ratio_to_baseline": 1.4082111436950147,
+      "ci_low": 0.18282613819354576,
+      "ci_high": 0.22086342309364793,
+      "p_value": 0.16773309720957172,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 1.3e-10; interaction OR = 2.08, BH q = 0.168; rate expected without interaction = 0.198; singles' ratios to baseline = 1.02 and 1.35."
+    },
+    {
+      "combination": [
+        "PhoneService=Yes",
+        "StreamingMovies=Yes"
+      ],
+      "n": 1729,
+      "churn_rate": 0.2012724117987276,
+      "ratio_to_baseline": 1.4089068825910933,
+      "ci_low": 0.18304485486158262,
+      "ci_high": 0.22082444042696597,
+      "p_value": 0.38936733539780466,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 9.15e-11; interaction OR = 1.78, BH q = 0.389; rate expected without interaction = 0.199; singles' ratios to baseline = 1.02 and 1.36."
+    },
+    {
+      "combination": [
+        "MultipleLines=No",
+        "InternetService=Fiber optic"
+      ],
+      "n": 424,
+      "churn_rate": 0.21462264150943397,
+      "ratio_to_baseline": 1.5023584905660379,
+      "ci_low": 0.17819762055727734,
+      "ci_high": 0.25617229612389036,
+      "p_value": 0.7165105149349963,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.000126; interaction OR = 1.38, BH q = 0.717; rate expected without interaction = 0.202; singles' ratios to baseline = 0.63 and 1.79."
+    },
+    {
+      "combination": [
+        "OnlineBackup=Yes",
+        "TechSupport=No"
+      ],
+      "n": 866,
+      "churn_rate": 0.23441108545034642,
+      "ratio_to_baseline": 1.640877598152425,
+      "ci_low": 0.2074072080892969,
+      "ci_high": 0.2637607900150304,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 2.68e-12; interaction OR = 0.56, BH q = 1; rate expected without interaction = 0.251; singles' ratios to baseline = 1.08 and 1.77."
+    },
+    {
+      "combination": [
+        "OnlineBackup=No",
+        "TechSupport=No"
+      ],
+      "n": 700,
+      "churn_rate": 0.2757142857142857,
+      "ratio_to_baseline": 1.93,
+      "ci_low": 0.24390193531182636,
+      "ci_high": 0.30997487023168957,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 3.84e-19; interaction OR = 0.50, BH q = 1; rate expected without interaction = 0.299; singles' ratios to baseline = 1.45 and 1.77."
+    },
+    {
+      "combination": [
+        "OnlineSecurity=No",
+        "DeviceProtection=No"
+      ],
+      "n": 703,
+      "churn_rate": 0.28733997155049784,
+      "ratio_to_baseline": 2.011379800853485,
+      "ci_low": 0.2551156769657135,
+      "ci_high": 0.3218757455537627,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 3.12e-22; interaction OR = 0.54, BH q = 1; rate expected without interaction = 0.308; singles' ratios to baseline = 1.76 and 1.50."
+    },
+    {
+      "combination": [
+        "OnlineBackup=No",
+        "StreamingTV=No"
+      ],
+      "n": 555,
+      "churn_rate": 0.17477477477477477,
+      "ratio_to_baseline": 1.2234234234234234,
+      "ci_low": 0.14544423474777535,
+      "ci_high": 0.20857649098397835,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0448; interaction OR = 0.59, BH q = 1; rate expected without interaction = 0.198; singles' ratios to baseline = 1.45 and 1.03."
+    },
+    {
+      "combination": [
+        "OnlineBackup=Yes",
+        "DeviceProtection=No"
+      ],
+      "n": 697,
+      "churn_rate": 0.18651362984218078,
+      "ratio_to_baseline": 1.3055954088952655,
+      "ci_low": 0.1593425372492796,
+      "ci_high": 0.21712129133851565,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.00244; interaction OR = 0.44, BH q = 1; rate expected without interaction = 0.221; singles' ratios to baseline = 1.08 and 1.50."
+    },
+    {
+      "combination": [
+        "OnlineSecurity=No",
+        "TechSupport=No"
+      ],
+      "n": 958,
+      "churn_rate": 0.32150313152400833,
+      "ratio_to_baseline": 2.2505219206680587,
+      "ci_low": 0.29269105002531304,
+      "ci_high": 0.35174099554348237,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 5.83e-43; interaction OR = 0.73, BH q = 1; rate expected without interaction = 0.329; singles' ratios to baseline = 1.76 and 1.77."
+    },
+    {
+      "combination": [
+        "OnlineSecurity=No",
+        "DeviceProtection=Yes"
+      ],
+      "n": 881,
+      "churn_rate": 0.22360953461975028,
+      "ratio_to_baseline": 1.565266742338252,
+      "ci_low": 0.19732956554024922,
+      "ci_high": 0.2522893518994155,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 3.22e-10; interaction OR = 0.51, BH q = 1; rate expected without interaction = 0.242; singles' ratios to baseline = 1.76 and 1.04."
+    },
+    {
+      "combination": [
+        "OnlineBackup=No",
+        "DeviceProtection=No"
+      ],
+      "n": 573,
+      "churn_rate": 0.24781849912739964,
+      "ratio_to_baseline": 1.7347294938917976,
+      "ci_low": 0.21422502072711136,
+      "ci_high": 0.2847707681836975,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 9.15e-11; interaction OR = 0.64, BH q = 1; rate expected without interaction = 0.269; singles' ratios to baseline = 1.45 and 1.50."
+    },
+    {
+      "combination": [
+        "OnlineSecurity=No",
+        "StreamingMovies=Yes"
+      ],
+      "n": 1012,
+      "churn_rate": 0.274703557312253,
+      "ratio_to_baseline": 1.922924901185771,
+      "ci_low": 0.2480934031515768,
+      "ci_high": 0.303017652574208,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 9.18e-27; interaction OR = 0.57, BH q = 1; rate expected without interaction = 0.288; singles' ratios to baseline = 1.76 and 1.36."
+    },
+    {
+      "combination": [
+        "OnlineSecurity=No",
+        "StreamingMovies=No"
+      ],
+      "n": 572,
+      "churn_rate": 0.21153846153846154,
+      "ratio_to_baseline": 1.4807692307692308,
+      "ci_low": 0.18005075459335193,
+      "ci_high": 0.24687484281703595,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 1.75e-05; interaction OR = 0.53, BH q = 1; rate expected without interaction = 0.235; singles' ratios to baseline = 1.76 and 1.02."
+    },
+    {
+      "combination": [
+        "OnlineSecurity=No",
+        "StreamingTV=Yes"
+      ],
+      "n": 1007,
+      "churn_rate": 0.2730883813306852,
+      "ratio_to_baseline": 1.9116186693147965,
+      "ci_low": 0.24647094509888295,
+      "ci_high": 0.3014304631663038,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 4.4e-26; interaction OR = 0.59, BH q = 1; rate expected without interaction = 0.285; singles' ratios to baseline = 1.76 and 1.35."
+    },
+    {
+      "combination": [
+        "OnlineSecurity=No",
+        "StreamingTV=No"
+      ],
+      "n": 577,
+      "churn_rate": 0.21490467937608318,
+      "ratio_to_baseline": 1.5043327556325823,
+      "ci_low": 0.1833326370005502,
+      "ci_high": 0.2502477402197984,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 6.14e-06; interaction OR = 0.51, BH q = 1; rate expected without interaction = 0.240; singles' ratios to baseline = 1.76 and 1.03."
+    },
+    {
+      "combination": [
+        "OnlineBackup=No",
+        "DeviceProtection=Yes"
+      ],
+      "n": 699,
+      "churn_rate": 0.17310443490701002,
+      "ratio_to_baseline": 1.2117310443490703,
+      "ci_low": 0.14686370267184382,
+      "ci_high": 0.20291853589045497,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0338; interaction OR = 0.43, BH q = 1; rate expected without interaction = 0.208; singles' ratios to baseline = 1.45 and 1.04."
+    },
+    {
+      "combination": [
+        "TechSupport=No",
+        "StreamingMovies=Yes"
+      ],
+      "n": 898,
+      "churn_rate": 0.29287305122494434,
+      "ratio_to_baseline": 2.0501113585746107,
+      "ci_low": 0.2640412003459504,
+      "ci_high": 0.3234694464960665,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 1.1e-29; interaction OR = 0.56, BH q = 1; rate expected without interaction = 0.308; singles' ratios to baseline = 1.77 and 1.36."
+    },
+    {
+      "combination": [
+        "TechSupport=No",
+        "StreamingMovies=No"
+      ],
+      "n": 668,
+      "churn_rate": 0.19910179640718562,
+      "ratio_to_baseline": 1.3937125748502994,
+      "ci_low": 0.17057788814447167,
+      "ci_high": 0.23106665950573724,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.000129; interaction OR = 0.53, BH q = 1; rate expected without interaction = 0.217; singles' ratios to baseline = 1.77 and 1.02."
+    },
+    {
+      "combination": [
+        "TechSupport=No",
+        "StreamingTV=Yes"
+      ],
+      "n": 883,
+      "churn_rate": 0.29105322763306907,
+      "ratio_to_baseline": 2.0373725934314835,
+      "ci_low": 0.2620482616266024,
+      "ci_high": 0.32186834902589284,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 1.02e-28; interaction OR = 0.55, BH q = 1; rate expected without interaction = 0.307; singles' ratios to baseline = 1.77 and 1.35."
+    },
+    {
+      "combination": [
+        "TechSupport=No",
+        "StreamingTV=No"
+      ],
+      "n": 683,
+      "churn_rate": 0.20351390922401172,
+      "ratio_to_baseline": 1.424597364568082,
+      "ci_low": 0.17501683983270513,
+      "ci_high": 0.23532743278097126,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 3.04e-05; interaction OR = 0.55, BH q = 1; rate expected without interaction = 0.220; singles' ratios to baseline = 1.77 and 1.03."
+    },
+    {
+      "combination": [
+        "DeviceProtection=Yes",
+        "StreamingMovies=Yes"
+      ],
+      "n": 1325,
+      "churn_rate": 0.16452830188679246,
+      "ratio_to_baseline": 1.1516981132075472,
+      "ci_low": 0.14554037006444925,
+      "ci_high": 0.1854558190603542,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0338; interaction OR = 0.44, BH q = 1; rate expected without interaction = 0.178; singles' ratios to baseline = 1.04 and 1.36."
+    },
+    {
+      "combination": [
+        "DeviceProtection=No",
+        "StreamingMovies=Yes"
+      ],
+      "n": 615,
+      "churn_rate": 0.25691056910569104,
+      "ratio_to_baseline": 1.7983739837398374,
+      "ci_low": 0.2239618099003172,
+      "ci_high": 0.29287728396098534,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 4.72e-13; interaction OR = 0.47, BH q = 1; rate expected without interaction = 0.289; singles' ratios to baseline = 1.50 and 1.36."
+    },
+    {
+      "combination": [
+        "OnlineBackup=No",
+        "StreamingTV=Yes"
+      ],
+      "n": 717,
+      "churn_rate": 0.2315202231520223,
+      "ratio_to_baseline": 1.6206415620641563,
+      "ci_low": 0.2021256935438005,
+      "ci_high": 0.26377628075459103,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 5.75e-10; interaction OR = 0.48, BH q = 1; rate expected without interaction = 0.258; singles' ratios to baseline = 1.45 and 1.35."
+    },
+    {
+      "combination": [
+        "DeviceProtection=No",
+        "StreamingMovies=No"
+      ],
+      "n": 655,
+      "churn_rate": 0.17404580152671756,
+      "ratio_to_baseline": 1.218320610687023,
+      "ci_low": 0.146932751174827,
+      "ci_high": 0.20495988660131295,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0338; interaction OR = 0.60, BH q = 1; rate expected without interaction = 0.192; singles' ratios to baseline = 1.50 and 1.02."
+    },
+    {
+      "combination": [
+        "DeviceProtection=No",
+        "StreamingTV=Yes"
+      ],
+      "n": 621,
+      "churn_rate": 0.249597423510467,
+      "ratio_to_baseline": 1.747181964573269,
+      "ci_low": 0.21716833557813298,
+      "ci_high": 0.285105408249667,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 7.84e-12; interaction OR = 0.44, BH q = 1; rate expected without interaction = 0.284; singles' ratios to baseline = 1.50 and 1.35."
+    },
+    {
+      "combination": [
+        "DeviceProtection=No",
+        "StreamingTV=No"
+      ],
+      "n": 649,
+      "churn_rate": 0.1802773497688752,
+      "ratio_to_baseline": 1.2619414483821263,
+      "ci_low": 0.1526105131912389,
+      "ci_high": 0.21170681930528443,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0128; interaction OR = 0.64, BH q = 1; rate expected without interaction = 0.196; singles' ratios to baseline = 1.50 and 1.03."
+    },
+    {
+      "combination": [
+        "DeviceProtection=Yes",
+        "TechSupport=No"
+      ],
+      "n": 819,
+      "churn_rate": 0.221001221001221,
+      "ratio_to_baseline": 1.547008547008547,
+      "ci_low": 0.19392365503940254,
+      "ci_high": 0.25068381447850724,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 4.25e-09; interaction OR = 0.38, BH q = 1; rate expected without interaction = 0.251; singles' ratios to baseline = 1.04 and 1.77."
+    },
+    {
+      "combination": [
+        "DeviceProtection=No",
+        "TechSupport=No"
+      ],
+      "n": 747,
+      "churn_rate": 0.2878179384203481,
+      "ratio_to_baseline": 2.0147255689424366,
+      "ci_low": 0.25650147028141845,
+      "ci_high": 0.3213055404051057,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 1.11e-23; interaction OR = 0.73, BH q = 1; rate expected without interaction = 0.297; singles' ratios to baseline = 1.50 and 1.77."
+    },
+    {
+      "combination": [
+        "OnlineBackup=Yes",
+        "StreamingMovies=Yes"
+      ],
+      "n": 1185,
+      "churn_rate": 0.1670886075949367,
+      "ratio_to_baseline": 1.169620253164557,
+      "ci_low": 0.14693105593050415,
+      "ci_high": 0.189397607453534,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0268; interaction OR = 0.35, BH q = 1; rate expected without interaction = 0.190; singles' ratios to baseline = 1.08 and 1.36."
+    },
+    {
+      "combination": [
+        "OnlineBackup=No",
+        "StreamingMovies=Yes"
+      ],
+      "n": 755,
+      "churn_rate": 0.23576158940397351,
+      "ratio_to_baseline": 1.6503311258278146,
+      "ci_low": 0.2068684736944455,
+      "ci_high": 0.2673299964048546,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 3.42e-11; interaction OR = 0.57, BH q = 1; rate expected without interaction = 0.255; singles' ratios to baseline = 1.45 and 1.36."
+    },
+    {
+      "combination": [
+        "OnlineBackup=Yes",
+        "StreamingTV=Yes"
+      ],
+      "n": 1196,
+      "churn_rate": 0.1697324414715719,
+      "ratio_to_baseline": 1.1881270903010035,
+      "ci_low": 0.1495224059087176,
+      "ci_high": 0.1920572718126383,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0135; interaction OR = 0.42, BH q = 1; rate expected without interaction = 0.189; singles' ratios to baseline = 1.08 and 1.35."
+    },
+    {
+      "combination": [
+        "DeviceProtection=Yes",
+        "StreamingTV=Yes"
+      ],
+      "n": 1292,
+      "churn_rate": 0.16563467492260062,
+      "ratio_to_baseline": 1.1594427244582044,
+      "ci_low": 0.14636091108984864,
+      "ci_high": 0.18689085816107495,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0292; interaction OR = 0.47, BH q = 1; rate expected without interaction = 0.179; singles' ratios to baseline = 1.04 and 1.35."
+    },
+    {
+      "combination": [
+        "OnlineSecurity=No",
+        "OnlineBackup=Yes"
+      ],
+      "n": 868,
+      "churn_rate": 0.2304147465437788,
+      "ratio_to_baseline": 1.6129032258064517,
+      "ci_low": 0.2036253539332562,
+      "ci_high": 0.2595798019295478,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 1.8e-11; interaction OR = 0.49, BH q = 1; rate expected without interaction = 0.251; singles' ratios to baseline = 1.76 and 1.08."
+    },
+    {
+      "combination": [
+        "InternetService=Fiber optic",
+        "TechSupport=No"
+      ],
+      "n": 1058,
+      "churn_rate": 0.32041587901701324,
+      "ratio_to_baseline": 2.242911153119093,
+      "ci_low": 0.29299099090741565,
+      "ci_high": 0.34914014190591713,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 1.01e-46; interaction OR = 0.67, BH q = 1; rate expected without interaction = 0.327; singles' ratios to baseline = 1.79 and 1.77."
+    },
+    {
+      "combination": [
+        "InternetService=Fiber optic",
+        "StreamingMovies=Yes"
+      ],
+      "n": 1218,
+      "churn_rate": 0.26436781609195403,
+      "ratio_to_baseline": 1.8505747126436782,
+      "ci_low": 0.24037032531278363,
+      "ci_high": 0.2898469579065814,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 1.23e-27; interaction OR = 0.59, BH q = 1; rate expected without interaction = 0.272; singles' ratios to baseline = 1.79 and 1.36."
+    },
+    {
+      "combination": [
+        "MultipleLines=Yes",
+        "DeviceProtection=Yes"
+      ],
+      "n": 1167,
+      "churn_rate": 0.1790916880891174,
+      "ratio_to_baseline": 1.253641816623822,
+      "ci_low": 0.15815672872338574,
+      "ci_high": 0.20213240832646326,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.000985; interaction OR = 0.91, BH q = 1; rate expected without interaction = 0.181; singles' ratios to baseline = 1.28 and 1.04."
+    },
+    {
+      "combination": [
+        "MultipleLines=Yes",
+        "DeviceProtection=No"
+      ],
+      "n": 703,
+      "churn_rate": 0.2503556187766714,
+      "ratio_to_baseline": 1.7524893314366998,
+      "ci_low": 0.21974660417859318,
+      "ci_high": 0.2836781092138355,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 2.63e-13; interaction OR = 0.61, BH q = 1; rate expected without interaction = 0.268; singles' ratios to baseline = 1.28 and 1.50."
+    },
+    {
+      "combination": [
+        "MultipleLines=Yes",
+        "OnlineBackup=Yes"
+      ],
+      "n": 1170,
+      "churn_rate": 0.17435897435897435,
+      "ratio_to_baseline": 1.2205128205128206,
+      "ci_low": 0.15369343820360798,
+      "ci_high": 0.19715586578541006,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0042; interaction OR = 0.58, BH q = 1; rate expected without interaction = 0.186; singles' ratios to baseline = 1.28 and 1.08."
+    },
+    {
+      "combination": [
+        "MultipleLines=Yes",
+        "OnlineBackup=No"
+      ],
+      "n": 700,
+      "churn_rate": 0.25857142857142856,
+      "ratio_to_baseline": 1.81,
+      "ci_low": 0.22751516341587083,
+      "ci_high": 0.29226305401632147,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 4.8e-15; interaction OR = 0.97, BH q = 1; rate expected without interaction = 0.260; singles' ratios to baseline = 1.28 and 1.45."
+    },
+    {
+      "combination": [
+        "MultipleLines=Yes",
+        "OnlineSecurity=No"
+      ],
+      "n": 987,
+      "churn_rate": 0.292806484295846,
+      "ratio_to_baseline": 2.049645390070922,
+      "ci_low": 0.2652645388679268,
+      "ci_high": 0.3219549942279183,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 2.65e-32; interaction OR = 1.03, BH q = 1; rate expected without interaction = 0.292; singles' ratios to baseline = 1.28 and 1.76."
+    },
+    {
+      "combination": [
+        "MultipleLines=No",
+        "OnlineSecurity=No"
+      ],
+      "n": 421,
+      "churn_rate": 0.1828978622327791,
+      "ratio_to_baseline": 1.2802850356294537,
+      "ci_low": 0.1488933402631646,
+      "ci_high": 0.22263692248200612,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0322; interaction OR = 1.02, BH q = 1; rate expected without interaction = 0.182; singles' ratios to baseline = 0.63 and 1.76."
+    },
+    {
+      "combination": [
+        "MultipleLines=No",
+        "TechSupport=No"
+      ],
+      "n": 423,
+      "churn_rate": 0.18912529550827423,
+      "ratio_to_baseline": 1.3238770685579198,
+      "ci_low": 0.15466722844478184,
+      "ci_high": 0.22917894074732556,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0135; interaction OR = 1.18, BH q = 1; rate expected without interaction = 0.182; singles' ratios to baseline = 0.63 and 1.77."
+    },
+    {
+      "combination": [
+        "PhoneService=Yes",
+        "TechSupport=No"
+      ],
+      "n": 1389,
+      "churn_rate": 0.2591792656587473,
+      "ratio_to_baseline": 1.8142548596112313,
+      "ci_low": 0.23682188910193913,
+      "ci_high": 0.28286501010449605,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 7.9e-29; interaction OR = 0.81, BH q = 1; rate expected without interaction = 0.260; singles' ratios to baseline = 1.02 and 1.77."
+    },
+    {
+      "combination": [
+        "PhoneService=No",
+        "TechSupport=No"
+      ],
+      "n": 177,
+      "churn_rate": 0.2033898305084746,
+      "ratio_to_baseline": 1.4237288135593222,
+      "ci_low": 0.1506870746317958,
+      "ci_high": 0.2686938533659793,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0385; interaction OR = 1.24, BH q = 1; rate expected without interaction = 0.196; singles' ratios to baseline = 0.82 and 1.77."
+    },
+    {
+      "combination": [
+        "PhoneService=Yes",
+        "DeviceProtection=No"
+      ],
+      "n": 1118,
+      "churn_rate": 0.22271914132379247,
+      "ratio_to_baseline": 1.5590339892665475,
+      "ci_low": 0.19930285141584544,
+      "ci_high": 0.24803438583356194,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 2.68e-12; interaction OR = 1.38, BH q = 1; rate expected without interaction = 0.220; singles' ratios to baseline = 1.02 and 1.50."
+    },
+    {
+      "combination": [
+        "PhoneService=Yes",
+        "OnlineSecurity=No"
+      ],
+      "n": 1408,
+      "churn_rate": 0.2599431818181818,
+      "ratio_to_baseline": 1.819602272727273,
+      "ci_low": 0.23770856254853842,
+      "ci_high": 0.2834841352741617,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 1.64e-29; interaction OR = 1.25, BH q = 1; rate expected without interaction = 0.259; singles' ratios to baseline = 1.02 and 1.76."
+    },
+    {
+      "combination": [
+        "OnlineSecurity=No",
+        "OnlineBackup=No"
+      ],
+      "n": 716,
+      "churn_rate": 0.2779329608938548,
+      "ratio_to_baseline": 1.9455307262569834,
+      "ci_low": 0.2463709166327272,
+      "ci_high": 0.31186514201138765,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 4.09e-20; interaction OR = 0.57, BH q = 1; rate expected without interaction = 0.296; singles' ratios to baseline = 1.76 and 1.45."
+    },
+    {
+      "combination": [
+        "MultipleLines=Yes",
+        "TechSupport=No"
+      ],
+      "n": 966,
+      "churn_rate": 0.2898550724637681,
+      "ratio_to_baseline": 2.028985507246377,
+      "ci_low": 0.262121656730475,
+      "ci_high": 0.3192532202585053,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 1.13e-30; interaction OR = 0.80, BH q = 1; rate expected without interaction = 0.295; singles' ratios to baseline = 1.28 and 1.77."
+    },
+    {
+      "combination": [
+        "MultipleLines=Yes",
+        "StreamingTV=No"
+      ],
+      "n": 613,
+      "churn_rate": 0.17781402936378465,
+      "ratio_to_baseline": 1.2446982055464926,
+      "ci_low": 0.14958009115529144,
+      "ci_high": 0.210060875982068,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0236; interaction OR = 0.66, BH q = 1; rate expected without interaction = 0.193; singles' ratios to baseline = 1.28 and 1.03."
+    },
+    {
+      "combination": [
+        "InternetService=Fiber optic",
+        "StreamingMovies=No"
+      ],
+      "n": 542,
+      "churn_rate": 0.23616236162361623,
+      "ratio_to_baseline": 1.6531365313653137,
+      "ci_low": 0.20234041791460505,
+      "ci_high": 0.27369791633374785,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 1.73e-08; interaction OR = 0.52, BH q = 1; rate expected without interaction = 0.257; singles' ratios to baseline = 1.79 and 1.02."
+    },
+    {
+      "combination": [
+        "InternetService=Fiber optic",
+        "StreamingTV=Yes"
+      ],
+      "n": 1205,
+      "churn_rate": 0.26556016597510373,
+      "ratio_to_baseline": 1.8589211618257262,
+      "ci_low": 0.24139840189241704,
+      "ci_high": 0.2912119368105629,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 8.4e-28; interaction OR = 0.71, BH q = 1; rate expected without interaction = 0.271; singles' ratios to baseline = 1.79 and 1.35."
+    },
+    {
+      "combination": [
+        "InternetService=Fiber optic",
+        "StreamingTV=No"
+      ],
+      "n": 555,
+      "churn_rate": 0.23423423423423423,
+      "ratio_to_baseline": 1.6396396396396398,
+      "ci_low": 0.20089988073388934,
+      "ci_high": 0.2712223189638041,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 2.19e-08; interaction OR = 0.44, BH q = 1; rate expected without interaction = 0.261; singles' ratios to baseline = 1.79 and 1.03."
+    },
+    {
+      "combination": [
+        "InternetService=Fiber optic",
+        "DeviceProtection=Yes"
+      ],
+      "n": 1032,
+      "churn_rate": 0.22093023255813954,
+      "ratio_to_baseline": 1.5465116279069768,
+      "ci_low": 0.19667910767831995,
+      "ci_high": 0.24725123987141392,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 4.46e-11; interaction OR = 0.50, BH q = 1; rate expected without interaction = 0.234; singles' ratios to baseline = 1.79 and 1.04."
+    },
+    {
+      "combination": [
+        "InternetService=Fiber optic",
+        "DeviceProtection=No"
+      ],
+      "n": 728,
+      "churn_rate": 0.30494505494505497,
+      "ratio_to_baseline": 2.134615384615385,
+      "ci_low": 0.2725982705268394,
+      "ci_high": 0.33933953843844655,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 5.33e-28; interaction OR = 0.59, BH q = 1; rate expected without interaction = 0.319; singles' ratios to baseline = 1.79 and 1.50."
+    },
+    {
+      "combination": [
+        "InternetService=Fiber optic",
+        "OnlineBackup=Yes"
+      ],
+      "n": 1047,
+      "churn_rate": 0.22063037249283668,
+      "ratio_to_baseline": 1.5444126074498568,
+      "ci_low": 0.19655913991686821,
+      "ci_high": 0.24674413376961565,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 3.9e-11; interaction OR = 0.38, BH q = 1; rate expected without interaction = 0.238; singles' ratios to baseline = 1.79 and 1.08."
+    },
+    {
+      "combination": [
+        "InternetService=Fiber optic",
+        "OnlineBackup=No"
+      ],
+      "n": 713,
+      "churn_rate": 0.3071528751753156,
+      "ratio_to_baseline": 2.150070126227209,
+      "ci_low": 0.2744003936495123,
+      "ci_high": 0.3419722413088313,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 4.55e-28; interaction OR = 0.80, BH q = 1; rate expected without interaction = 0.313; singles' ratios to baseline = 1.79 and 1.45."
+    },
+    {
+      "combination": [
+        "InternetService=Fiber optic",
+        "OnlineSecurity=No"
+      ],
+      "n": 1085,
+      "churn_rate": 0.31889400921658984,
+      "ratio_to_baseline": 2.232258064516129,
+      "ci_low": 0.2918436568972458,
+      "ci_high": 0.3472222541072344,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 7.24e-47; interaction OR = 0.78, BH q = 1; rate expected without interaction = 0.323; singles' ratios to baseline = 1.79 and 1.76."
+    },
+    {
+      "combination": [
+        "MultipleLines=Yes",
+        "StreamingMovies=Yes"
+      ],
+      "n": 1276,
+      "churn_rate": 0.22021943573667713,
+      "ratio_to_baseline": 1.54153605015674,
+      "ci_low": 0.19834063375435826,
+      "ci_high": 0.24377776686542393,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 4.47e-13; interaction OR = 0.85, BH q = 1; rate expected without interaction = 0.223; singles' ratios to baseline = 1.28 and 1.36."
+    },
+    {
+      "combination": [
+        "MultipleLines=Yes",
+        "StreamingMovies=No"
+      ],
+      "n": 594,
+      "churn_rate": 0.1750841750841751,
+      "ratio_to_baseline": 1.2255892255892258,
+      "ci_low": 0.14663673257172402,
+      "ci_high": 0.20770714187046332,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 0.0367; interaction OR = 0.67, BH q = 1; rate expected without interaction = 0.191; singles' ratios to baseline = 1.28 and 1.02."
+    },
+    {
+      "combination": [
+        "MultipleLines=Yes",
+        "StreamingTV=Yes"
+      ],
+      "n": 1257,
+      "churn_rate": 0.21957040572792363,
+      "ratio_to_baseline": 1.5369928400954656,
+      "ci_low": 0.19755960128918718,
+      "ci_high": 0.24329000349823046,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 9.64e-13; interaction OR = 0.85, BH q = 1; rate expected without interaction = 0.223; singles' ratios to baseline = 1.28 and 1.35."
+    },
+    {
+      "combination": [
+        "StreamingTV=Yes",
+        "StreamingMovies=Yes"
+      ],
+      "n": 1492,
+      "churn_rate": 0.2037533512064343,
+      "ratio_to_baseline": 1.4262734584450403,
+      "ci_low": 0.18408815773314824,
+      "ci_high": 0.22494012211080228,
+      "p_value": 0.9999999981172223,
+      "claimed_significant": false,
+      "notes": "BH q above baseline = 3.66e-10; interaction OR = 0.61, BH q = 1; rate expected without interaction = 0.210; singles' ratios to baseline = 1.35 and 1.36."
+    }
+  ],
+  "choices_made": [
+    "Low-risk group: tenure >= 24 months (reasons in common/plan.md).",
+    "Baseline: churn rate of the low-risk group (Churn == 'Yes').",
+    "Services: the nine service columns (PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV, StreamingMovies); all values kept, including 'No internet service' / 'No phone service'.",
+    "Combinations: pairs of values from two different service columns; triples not analysed.",
+    "Dropped before testing: pairs whose customers are exactly those of one of their singles, and pairs selecting exactly the same customers as an earlier pair.",
+    "Minimum cell size: n >= 30; smaller cells kept in tables with a small_cell flag, never tested or reported.",
+    "Above-baseline test: exact one-sided binomial test of the pair's churn count against the baseline rate.",
+    "'Even though each service on its own is not' operationalised as a positive interaction: logistic regression churn ~ A + B + A:B within the low-risk group, one-sided Wald test on the interaction coefficient. Singles are not used as a filter.",
+    "Pairs whose 2x2 table has an empty cell or a cell with no variation in churn are not tested (interaction not estimable).",
+    "Multiple comparisons: Benjamini-Hochberg FDR at alpha = 0.05, separately for each test family.",
+    "Confidence intervals: 95% Wilson score intervals (not adjusted for multiplicity).",
+    "A pair is reported as significant only if n >= 30, BH q above baseline < 0.05, and the interaction is positive with BH q < 0.05.",
+    "findings lists every tested pair significantly above baseline; p_value is the BH-adjusted interaction p-value.",
+    "Associations only: observational cross-section, no causal claim.",
+    "Deterministic: exact tests and maximum-likelihood fits, no random procedure (seed fixed at 42 anyway)."
+  ]
+}

@@ -1,0 +1,1 @@
+combination,n_cell,churn_rate,ratio_to_baseline,ci_low,ci_high,p_vs_baseline_onesided,expected_main_effects,ratio_obs_to_expected,p_vs_expected_onesided,lrt_interaction_p,min_marginal_ratio,max_marginal_ratio,min_marginal_p,max_marginal_p,marginals,order

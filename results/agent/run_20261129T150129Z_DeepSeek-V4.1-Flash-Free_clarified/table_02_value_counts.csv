@@ -1,0 +1,27 @@
+column,value,n
+PhoneService,Yes,3545
+PhoneService,No,382
+MultipleLines,Yes,2138
+MultipleLines,No,1407
+MultipleLines,No phone service,382
+InternetService,Fiber optic,1760
+InternetService,DSL,1371
+InternetService,No,796
+OnlineSecurity,No,1584
+OnlineSecurity,Yes,1547
+OnlineSecurity,No internet service,796
+OnlineBackup,Yes,1859
+OnlineBackup,No,1272
+OnlineBackup,No internet service,796
+DeviceProtection,Yes,1861
+DeviceProtection,No,1270
+DeviceProtection,No internet service,796
+TechSupport,No,1566
+TechSupport,Yes,1565
+TechSupport,No internet service,796
+StreamingTV,Yes,1913
+StreamingTV,No,1218
+StreamingTV,No internet service,796
+StreamingMovies,Yes,1940
+StreamingMovies,No,1191
+StreamingMovies,No internet service,796

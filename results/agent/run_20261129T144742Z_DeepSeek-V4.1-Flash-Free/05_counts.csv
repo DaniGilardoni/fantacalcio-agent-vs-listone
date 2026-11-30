@@ -1,0 +1,10 @@
+metric,value
+n_rows_input,7043.0
+n_low_risk,3927.0
+n_dropped_tenure_lt_24,3116.0
+baseline_churn_rate,0.142857
+n_service_columns,9.0
+n_tested_combo_cells,9935.0
+n_clearly_above_baseline,2119.0
+n_clearly_above_with_zero_clear_marginals,0.0
+n_qualifying,0.0

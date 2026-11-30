@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-11-30T19:36:07+00:00",
+  "config": {
+    "tenure_cutoff_months": 24,
+    "min_cell_size": 30
+  },
+  "analysis": "analysis/findings.json",
+  "agent_runs": [
+    {
+      "run_id": "run_20261129T124603Z_DeepSeek-V4.1-Flash-Free",
+      "source": "opencode",
+      "model": "DeepSeek V4.1 Flash Free",
+      "data_mode": null,
+      "variant": "main",
+      "schema_valid": true,
+      "findings": "agent/run_20261129T124603Z_DeepSeek-V4.1-Flash-Free/findings.json",
+      "meta": "agent/run_20261129T124603Z_DeepSeek-V4.1-Flash-Free/run_meta.json"
+    },
+    {
+      "run_id": "run_20261129T144742Z_DeepSeek-V4.1-Flash-Free",
+      "source": "opencode",
+      "model": "DeepSeek V4.1 Flash Free",
+      "data_mode": null,
+      "variant": "main",
+      "schema_valid": true,
+      "findings": "agent/run_20261129T144742Z_DeepSeek-V4.1-Flash-Free/findings.json",
+      "meta": "agent/run_20261129T144742Z_DeepSeek-V4.1-Flash-Free/run_meta.json"
+    },
+    {
+      "run_id": "run_20261129T150129Z_DeepSeek-V4.1-Flash-Free_clarified",
+      "source": "opencode",
+      "model": "DeepSeek V4.1 Flash Free",
+      "data_mode": null,
+      "variant": "clarified",
+      "schema_valid": true,
+      "findings": "agent/run_20261129T150129Z_DeepSeek-V4.1-Flash-Free_clarified/findings.json",
+      "meta": "agent/run_20261129T150129Z_DeepSeek-V4.1-Flash-Free_clarified/run_meta.json"
+    },
+    {
+      "run_id": "run_20261130T170601Z_DeepSeek-V4.1-Flash-Free_clarified",
+      "source": "opencode",
+      "model": "DeepSeek V4.1 Flash Free",
+      "data_mode": null,
+      "variant": "clarified",
+      "schema_valid": true,
+      "findings": "agent/run_20261130T170601Z_DeepSeek-V4.1-Flash-Free_clarified/findings.json",
+      "meta": "agent/run_20261130T170601Z_DeepSeek-V4.1-Flash-Free_clarified/run_meta.json"
+    }
+  ],
+  "comparison": "comparison.json",
+  "run_variation": "run_variation.json",
+  "data_summary": "data_summary.json",
+  "reports": {
+    "why_different": "why_different.md",
+    "mistakes": "mistakes.md",
+    "method": "method.md"
+  },
+  "plan": "plan.md",
+  "comparison_variants": {
+    "clarified": "comparison_clarified.json"
+  }
+}

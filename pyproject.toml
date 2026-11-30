@@ -1,0 +1,18 @@
+[project]
+name = "churn-project"
+version = "0.1.0"
+description = "20595 Business Analytics individual project: churn diagnosis, AI agent vs my own analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "statsmodels>=0.14",
+    "matplotlib>=3.8",
+    "scikit-learn>=1.4",
+    "huggingface_hub>=0.24",
+    "jsonschema>=4.21",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[tool.uv]
+package = false

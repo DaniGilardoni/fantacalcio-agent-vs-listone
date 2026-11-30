@@ -1,0 +1,4 @@
+step,n
+all rows,7043
+tenure>=24 (low-risk),3927
+dropped tenure<24,3116

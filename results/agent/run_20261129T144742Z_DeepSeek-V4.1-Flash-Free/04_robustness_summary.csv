@@ -1,0 +1,6 @@
+scenario,tested,qualifying
+"A add-on only, two-sided, BH",255,0
+"C all services, one-sided, BH",3256,0
+"D all services, two-sided, no BH",3256,0
+"E all services, loose marginal, BH",3256,0
+"B internet users add-ons, two-sided, BH",220,0

@@ -1,0 +1,3 @@
+combination_key,combination,agent_runs_total,runs_reporting,runs_flagged,share_flagged,churn_rate_mean,churn_rate_sd,churn_rate_min,churn_rate_max,n_min,n_max
+internetservice=fiber optic & multiplelines=yes,MultipleLines=Yes & InternetService=Fiber optic,2,1,0,0.0,0.268713,,0.268713,0.268713,1336,1336
+onlinebackup=no & phoneservice=yes,PhoneService=Yes & OnlineBackup=No,2,1,0,0.0,0.223648,,0.223648,0.223648,1091,1091

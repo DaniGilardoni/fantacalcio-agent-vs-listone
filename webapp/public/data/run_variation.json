@@ -1,0 +1,30 @@
+[
+  {
+    "combination_key": "internetservice=fiber optic & onlinesecurity=no & techsupport=no",
+    "combination": "InternetService=Fiber optic & OnlineSecurity=No & TechSupport=No",
+    "agent_runs_total": 2,
+    "runs_reporting": 1,
+    "runs_flagged": 0,
+    "share_flagged": 0.0,
+    "churn_rate_mean": 0.37621,
+    "churn_rate_sd": null,
+    "churn_rate_min": 0.37621,
+    "churn_rate_max": 0.37621,
+    "n_min": 723,
+    "n_max": 723
+  },
+  {
+    "combination_key": "onlinesecurity=no & techsupport=no",
+    "combination": "OnlineSecurity=No & TechSupport=No",
+    "agent_runs_total": 2,
+    "runs_reporting": 1,
+    "runs_flagged": 0,
+    "share_flagged": 0.0,
+    "churn_rate_mean": 0.321503,
+    "churn_rate_sd": null,
+    "churn_rate_min": 0.321503,
+    "churn_rate_max": 0.321503,
+    "n_min": 958,
+    "n_max": 958
+  }
+]

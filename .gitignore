@@ -1,0 +1,36 @@
+# secrets
+.env
+
+# data: never committed (raw, derived, and the agent's copy)
+common/data/raw/*
+!common/data/raw/.gitkeep
+common/data/derived/*
+!common/data/derived/.gitkeep
+agent/data/*
+!agent/data/.gitkeep
+agent/workspace/*
+!agent/workspace/.gitkeep
+
+# model-call logs (contain full prompts, i.e. data)
+logs/*.jsonl
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# webapp
+webapp/node_modules/
+webapp/dist/
+
+# os
+.DS_Store
+
+# NOT ignored on purpose: results/ and webapp/public/data/ (the professor needs them)
+
+# Hallmark design-run artefacts (screenshots, records)
+webapp/.hallmark/before/
+webapp/.hallmark/shots/
+webapp/.hallmark/*.json
+webapp/.hallmark/*.txt
+webapp/.hallmark/salt
