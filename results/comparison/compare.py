@@ -130,7 +130,7 @@ def truth_ref(t: dict, season: str) -> dict:
 
 
 def agent_ref(run: dict, season: str) -> dict | None:
-    """Reference built from an agent's analysis run (no per-season cells in findings.json)."""
+    """Reference built from an agent's analysis run."""
     d = run["data"]
     row = next((r for r in d["h1_by_season"] if r["test_season"] == season), None)
     if row is None:
@@ -139,7 +139,11 @@ def agent_ref(run: dict, season: str) -> dict | None:
     if co.empty:
         return None
     co["sign"] = np.where(co.p_value.fillna(1) >= SIG, "about_zero", np.where(co.estimate > 0, "positive", "negative"))
-    return {"h1": {k: row[k] for k in ("r2_a", "r2_b", "r2_gain")}, "coefs": co.set_index(["role", "term"]), "cells": None}
+    cs = pd.DataFrame(d["h2_cells_by_season"])
+    cells = cs[cs.season == season].set_index(["role", "price_tier"])["mean_residual"] if len(cs) else None
+    if cells is not None and cells.empty:
+        cells = None
+    return {"h1": {k: row[k] for k in ("r2_a", "r2_b", "r2_gain")}, "coefs": co.set_index(["role", "term"]), "cells": cells}
 
 
 # ---------- 2. agent analysis vs mine ----------
@@ -188,6 +192,11 @@ def compare_analysis(run: dict, mine: dict) -> list[dict]:
         k = (c["role"], c["price_tier"])
         for f in ("n", "mean_residual", "ci_low", "ci_high", "p_value", "q_value", "significant", "points_per_credit"):
             add("h2_cells", f"{k[0]}:{k[1]}:{f}", acl.get(k, {}).get(f), c[f])
+    acs = {(c["season"], c["role"], c["price_tier"]): c for c in a["h2_cells_by_season"]}
+    for c in mine["h2_cells_by_season"]:
+        k = (c["season"], c["role"], c["price_tier"])
+        for f in ("n", "mean_residual"):
+            add("h2_cells_by_season", f"{k[0]}:{k[1]}:{k[2]}:{f}", acs.get(k, {}).get(f), c[f])
     return rows
 
 

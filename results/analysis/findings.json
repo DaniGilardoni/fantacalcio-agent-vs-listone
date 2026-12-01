@@ -327,6 +327,512 @@
       "points_per_credit": 6.781662720336753
     }
   ],
+  "h2_cells_by_season": [
+    {
+      "season": "2020_21",
+      "role": "A",
+      "price_tier": "high",
+      "n": 25,
+      "mean_residual": 31.625491880695982
+    },
+    {
+      "season": "2020_21",
+      "role": "A",
+      "price_tier": "low",
+      "n": 25,
+      "mean_residual": -0.6845621775270768
+    },
+    {
+      "season": "2020_21",
+      "role": "A",
+      "price_tier": "mid",
+      "n": 25,
+      "mean_residual": -4.857833088956578
+    },
+    {
+      "season": "2020_21",
+      "role": "C",
+      "price_tier": "high",
+      "n": 42,
+      "mean_residual": 14.021298469133683
+    },
+    {
+      "season": "2020_21",
+      "role": "C",
+      "price_tier": "low",
+      "n": 43,
+      "mean_residual": 5.015595021451986
+    },
+    {
+      "season": "2020_21",
+      "role": "C",
+      "price_tier": "mid",
+      "n": 42,
+      "mean_residual": -20.492614201595604
+    },
+    {
+      "season": "2020_21",
+      "role": "D",
+      "price_tier": "high",
+      "n": 50,
+      "mean_residual": 0.12377267083637633
+    },
+    {
+      "season": "2020_21",
+      "role": "D",
+      "price_tier": "low",
+      "n": 50,
+      "mean_residual": -3.6704838183522885
+    },
+    {
+      "season": "2020_21",
+      "role": "D",
+      "price_tier": "mid",
+      "n": 50,
+      "mean_residual": -10.248435035139615
+    },
+    {
+      "season": "2020_21",
+      "role": "P",
+      "price_tier": "high",
+      "n": 9,
+      "mean_residual": -4.46652994621417
+    },
+    {
+      "season": "2020_21",
+      "role": "P",
+      "price_tier": "low",
+      "n": 9,
+      "mean_residual": 4.3756077192467515
+    },
+    {
+      "season": "2020_21",
+      "role": "P",
+      "price_tier": "mid",
+      "n": 8,
+      "mean_residual": 11.827858582643946
+    },
+    {
+      "season": "2021_22",
+      "role": "A",
+      "price_tier": "high",
+      "n": 26,
+      "mean_residual": 4.63717595941928
+    },
+    {
+      "season": "2021_22",
+      "role": "A",
+      "price_tier": "low",
+      "n": 27,
+      "mean_residual": -24.770601720375698
+    },
+    {
+      "season": "2021_22",
+      "role": "A",
+      "price_tier": "mid",
+      "n": 26,
+      "mean_residual": 15.123951692742537
+    },
+    {
+      "season": "2021_22",
+      "role": "C",
+      "price_tier": "high",
+      "n": 40,
+      "mean_residual": 1.6721591397150626
+    },
+    {
+      "season": "2021_22",
+      "role": "C",
+      "price_tier": "low",
+      "n": 41,
+      "mean_residual": 0.5363616929463613
+    },
+    {
+      "season": "2021_22",
+      "role": "C",
+      "price_tier": "mid",
+      "n": 40,
+      "mean_residual": -1.1640419648842641
+    },
+    {
+      "season": "2021_22",
+      "role": "D",
+      "price_tier": "high",
+      "n": 47,
+      "mean_residual": -3.340852458295132
+    },
+    {
+      "season": "2021_22",
+      "role": "D",
+      "price_tier": "low",
+      "n": 47,
+      "mean_residual": 11.883691219781712
+    },
+    {
+      "season": "2021_22",
+      "role": "D",
+      "price_tier": "mid",
+      "n": 46,
+      "mean_residual": -7.407721498864192
+    },
+    {
+      "season": "2021_22",
+      "role": "P",
+      "price_tier": "high",
+      "n": 8,
+      "mean_residual": -26.287758633318123
+    },
+    {
+      "season": "2021_22",
+      "role": "P",
+      "price_tier": "low",
+      "n": 8,
+      "mean_residual": 23.98104956122653
+    },
+    {
+      "season": "2021_22",
+      "role": "P",
+      "price_tier": "mid",
+      "n": 8,
+      "mean_residual": 8.799606353065633
+    },
+    {
+      "season": "2022_23",
+      "role": "A",
+      "price_tier": "high",
+      "n": 22,
+      "mean_residual": 11.183577770373825
+    },
+    {
+      "season": "2022_23",
+      "role": "A",
+      "price_tier": "low",
+      "n": 23,
+      "mean_residual": -29.932961547286958
+    },
+    {
+      "season": "2022_23",
+      "role": "A",
+      "price_tier": "mid",
+      "n": 22,
+      "mean_residual": 3.791979643417647
+    },
+    {
+      "season": "2022_23",
+      "role": "C",
+      "price_tier": "high",
+      "n": 40,
+      "mean_residual": 5.870048950720047
+    },
+    {
+      "season": "2022_23",
+      "role": "C",
+      "price_tier": "low",
+      "n": 40,
+      "mean_residual": 17.248322336170087
+    },
+    {
+      "season": "2022_23",
+      "role": "C",
+      "price_tier": "mid",
+      "n": 39,
+      "mean_residual": -10.710646067824984
+    },
+    {
+      "season": "2022_23",
+      "role": "D",
+      "price_tier": "high",
+      "n": 48,
+      "mean_residual": -5.477849295909448
+    },
+    {
+      "season": "2022_23",
+      "role": "D",
+      "price_tier": "low",
+      "n": 48,
+      "mean_residual": 12.586828569425885
+    },
+    {
+      "season": "2022_23",
+      "role": "D",
+      "price_tier": "mid",
+      "n": 47,
+      "mean_residual": -16.03996989990986
+    },
+    {
+      "season": "2022_23",
+      "role": "P",
+      "price_tier": "high",
+      "n": 8,
+      "mean_residual": -48.64099312471087
+    },
+    {
+      "season": "2022_23",
+      "role": "P",
+      "price_tier": "low",
+      "n": 9,
+      "mean_residual": 54.121328049424086
+    },
+    {
+      "season": "2022_23",
+      "role": "P",
+      "price_tier": "mid",
+      "n": 8,
+      "mean_residual": 20.832471296699843
+    },
+    {
+      "season": "2023_24",
+      "role": "A",
+      "price_tier": "high",
+      "n": 24,
+      "mean_residual": 12.34601322677213
+    },
+    {
+      "season": "2023_24",
+      "role": "A",
+      "price_tier": "low",
+      "n": 25,
+      "mean_residual": 6.960323087867391
+    },
+    {
+      "season": "2023_24",
+      "role": "A",
+      "price_tier": "mid",
+      "n": 24,
+      "mean_residual": -23.78592289707848
+    },
+    {
+      "season": "2023_24",
+      "role": "C",
+      "price_tier": "high",
+      "n": 41,
+      "mean_residual": 9.013018316825217
+    },
+    {
+      "season": "2023_24",
+      "role": "C",
+      "price_tier": "low",
+      "n": 41,
+      "mean_residual": -4.753262667418862
+    },
+    {
+      "season": "2023_24",
+      "role": "C",
+      "price_tier": "mid",
+      "n": 40,
+      "mean_residual": -14.87507874553664
+    },
+    {
+      "season": "2023_24",
+      "role": "D",
+      "price_tier": "high",
+      "n": 46,
+      "mean_residual": -11.558626285443939
+    },
+    {
+      "season": "2023_24",
+      "role": "D",
+      "price_tier": "low",
+      "n": 47,
+      "mean_residual": 5.6326342509251575
+    },
+    {
+      "season": "2023_24",
+      "role": "D",
+      "price_tier": "mid",
+      "n": 46,
+      "mean_residual": 16.258142171091887
+    },
+    {
+      "season": "2023_24",
+      "role": "P",
+      "price_tier": "high",
+      "n": 8,
+      "mean_residual": 8.675230720323913
+    },
+    {
+      "season": "2023_24",
+      "role": "P",
+      "price_tier": "low",
+      "n": 8,
+      "mean_residual": -21.32971528807072
+    },
+    {
+      "season": "2023_24",
+      "role": "P",
+      "price_tier": "mid",
+      "n": 7,
+      "mean_residual": 20.17532272788111
+    },
+    {
+      "season": "2024_25",
+      "role": "A",
+      "price_tier": "high",
+      "n": 23,
+      "mean_residual": -14.30633215533465
+    },
+    {
+      "season": "2024_25",
+      "role": "A",
+      "price_tier": "low",
+      "n": 24,
+      "mean_residual": 3.1568929233360365
+    },
+    {
+      "season": "2024_25",
+      "role": "A",
+      "price_tier": "mid",
+      "n": 23,
+      "mean_residual": 13.9151058271584
+    },
+    {
+      "season": "2024_25",
+      "role": "C",
+      "price_tier": "high",
+      "n": 39,
+      "mean_residual": -4.941411811696166
+    },
+    {
+      "season": "2024_25",
+      "role": "C",
+      "price_tier": "low",
+      "n": 40,
+      "mean_residual": 6.893308037813787
+    },
+    {
+      "season": "2024_25",
+      "role": "C",
+      "price_tier": "mid",
+      "n": 39,
+      "mean_residual": -3.5616892133094256
+    },
+    {
+      "season": "2024_25",
+      "role": "D",
+      "price_tier": "high",
+      "n": 45,
+      "mean_residual": -1.428086200387394
+    },
+    {
+      "season": "2024_25",
+      "role": "D",
+      "price_tier": "low",
+      "n": 45,
+      "mean_residual": -3.776384384419016
+    },
+    {
+      "season": "2024_25",
+      "role": "D",
+      "price_tier": "mid",
+      "n": 45,
+      "mean_residual": 11.913026401999703
+    },
+    {
+      "season": "2024_25",
+      "role": "P",
+      "price_tier": "high",
+      "n": 9,
+      "mean_residual": -0.9815803167965638
+    },
+    {
+      "season": "2024_25",
+      "role": "P",
+      "price_tier": "low",
+      "n": 9,
+      "mean_residual": -17.994555625611078
+    },
+    {
+      "season": "2024_25",
+      "role": "P",
+      "price_tier": "mid",
+      "n": 8,
+      "mean_residual": -17.74729930516999
+    },
+    {
+      "season": "2025_26",
+      "role": "A",
+      "price_tier": "high",
+      "n": 22,
+      "mean_residual": -27.32844740286743
+    },
+    {
+      "season": "2025_26",
+      "role": "A",
+      "price_tier": "low",
+      "n": 23,
+      "mean_residual": 16.338483023357405
+    },
+    {
+      "season": "2025_26",
+      "role": "A",
+      "price_tier": "mid",
+      "n": 22,
+      "mean_residual": 5.50721037396892
+    },
+    {
+      "season": "2025_26",
+      "role": "C",
+      "price_tier": "high",
+      "n": 44,
+      "mean_residual": -4.353757755228446
+    },
+    {
+      "season": "2025_26",
+      "role": "C",
+      "price_tier": "low",
+      "n": 45,
+      "mean_residual": 20.032433124472092
+    },
+    {
+      "season": "2025_26",
+      "role": "C",
+      "price_tier": "mid",
+      "n": 44,
+      "mean_residual": -16.519610434231037
+    },
+    {
+      "season": "2025_26",
+      "role": "D",
+      "price_tier": "high",
+      "n": 44,
+      "mean_residual": 0.5731556856678194
+    },
+    {
+      "season": "2025_26",
+      "role": "D",
+      "price_tier": "low",
+      "n": 45,
+      "mean_residual": -6.921277418378252
+    },
+    {
+      "season": "2025_26",
+      "role": "D",
+      "price_tier": "mid",
+      "n": 44,
+      "mean_residual": 12.388380404734722
+    },
+    {
+      "season": "2025_26",
+      "role": "P",
+      "price_tier": "high",
+      "n": 10,
+      "mean_residual": 8.924405783174553
+    },
+    {
+      "season": "2025_26",
+      "role": "P",
+      "price_tier": "low",
+      "n": 10,
+      "mean_residual": -29.615396665946765
+    },
+    {
+      "season": "2025_26",
+      "role": "P",
+      "price_tier": "mid",
+      "n": 9,
+      "mean_residual": 7.701179945621231
+    }
+  ],
   "answer": "H1: last season adds little beyond the initial price. Out of sample on 2025_26, R\u00b2 rises from 0.177 (price only) to 0.191 (price + last season), a gain of +0.014 (95% CI -0.022 to +0.050); the gain is positive in 5 of 6 test seasons. Prior terms with p < 0.05 in the in-sample model: pv_prev (P, +), pv_prev (D, +), pv_prev (C, +), pv_prev (A, +). H2: 0 of 12 role x price-tier cells score significantly more or less than the price predicts after Benjamini-Hochberg correction.",
   "choices_made": [
     "All specification choices are fixed in common/plan.md (Test) and are the same as in the agent's task.",

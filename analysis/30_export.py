@@ -122,6 +122,9 @@ def main() -> None:
                       "ci_low": nz(r.ci_low), "ci_high": nz(r.ci_high), "p_value": nz(r.p_value), "q_value": nz(r.q_value),
                       "significant": bool(r.significant), "points_per_credit": nz(r.points_per_credit)}
                      for r in cells.itertuples()],
+        "h2_cells_by_season": [{"season": r.season, "role": r.role, "price_tier": r.price_tier, "n": int(r.n),
+                                "mean_residual": float(r.mean_residual)}
+                               for r in pd.read_csv(TABLES / "20_h2_cells_by_season.csv").itertuples()],
         "answer": answer,
         "choices_made": [
             "All specification choices are fixed in common/plan.md (Test) and are the same as in the agent's task.",

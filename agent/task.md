@@ -37,6 +37,8 @@ Use exactly these definitions. Do not add variables, drop rows, or change thresh
 
 **H2.** Fit `A_season` on all rows. For each of the 12 cells `role × price_tier`, report: number of rows, mean residual (points above or below what the price predicts), 95% interval and p-value of the mean residual with standard errors clustered by `player_key` (regress the residual on a constant), Benjamini–Hochberg q-value over the 12 cells, `significant` = q < 0.05, and points per credit = sum of `fp_total` / sum of `qt_i` in the cell.
 
+**H2, by season.** Using the same `A_season` fit and residuals (no refitting), report for each season and each of the 12 cells: number of rows and mean residual (`h2_cells_by_season`, 6 × 12 = 72 entries).
+
 ## What to deliver
 
 1. Your code and every table you make, in `workspace/`, scripts numbered in the order they run.
@@ -64,6 +66,7 @@ Use exactly these definitions. Do not add variables, drop rows, or change thresh
     "h1_by_season",
     "h1_in_sample",
     "h2_cells",
+    "h2_cells_by_season",
     "answer",
     "choices_made"
   ],
@@ -336,6 +339,49 @@ Use exactly these definitions. Do not add variables, drop rows, or change thresh
       "type": "array",
       "items": {
         "type": "string"
+      }
+    },
+    "h2_cells_by_season": {
+      "type": "array",
+      "description": "Mean A_season residual of each role x price_tier cell within each season.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "season",
+          "role",
+          "price_tier",
+          "n",
+          "mean_residual"
+        ],
+        "properties": {
+          "season": {
+            "type": "string",
+            "pattern": "^20[0-9]{2}_[0-9]{2}$"
+          },
+          "role": {
+            "enum": [
+              "P",
+              "D",
+              "C",
+              "A"
+            ]
+          },
+          "price_tier": {
+            "enum": [
+              "low",
+              "mid",
+              "high"
+            ]
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mean_residual": {
+            "type": "number"
+          }
+        }
       }
     }
   }
