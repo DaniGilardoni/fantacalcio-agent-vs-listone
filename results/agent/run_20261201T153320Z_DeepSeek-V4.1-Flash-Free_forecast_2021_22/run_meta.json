@@ -1,0 +1,19 @@
+{
+  "run_id": "run_20261201T153320Z_DeepSeek-V4.1-Flash-Free_forecast_2021_22",
+  "source": "opencode",
+  "model": "DeepSeek V4.1 Flash Free",
+  "variant": "forecast",
+  "season": "2021_22",
+  "had_data_file": false,
+  "collected_at_utc": "2026-12-01T15:33:20+00:00",
+  "output_file": "forecast.json",
+  "schema_valid": true,
+  "schema_errors": [],
+  "files": [
+    "_instructions/AGENTS.md",
+    "_instructions/task.md",
+    "forecast.json",
+    "session.md"
+  ],
+  "note": "OpenCode logs its own calls; the session transcript is exported into the workspace before collecting."
+}

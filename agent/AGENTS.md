@@ -11,3 +11,4 @@
 9. Never print raw data rows. Inspect the data with shapes, column names, types and counts only. (added after M03)
 10. If a term in `task.md` can be read in more than one way and the reading could change the result, stop and ask before computing. (added after M01)
 11. Use only the combination sizes, thresholds, comparison groups and multiple-testing corrections stated in `task.md`; if none are stated, ask before choosing. (added after M02)
+12. Never list, read or search anything outside this folder, including its parent folders and absolute paths elsewhere. (added after the agent listed the project root in a forecast session)

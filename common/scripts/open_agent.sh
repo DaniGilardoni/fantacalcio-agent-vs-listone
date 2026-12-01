@@ -1,12 +1,29 @@
 #!/bin/sh
-# Open OpenCode sandboxed in agent/.
+# Open OpenCode on a sandbox copy of agent/, outside the project.
 #
-# OpenCode treats the whole git repository as its workspace, not only the folder it is opened in.
-# The project root is a git repo, so opening OpenCode in agent/ would still let the agent read
-# analysis/ and results/. GIT_CEILING_DIRECTORIES stops git discovery at agent/, so OpenCode's
-# workspace is agent/ only; agent/opencode.json additionally denies any path outside it.
+# Why: in the forecast run of 2026-12-01 (season 2021_22) the agent's first shell command listed the
+# project root, outside agent/. `external_directory: deny` in opencode.json covers OpenCode's file
+# tools, not shell commands. So the agent now runs in a copy of agent/ that has no project folders
+# around it, every shell command needs approval ("bash": "ask"), and AGENTS.md rule 12 forbids
+# looking outside the folder.
+#
+# Flow: agent/ -> $SANDBOX (fresh copy) -> OpenCode runs there -> on exit, $SANDBOX/workspace/ is
+# copied back into agent/workspace/ for sync_agent.py collect.
 #
 # Usage, from anywhere:  sh common/scripts/open_agent.sh
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-cd "$ROOT/agent" || exit 1
-GIT_CEILING_DIRECTORIES="$ROOT" exec opencode "$@"
+SANDBOX="${AGENT_SANDBOX:-/private/tmp/opencode_sandbox/agent}"
+
+rm -rf "$(dirname "$SANDBOX")"
+mkdir -p "$SANDBOX"
+cp -R "$ROOT/agent/." "$SANDBOX/"
+echo "Sandbox: $SANDBOX (copy of agent/). OpenCode starts there."
+
+trap 'true' INT          # Ctrl+C quits OpenCode but not this script, so the copy-back still runs
+cd "$SANDBOX" || exit 1
+GIT_CEILING_DIRECTORIES="$(dirname "$SANDBOX")" opencode "$@"
+
+mkdir -p "$ROOT/agent/workspace"
+cp -R "$SANDBOX/workspace/." "$ROOT/agent/workspace/"
+echo "Copied $SANDBOX/workspace/ back to agent/workspace/:"
+ls -A "$ROOT/agent/workspace"
