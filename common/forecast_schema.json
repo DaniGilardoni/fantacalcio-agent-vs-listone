@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fanta-project/forecast.schema.json",
+  "title": "Fantacalcio forecast",
+  "description": "Forecast of the analysis results from the design alone, before seeing data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "model",
+    "season",
+    "h1",
+    "coefficient_signs",
+    "cells",
+    "overall_reasoning"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "season": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}_[0-9]{2}$"
+    },
+    "h1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "r2_a",
+        "r2_b",
+        "r2_gain",
+        "confidence",
+        "why"
+      ],
+      "properties": {
+        "r2_a": {
+          "type": "number"
+        },
+        "r2_b": {
+          "type": "number"
+        },
+        "r2_gain": {
+          "type": "number"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "why": {
+          "type": "string"
+        }
+      }
+    },
+    "coefficient_signs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "term",
+          "sign",
+          "confidence",
+          "why"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "P",
+              "D",
+              "C",
+              "A"
+            ]
+          },
+          "term": {
+            "enum": [
+              "fm_prev",
+              "pv_prev",
+              "openplay_rate_prev",
+              "pen_share_prev",
+              "gs_rate_prev",
+              "pen_saved_prev"
+            ]
+          },
+          "sign": {
+            "enum": [
+              "positive",
+              "negative",
+              "about_zero"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "price_tier",
+          "mean_residual",
+          "confidence",
+          "why"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "P",
+              "D",
+              "C",
+              "A"
+            ]
+          },
+          "price_tier": {
+            "enum": [
+              "low",
+              "mid",
+              "high"
+            ]
+          },
+          "mean_residual": {
+            "type": "number"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "overall_reasoning": {
+      "type": "string"
+    }
+  }
+}

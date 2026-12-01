@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fanta-project/findings.schema.json",
+  "title": "Fantacalcio auction findings",
+  "description": "Results of the H1/H2 analysis of initial prices.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "side",
+    "run_id",
+    "model",
+    "n_rows",
+    "n_players",
+    "h1_main",
+    "h1_by_season",
+    "h1_in_sample",
+    "h2_cells",
+    "answer",
+    "choices_made"
+  ],
+  "properties": {
+    "side": {
+      "enum": [
+        "agent",
+        "analysis"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Exact model name; null if no model produced the analysis."
+    },
+    "n_rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "n_players": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "h1_main": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "test_season",
+        "r2_a",
+        "r2_b",
+        "r2_gain",
+        "rmse_a",
+        "rmse_b",
+        "gain_ci_low",
+        "gain_ci_high"
+      ],
+      "properties": {
+        "test_season": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}_[0-9]{2}$"
+        },
+        "r2_a": {
+          "type": "number"
+        },
+        "r2_b": {
+          "type": "number"
+        },
+        "r2_gain": {
+          "type": "number"
+        },
+        "rmse_a": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rmse_b": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gain_ci_low": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gain_ci_high": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "h1_by_season": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "test_season",
+          "r2_a",
+          "r2_b",
+          "r2_gain",
+          "rmse_a",
+          "rmse_b"
+        ],
+        "properties": {
+          "test_season": {
+            "type": "string",
+            "pattern": "^20[0-9]{2}_[0-9]{2}$"
+          },
+          "r2_a": {
+            "type": "number"
+          },
+          "r2_b": {
+            "type": "number"
+          },
+          "r2_gain": {
+            "type": "number"
+          },
+          "rmse_a": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rmse_b": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "h1_in_sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "joint_wald_p",
+        "coefficients"
+      ],
+      "properties": {
+        "joint_wald_p": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "coefficients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "term",
+              "estimate",
+              "se",
+              "p_value"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "P",
+                  "D",
+                  "C",
+                  "A"
+                ]
+              },
+              "term": {
+                "enum": [
+                  "fm_prev",
+                  "pv_prev",
+                  "openplay_rate_prev",
+                  "pen_share_prev",
+                  "gs_rate_prev",
+                  "pen_saved_prev"
+                ]
+              },
+              "estimate": {
+                "type": "number"
+              },
+              "se": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "p_value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "h2_cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "price_tier",
+          "n",
+          "mean_residual",
+          "ci_low",
+          "ci_high",
+          "p_value",
+          "q_value",
+          "significant",
+          "points_per_credit"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "P",
+              "D",
+              "C",
+              "A"
+            ]
+          },
+          "price_tier": {
+            "enum": [
+              "low",
+              "mid",
+              "high"
+            ]
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mean_residual": {
+            "type": "number"
+          },
+          "ci_low": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ci_high": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p_value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "q_value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "significant": {
+            "type": "boolean"
+          },
+          "points_per_credit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "answer": {
+      "type": "string"
+    },
+    "choices_made": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

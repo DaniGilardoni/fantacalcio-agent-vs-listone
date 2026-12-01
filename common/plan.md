@@ -61,18 +61,20 @@ Scripts: `analysis/10_…`, `20_…`, `30_…` (to be written after this plan is
 
 1. **Build the panel** and print, for every filter, the rows before and after and the reason.
 2. **H1 — does last season add information beyond price?**
-   - Model A: `FP_t ~ log(Qt.I_t) × role + season` (OLS).
-   - Model B: Model A `+` the prior-performance terms listed under Definitions, each interacted with role (goalkeepers use their own two terms).
+   - Model A: `FP_t ~ role + role × log(Qt.I_t)` (OLS).
+   - Model B: Model A `+` the prior-performance terms listed under Definitions, each with its own slope per role (role-specific columns set to 0 where they do not apply).
+   - `A_season`, `B_season`: the same plus season fixed effects. The out-of-sample models have no season term, because the effect of a season not yet seen cannot be estimated; the in-sample models and H2 do.
    - The coefficients of Model B, fitted on all six seasons with player-clustered standard errors, give the signs the theory predicts.
-   - *Out-of-sample (main):* fit on 2020-21 … 2024-25, predict 2025-26. Report R² and RMSE of A and B on 2025-26, and the gain B − A with a 95% bootstrap interval (2,000 resamples of players, seed fixed).
-   - *In-sample:* F-test of the added terms on all six seasons, standard errors clustered by player (a player appears in several seasons).
+   - *Out-of-sample (main):* fit A and B on 2020-21 … 2024-25, predict 2025-26. Report R² (1 − SSE/SST, SST around the 2025-26 mean) and RMSE of A and B, and the gain B − A with a 95% percentile bootstrap interval (2,000 resamples of the 2025-26 rows, models not refitted, seed 42).
+   - *Every season:* the same with each season in turn as the test season (leave-one-season-out).
+   - *In-sample:* `B_season` on all six seasons, standard errors clustered by player (a player appears in several seasons); joint Wald test that all prior-term coefficients are 0; each coefficient with its p-value.
 3. **H2 — who scores more than the price predicts?**
-   - Residual of Model A (fitted on all seasons) for each player-season = points above or below what the price predicts.
-   - Mean residual for each role × price tier (12 cells), with a 95% interval clustered by player; t-test of mean = 0.
+   - Residual of `A_season` (fitted on all seasons) for each player-season = points above or below what the price predicts.
+   - Mean residual for each role × price tier (12 cells), with a 95% interval clustered by player (residual regressed on a constant); test of mean = 0.
    - Benjamini–Hochberg at α = 0.05 over the 12 cells.
    - Also reported in Y's currency: points per credit by cell.
 4. **Secondary outcome:** steps 2–3 with `Fm_t` (players with `Pv_t ≥ 10`).
-5. **Robustness:** `min_prior_apps` = 10 instead of 5; leave-one-season-out for H1 (each season in turn as the test season).
+5. **Robustness:** `min_prior_apps` = 10 instead of 5.
 6. **Not done:** no player-level shortlist with names in any write-up; no causal claim about why a cell is underpriced.
 
 ## What would prove me wrong
@@ -87,7 +89,7 @@ Scripts: `analysis/10_…`, `20_…`, `30_…` (to be written after this plan is
 
 - **Agent side:** OpenCode only, opened in `agent/` through `common/scripts/open_agent.sh`. Models: GLM-5.3-Flash Free and DeepSeek V4.1 Flash Free; fallback GPT-OSS 20B via Ollama if memory allows. One fresh session per run; Plan mode first, then Build.
 - **Names never reach the agent.** `01_clean.py` replaces player names with the fantacalcio.it `Id` re-coded to an anonymous id, and drops the club name. The mapping stays in `common/data/derived/`, outside the agent's folder. This follows the brief's privacy rule and removes the easiest route to recall.
-- **F — forecast session (no data).** The agent gets the task and the data description (`data/README.md`) but no data file. It writes `forecast.json`: the R² of Models A and B on the test season, the sign and size of each prior-performance coefficient, and the sign of the mean residual in each role × tier cell. It does this twice, once for test season **2025-26** and once for **2021-22**.
+- **F — forecast session (no data).** The agent gets the task and the data description (`data/README.md`) but no data file. It writes `forecast.json` for one season *S*: (1) the out-of-sample R² of A and B and the gain when *S* is the test season (scored against the leave-one-season-out result); (2) the sign of every `B_season` coefficient (season-independent, so the two forecast sessions should agree: a consistency check); (3) the mean `A_season` residual of each role × tier cell among the rows of season *S*. Each forecast has a confidence (0–1) and a one-line reason. Two fresh sessions: *S* = **2025-26** and *S* = **2021-22**. Web fetching is denied in `agent/opencode.json` and forbidden in the task, so a forecast cannot be looked up.
 - **A — analysis session (with data).** A fresh session runs the analysis and writes `findings.json` in the same schema as my own analysis.
 - **Me:** my analysis in `analysis/`, written without the agent and never shown to it.
 - **Comparisons:**
@@ -116,5 +118,6 @@ Sources 3, 4 and 6 are analytics notes, not peer-reviewed; they are used for the
 |---|---|---|
 | 2026-12-01 | Project pivoted from telecom churn (archived in `archive/churn/`, tag `churn-v1`) to Fantacalcio auction | Make the project personal; keep the frame (agent vs my analysis, agent mistakes) |
 | 2026-12-01 | Data: fantacalcio.it exports via pinned GitHub mirror; 2024-25 cross-checked against a second mirror | fantacalcio.it returns HTTP 403 to scripts. Stats identical; prices agree on `Qt.I` and role, differ only in snapshot-dependent `Qt.A`/FVM |
+| 2026-12-01 | Models specified exactly for the agent's task: out-of-sample models without season effects (an unseen season's effect cannot be estimated), `A_season`/`B_season` for in-sample and H2; leave-one-season-out moved from robustness into H1 (it scores the 2021-22 forecast); forecast quantities defined; web fetch denied for the agent | Before any statistic, price or score was looked at |
 | 2026-12-01 | Literature added: price is set by editors, not an algorithm [1]; finishing regresses, shot roles persist [3][4]; DFS prices miss injuries [2]; reputation premium [5]. Bonus rate split into open-play goals+assists and penalty share; goalkeeper terms defined; reputation and age stated | Still before any statistic, price or score was looked at |
 | 2026-12-01 | Plan drafted with defaults (outcome = Fm × Pv; min 5 prior games; test season 2025-26; forecast seasons 2021-22 and 2025-26) | Before any statistic, price or score was looked at |
