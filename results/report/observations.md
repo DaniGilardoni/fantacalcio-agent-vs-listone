@@ -59,3 +59,16 @@ Run: `results/agent/run_20261201T153320Z_DeepSeek-V4.1-Flash-Free_forecast_2021_
 
 - Both forecasts were far too optimistic on how much the price explains (R² about 0.5 forecast, 0.18–0.25 real), and expected `fm_prev` and the open-play rate to matter; only games played (`pv_prev`) does.
 - **Recall check:** the older season (2021_22, more likely in training data) is forecast *worse*, not better. No sign of recall; with anonymised players there was little to recall.
+
+## Run 4 — analysis, DeepSeek V4.1 Flash Free, agent end to end (2026-12-01)
+
+Run: `results/agent/run_20261201T214848Z_DeepSeek-V4.1-Flash-Free`
+
+- **Mode: agent on its own** (brief, session 3): shell commands allowed without approval, with automatic deny rules in `opencode.json` for `/Users`, `../`, `~/`, `find /`, `ls /`, `curl`, `wget`, `pip install`. Run 3 was the workflow version (every command approved).
+- **Started directly in Build mode; no Plan phase** (every turn in the transcript is Build). OpenCode kept the mode of the previous session. Same as all churn runs (P02).
+- 23 tool calls (14 bash, 3 read, 3 edit, 2 write, 1 question), about 15 minutes. Transcript and every written file scanned: no path outside the sandbox, no mention of the project or my results, no raw-row prints, no denied command (so the deny rules were never tested).
+- **One question, two parts**, both real gaps in `task.md`: SST per bootstrap resample (recompute vs fixed) and chi-square vs F for the joint Wald test. Standard reply given. It chose recompute per resample and chi-square, and listed both in `choices_made`.
+- **Numbers identical to run 3** on every field: R² 0.177 → 0.191, gain +0.014 (CI −0.0215 to +0.0498), same 288 matches / 45 differences with my analysis, the differences again only p-values/intervals from its t(G−1) choice. Contrast with the churn project (E1), where each fresh run chose a different scope: with every definition fixed in the task, the numbers do not move between runs.
+- **Answer reads H2 correctly this time:** C mid −11.4 points, not significant; the low-tier points per credit is "the price gradient the model already absorbs". Run 3 misread the same table, so the misreading varies between runs rather than being systematic.
+- **`model` field wrong again, differently:** `"OLS"` (the estimator) instead of the language model; run 3 put `null`. `run_id` a fixed string again (`agent-ols-2026-12-01`).
+- Process: OpenCode again still open when reported done; workspace copied back from the sandbox by hand and the sandbox workspace emptied.

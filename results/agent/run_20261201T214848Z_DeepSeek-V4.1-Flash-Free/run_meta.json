@@ -1,0 +1,28 @@
+{
+  "run_id": "run_20261201T214848Z_DeepSeek-V4.1-Flash-Free",
+  "source": "opencode",
+  "model": "DeepSeek V4.1 Flash Free",
+  "variant": "analysis",
+  "season": null,
+  "had_data_file": true,
+  "collected_at_utc": "2026-12-01T21:48:48+00:00",
+  "output_file": "findings.json",
+  "schema_valid": true,
+  "schema_errors": [],
+  "files": [
+    "01_run_analysis.py",
+    "02_make_findings.py",
+    "_instructions/AGENTS.md",
+    "_instructions/task.md",
+    "findings.json",
+    "h1_by_season.csv",
+    "h1_in_sample.csv",
+    "h1_main.csv",
+    "h1_wald_and_counts.csv",
+    "h2_cells.csv",
+    "h2_cells_by_season.csv",
+    "results.json",
+    "session.md"
+  ],
+  "note": "OpenCode logs its own calls; the session transcript is exported into the workspace before collecting."
+}
