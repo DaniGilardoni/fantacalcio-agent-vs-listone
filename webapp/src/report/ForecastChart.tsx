@@ -26,7 +26,7 @@ export function ForecastChart({ forecasts, real }: { forecasts: Forecast[]; real
   return (
     <figure className="chart">
       <div className="legend" aria-hidden="true">
-        <span className="legend__item"><i className="dot dot--a" />Real (my analysis)</span>
+        <span className="legend__item"><i className="dot dot--a" />Real result</span>
         <span className="legend__item"><i className="dot dot--fc" />Agent's forecast, before seeing data</span>
       </div>
       <div className="chart__scroll" role="region" aria-label="Chart, scrolls sideways on small screens" tabIndex={0}>

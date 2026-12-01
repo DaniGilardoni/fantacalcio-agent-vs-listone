@@ -134,7 +134,7 @@ export interface Manifest {
 /** Everything the page shows, loaded once. */
 export interface ReportData {
   manifest: Manifest;
-  mine: Findings | null;
+  real: Findings | null;
   summary: Summary | null;
   forecasts: Forecast[];
   agents: { run: Manifest['analyses'][number]; findings: Findings }[];

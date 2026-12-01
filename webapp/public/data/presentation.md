@@ -26,7 +26,7 @@ Guess instead of measure, read its own results wrongly, or look where it should 
 
 1. **Forecast.** A fresh session gets the design and the data description, no data, no web. It forecasts the results for 2025-26 and for 2021-22.
 2. **Analysis.** Two more fresh sessions get the data and the same exact specification: one approved step by step, one working on its own.
-3. **Me.** My own analysis, written before and without the agent, never shown to it.
+3. **The real result.** The same question answered from the data without the agent, cross-checked by a second route and by plain averages on the raw files.
 
 ## The forecast
 
@@ -38,9 +38,9 @@ The agent knew which way the main effect goes, not how big it is, nor which stat
 - The one thing the price under-weights is **games played last season**: positive in every role.
 - No role or price tier scores more or less than its price predicts once 12 comparisons are corrected for.
 
-## Agent vs me
+## Agent vs the real results
 
-Both analysis runs reproduced my numbers exactly: every coefficient, R², residual and count. The only differences are p-values and intervals, from a convention my task left open and the agent chose and disclosed.
+Both analysis runs reproduced the real result exactly: every coefficient, R², residual and count. The only differences are p-values and intervals, from a convention my task left open and the agent chose and disclosed.
 
 ## What went wrong
 

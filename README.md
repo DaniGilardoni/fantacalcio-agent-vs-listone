@@ -1,4 +1,4 @@
-# Does last season beat the listone? An AI agent against my own analysis
+# Does last season beat the listone? An AI agent against the real results
 
 20595 Business Analytics (Bocconi), individual AI project. Course brief: [`common/brief/Individual-AI-Project-Brief.pdf`](common/brief/Individual-AI-Project-Brief.pdf).
 
@@ -11,10 +11,11 @@
 **Design (brief idea 13, "predict before you look", with repeated runs from idea 8):**
 1. **Forecast:** fresh OpenCode sessions get the design and the data description, no data and no web, and forecast the results for 2025-26 and 2021-22.
 2. **Analysis:** fresh sessions get the anonymised data and an exact specification; one run approved step by step (workflow), one working on its own (agent).
-3. **Me:** my own analysis, written before and without the agent and never shown to it.
-The comparison scores the forecasts against the real results, checks the agent's analysis number by number against mine, and tests whether the forecasts look like recall of past seasons.
+3. **The real result:** the same question answered from the data without the agent (the brief's "headline number recomputed without the agent"), cross-checked by a second route and, claim by claim, by plain averages on the raw files.
 
-**Results in one line each:** the price explains about a fifth of a season's points and last season adds +0.014 of R² out of sample (interval includes zero); only games played last season is under-priced; no role × price tier is mispriced after correction. The agent's analysis matched mine on all 288 point estimates in both runs; its forecasts got the direction right and the sizes and predictors wrong; its written interpretation was wrong in one run and right in the other.
+The comparison scores the forecasts against the real results, checks the agent's analysis number by number against the real result, tests every concrete claim directly on the data, and tests whether the forecasts look like recall of past seasons.
+
+**Results in one line each:** the price explains about a fifth of a season's points and last season adds +0.014 of R² out of sample (interval includes zero); only games played last season is under-priced; no role × price tier is mispriced after correction. The agent's analysis reproduced the real result on all 288 point estimates in both runs; its forecasts got the direction right and the sizes and predictors wrong; its written interpretation was wrong in one run and right in the other.
 
 The earlier version of this project (telecom churn) is archived in [`archive/churn/`](archive/churn/) and tagged `churn-v1`.
 
@@ -23,7 +24,7 @@ The earlier version of this project (telecom churn) is archived in [`archive/chu
 | # | File | What it contains |
 |---|---|---|
 | 1 | [`common/plan.md`](common/plan.md) | Question, X/Y/Z, definitions, theory, test, what would prove me wrong, agent design, dated change log |
-| 2 | [`results/report/why_different.md`](results/report/why_different.md) | Every difference between the agent and me, explained |
+| 2 | [`results/report/why_different.md`](results/report/why_different.md) | How the agent's forecasts, numbers and claims compare with the real results, and why they differ |
 | 3 | [`results/report/mistakes.md`](results/report/mistakes.md) | Where the agent went wrong, how I found out, why, what it implies; what went right; process issues |
 | 4 | [`results/report/observations.md`](results/report/observations.md) | Notes written during each agent session, including every answer I gave it |
 | 5 | [`results/comparison/`](results/comparison/) | `forecast_scores.csv`, `forecast_detail.csv`, `comparison.csv`, `run_variation.csv`, `recall_check.csv`, and `claims_check.csv`: every claim tested directly on the raw files, without any model |
@@ -48,10 +49,10 @@ The earlier version of this project (telecom churn) is archived in [`archive/chu
 │   ├── data/          anonymised clean data + data README (not committed); README only for forecasts
 │   ├── workspace/     where the agent writes code and its output
 │   └── opencode.json  OpenCode permissions: no outside paths, no web, shell deny rules
-├── analysis/          MY ANALYSIS: 10_panel.py → 20_models.py → 30_export.py, 90_crosscheck.py
+├── analysis/          THE REAL RESULT, recomputed without the agent: 10_panel.py → 20_models.py → 30_export.py, 90_crosscheck.py
 ├── results/
 │   ├── agent/         one folder per agent run (output, transcript, the instructions it had, run_meta.json)
-│   ├── analysis/      my findings.json, tables, figures
+│   ├── analysis/      the real result: findings.json, tables, figures
 │   ├── comparison/    compare.py and its outputs
 │   └── report/        mistakes.md, why_different.md, observations.md, presentation.md
 ├── archive/churn/     the previous project (telecom churn), unchanged
@@ -59,7 +60,7 @@ The earlier version of this project (telecom churn) is archived in [`archive/chu
 └── webapp/            REACT RESULTS VIEWER (read-only; never computes anything)
 ```
 
-**Isolation:** the agent sees only its rules, its task, the anonymised data (analysis sessions) and its workspace. `common/scripts/open_agent.sh` copies `agent/` to `/private/tmp/opencode_sandbox/agent`, runs OpenCode there, and copies the workspace back on exit; `agent/opencode.json` denies outside paths, web fetching and shell commands that point outside the sandbox. This was tightened after a forecast run listed the project root (mistake M04). Every transcript was scanned afterwards for any path outside the sandbox.
+**Isolation:** the agent sees only its rules, its task, the anonymised data (analysis sessions) and its workspace, never the real result. `common/scripts/open_agent.sh` copies `agent/` to `/private/tmp/opencode_sandbox/agent`, runs OpenCode there, and copies the workspace back on exit; `agent/opencode.json` denies outside paths, web fetching and shell commands that point outside the sandbox. This was tightened after a forecast run listed the project root (mistake M04). Every transcript was scanned afterwards for any path outside the sandbox.
 
 ## 4. To only view the results
 
@@ -85,7 +86,7 @@ uv sync                                                    # Python environment
 uv run python common/scripts/00_download.py                # 1. fantacalcio.it exports via pinned mirror, hashed, cross-checked
 uv run python common/scripts/01_clean.py                   # 2. player-season panel, anonymised -> clean.csv
 
-# 3. my analysis (independent of the agent)
+# 3. the real result, recomputed without the agent
 uv run python analysis/10_panel.py
 uv run python analysis/20_models.py
 uv run python analysis/30_export.py

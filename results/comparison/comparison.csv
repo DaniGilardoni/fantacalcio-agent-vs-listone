@@ -1,4 +1,4 @@
-run_id,model,section,item,agent,mine,difference,status
+run_id,model,section,item,agent,real,difference,status
 run_20261201T212758Z_DeepSeek-V4.1-Flash-Free,DeepSeek V4.1 Flash Free,sample,n_rows,2164,2164,0.0,match
 run_20261201T212758Z_DeepSeek-V4.1-Flash-Free,DeepSeek V4.1 Flash Free,sample,n_players,888,888,0.0,match
 run_20261201T212758Z_DeepSeek-V4.1-Flash-Free,DeepSeek V4.1 Flash Free,h1_main,test_season,2025_26,2025_26,,match

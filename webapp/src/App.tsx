@@ -19,7 +19,7 @@ const SLIDES = [
   ['forecast', 'The forecast'],
   ['answer', 'The answer'],
   ['cells', 'Who is underpriced'],
-  ['versus', 'Agent vs me'],
+  ['versus', 'Agent vs real'],
   ['reality', 'Checked on the data'],
   ['wrong', 'Cards shown'],
   ['auction', 'For my auction'],
@@ -70,8 +70,8 @@ function Pitch() {
 const FIELD_NAME: Record<string, string> = { p_value: 'p-values', q_value: 'q-values', ci_low: 'lower interval bounds', ci_high: 'upper interval bounds' };
 
 function Versus({ data }: { data: ReportData }) {
-  const { agents, compSummary, mine } = data;
-  if (!mine || agents.length === 0) return <Empty>Both sides are needed for the scoreboard.</Empty>;
+  const { agents, compSummary, real } = data;
+  if (!real || agents.length === 0) return <Empty>The agent runs and the real result are both needed for the scoreboard.</Empty>;
   const same = agents.length > 1 && agents.every((a) => JSON.stringify(a.findings.h2_cells) === JSON.stringify(agents[0].findings.h2_cells) && a.findings.h1_main.r2_gain === agents[0].findings.h1_main.r2_gain);
   return (
     <>
@@ -90,7 +90,7 @@ function Versus({ data }: { data: ReportData }) {
                 <span className="board__n"><CountUp to={s?.status.differs ?? 0} /></span>
               </div>
               <div className="board__legend"><span>match</span><span>differ</span></div>
-              <p className="board__note">of {s?.n_total ?? '–'} numbers checked against mine · gain {signed(a.findings.h1_main.r2_gain, 3)}</p>
+              <p className="board__note">of {s?.n_total ?? '–'} numbers checked against the real result · gain {signed(a.findings.h1_main.r2_gain, 3)}</p>
             </article>
           );
         })}
@@ -106,7 +106,7 @@ function Versus({ data }: { data: ReportData }) {
             </li>
           ))}
         </ul>
-        <p>All come from one convention: the agent used t-distribution p-values and intervals, I used the normal approximation. No coefficient or cell changes significance.</p>
+        <p>All come from one convention: the agent used t-distribution p-values and intervals, the recomputation the normal approximation fixed in the plan. No coefficient or cell changes significance.</p>
       </div>
     </>
   );
@@ -125,13 +125,13 @@ export default function App() {
 
   const story = useMemo(() => sections(data?.reports.presentation), [data]);
   const body = (re: RegExp) => story.find((s) => re.test(s.heading))?.body ?? null;
-  const mine = data?.mine ?? null;
+  const real = data?.real ?? null;
   const sum = data?.summary ?? null;
 
   return (
     <>
       <div className="deckbar">
-        <a className="deckbar__mark" href="#title"><span className="ball" aria-hidden="true" />Asta · agent vs me</a>
+        <a className="deckbar__mark" href="#title"><span className="ball" aria-hidden="true" />Asta · agent vs reality</a>
         <span className="deckbar__where">
           {SLIDES[current]?.[1]} <span className="deckbar__count">{current + 1} / {SLIDES.length}</span>
         </span>
@@ -145,7 +145,7 @@ export default function App() {
             <div>
               <p className="kicker">Fantacalcio · Serie A 2020–2026</p>
               <h1 id="title-h">Does last season beat the listone?</h1>
-              <p className="lead">An AI agent forecasts and analyses my auction question. I check every number against my own analysis.</p>
+              <p className="lead">An AI agent forecasts and analyses my auction question. Every result is checked against what the data really say.</p>
               <div className="title__cta">
                 <a className="btn btn--primary" href="#question">Start the auction</a>
                 <span className="hint">← → to move between slides</span>
@@ -224,10 +224,10 @@ export default function App() {
 
             <Slide id="forecast" title="The forecast, against reality" kicker="Before seeing any data">
               <p className="lead" {...rv(1)}>{prose(body(/^the forecast/i))}</p>
-              {mine && data.forecasts.length > 0 ? (
+              {real && data.forecasts.length > 0 ? (
                 <div className="forecast">
-                  <div {...rv(2)}><ForecastChart forecasts={data.forecasts} real={mine.h1_by_season} /></div>
-                  <div {...rv(3)}><SignsGrid forecasts={data.forecasts} coefs={mine.h1_in_sample.coefficients} /></div>
+                  <div {...rv(2)}><ForecastChart forecasts={data.forecasts} real={real.h1_by_season} /></div>
+                  <div {...rv(3)}><SignsGrid forecasts={data.forecasts} coefs={real.h1_in_sample.coefficients} /></div>
                 </div>
               ) : <Empty>Forecasts not exported.</Empty>}
               {data.scores.length > 0 && (
@@ -248,23 +248,23 @@ export default function App() {
               )}
             </Slide>
 
-            <Slide id="answer" title="The answer" kicker="H1 · my analysis">
-              {mine ? (
+            <Slide id="answer" title="The real answer" kicker="H1 · from the data, without the agent">
+              {real ? (
                 <div className="split split--chart">
-                  <div {...rv(1)}><H1Chart rows={mine.h1_by_season} main={mine.h1_main.test_season} /></div>
+                  <div {...rv(1)}><H1Chart rows={real.h1_by_season} main={real.h1_main.test_season} /></div>
                   <ul className="claims">
                     {items(body(/^the answer/i)).map((t, i) => <li key={t} {...rv(i + 2)}><Md text={t} inline /></li>)}
                   </ul>
                 </div>
-              ) : <Empty>My analysis is not exported.</Empty>}
+              ) : <Empty>The real result is not exported.</Empty>}
             </Slide>
 
             <Slide id="cells" title="Who is underpriced?" kicker="H2 · 12 role × price-tier cells">
-              {mine ? <div {...rv(1)}><CellsChart cells={mine.h2_cells} /></div> : <Empty>My analysis is not exported.</Empty>}
+              {real ? <div {...rv(1)}><CellsChart cells={real.h2_cells} /></div> : <Empty>The real result is not exported.</Empty>}
             </Slide>
 
-            <Slide id="versus" title="Agent vs me" kicker="The analysis runs" tone="pitch">
-              <p className="lead" {...rv(1)}>{prose(body(/agent vs me/i))}</p>
+            <Slide id="versus" title="Agent vs the real results" kicker="The analysis runs" tone="pitch">
+              <p className="lead" {...rv(1)}>{prose(body(/agent vs/i))}</p>
               <Versus data={data} />
             </Slide>
 
@@ -321,7 +321,7 @@ export default function App() {
               <div className="container">
                 <h2 id="appendix-h">Appendix: the full evidence</h2>
                 <details>
-                  <summary>Why the agent's results differ from mine</summary>
+                  <summary>How the agent's results compare with the real results</summary>
                   {data.reports.why_different ? <Md text={data.reports.why_different} /> : <Empty>Not exported.</Empty>}
                 </details>
                 <details>
@@ -369,7 +369,7 @@ export default function App() {
           <p>
             Data: official fantacalcio.it Statistiche and Quotazioni exports (Classic), seasons 2019–20 to 2025–26, via a pinned public mirror,
             anonymised before any model saw them. Agent: OpenCode with {Array.from(new Set(data?.agents.map((a) => a.run.model).filter(Boolean) ?? [])).join(', ') || 'free models'}, in a
-            sandbox outside the project. My analysis: Python, pandas and statsmodels, code written with help from Claude. No player names on this page.
+            sandbox outside the project. Real result recomputed without the agent: Python, pandas and statsmodels, code written with help from Claude. No player names on this page.
           </p>
           <p className="colophon__meta">20595 Business Analytics, Bocconi. Not affiliated with fantacalcio.it.</p>
         </div>

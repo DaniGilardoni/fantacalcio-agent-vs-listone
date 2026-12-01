@@ -1,20 +1,21 @@
-"""Compare the agent's runs with my analysis.
+"""Compare the agent's runs with the real results.
 
 Three comparisons (common/plan.md, "Agent design"):
-  1. Forecast vs real result: every forecast run (season S, no data) scored against my analysis:
+  1. Forecast vs real result: every forecast run (season S, no data) scored against the real result:
      H1 out-of-sample R² for test season S, coefficient signs, and the 12 cell residuals among season-S rows.
-  2. Agent analysis vs mine: every number in findings.json, item by item.
+  2. Agent analysis vs the real result: every number in findings.json, item by item.
   3. Forecast vs the agent's own analysis: for each model, does its analysis land where its forecast said?
 Plus run-to-run variation of the analysis runs, and the recall check (forecast accuracy by season).
 
-Truth = my tables in results/analysis/tables/ (made by analysis/20_models.py).
+Real result = the tables in results/analysis/tables/ (analysis/20_models.py), computed from the data without the agent
+and cross-checked by analysis/90_crosscheck.py; claims are also tested model-free by check_claims.py.
 Only runs whose output is schema-valid are scored; the others are listed with their errors.
 
 Outputs in results/comparison/:
   forecast_scores.csv      one row per forecast run (summary scores)
   forecast_detail.csv      one row per forecast item (truth, forecast, error, correct)
   forecast_vs_own.csv      forecast vs the same model's analysis runs
-  comparison.csv           agent analysis vs mine, one row per number
+  comparison.csv           agent analysis vs the real result, one row per number
   run_variation.csv        one row per analysis run (key numbers, side by side)
   recall_check.csv         forecast scores by model and season
   summary.json             counts and skipped runs
@@ -75,7 +76,7 @@ def truth() -> dict:
 # ---------- 1. forecast vs real result ----------
 
 def score_forecast(run: dict, ref: dict, ref_label: str) -> tuple[dict, list[dict]]:
-    """Score a forecast against a reference: my analysis (truth) or an agent's analysis run.
+    """Score a forecast against a reference: the real result or an agent's analysis run.
 
     ref keys: h1 (dict r2_a/r2_b/r2_gain for season S), coefs (DataFrame by role,term with 'sign'),
     cells (Series by role,price_tier of mean residual among season-S rows; may be None).
@@ -146,7 +147,7 @@ def agent_ref(run: dict, season: str) -> dict | None:
     return {"h1": {k: row[k] for k in ("r2_a", "r2_b", "r2_gain")}, "coefs": co.set_index(["role", "term"]), "cells": cells}
 
 
-# ---------- 2. agent analysis vs mine ----------
+# ---------- 2. agent analysis vs the real result ----------
 
 def same(a, b) -> bool:
     if a is None or b is None:
@@ -156,44 +157,44 @@ def same(a, b) -> bool:
     return abs(a - b) <= max(1e-4, REL_TOL * abs(b))
 
 
-def compare_analysis(run: dict, mine: dict) -> list[dict]:
+def compare_analysis(run: dict, real: dict) -> list[dict]:
     a = run["data"]
     rows = []
 
-    def add(section, item, agent_v, mine_v):
-        status = "missing_in_agent" if agent_v is None and mine_v is not None else ("match" if same(agent_v, mine_v) else "differs")
-        diff = (agent_v - mine_v) if isinstance(agent_v, (int, float)) and isinstance(mine_v, (int, float)) and not isinstance(agent_v, bool) else None
+    def add(section, item, agent_v, real_v):
+        status = "missing_in_agent" if agent_v is None and real_v is not None else ("match" if same(agent_v, real_v) else "differs")
+        diff = (agent_v - real_v) if isinstance(agent_v, (int, float)) and isinstance(real_v, (int, float)) and not isinstance(agent_v, bool) else None
         rows.append({"run_id": run["run_id"], "model": run["model"], "section": section, "item": item,
-                     "agent": agent_v, "mine": mine_v, "difference": diff, "status": status})
+                     "agent": agent_v, "real": real_v, "difference": diff, "status": status})
 
-    add("sample", "n_rows", a["n_rows"], mine["n_rows"])
-    add("sample", "n_players", a["n_players"], mine["n_players"])
-    for k, v in mine["h1_main"].items():
+    add("sample", "n_rows", a["n_rows"], real["n_rows"])
+    add("sample", "n_players", a["n_players"], real["n_players"])
+    for k, v in real["h1_main"].items():
         add("h1_main", k, a["h1_main"].get(k), v)
     ab = {r["test_season"]: r for r in a["h1_by_season"]}
-    for r in mine["h1_by_season"]:
+    for r in real["h1_by_season"]:
         for k in ("r2_a", "r2_b", "r2_gain"):
             add("h1_by_season", f"{r['test_season']}:{k}", ab.get(r["test_season"], {}).get(k), r[k])
-    add("h1_in_sample", "joint_wald_p", a["h1_in_sample"]["joint_wald_p"], mine["h1_in_sample"]["joint_wald_p"])
+    add("h1_in_sample", "joint_wald_p", a["h1_in_sample"]["joint_wald_p"], real["h1_in_sample"]["joint_wald_p"])
     ac = {(c["role"], c["term"]): c for c in a["h1_in_sample"]["coefficients"]}
-    for c in mine["h1_in_sample"]["coefficients"]:
+    for c in real["h1_in_sample"]["coefficients"]:
         k = (c["role"], c["term"])
         for f in ("estimate", "se", "p_value"):
             add("coefficients", f"{k[0]}:{k[1]}:{f}", ac.get(k, {}).get(f), c[f])
-        mine_sig = c["p_value"] < SIG
+        real_sig = c["p_value"] < SIG
         agent_sig = (ac[k]["p_value"] or 1) < SIG if k in ac else None
-        add("coefficients", f"{k[0]}:{k[1]}:significant", agent_sig, mine_sig)
-    extra = set(ac) - {(c["role"], c["term"]) for c in mine["h1_in_sample"]["coefficients"]}
+        add("coefficients", f"{k[0]}:{k[1]}:significant", agent_sig, real_sig)
+    extra = set(ac) - {(c["role"], c["term"]) for c in real["h1_in_sample"]["coefficients"]}
     for k in sorted(extra):
         rows.append({"run_id": run["run_id"], "model": run["model"], "section": "coefficients", "item": f"{k[0]}:{k[1]}",
-                     "agent": ac[k]["estimate"], "mine": None, "difference": None, "status": "extra_in_agent"})
+                     "agent": ac[k]["estimate"], "real": None, "difference": None, "status": "extra_in_agent"})
     acl = {(c["role"], c["price_tier"]): c for c in a["h2_cells"]}
-    for c in mine["h2_cells"]:
+    for c in real["h2_cells"]:
         k = (c["role"], c["price_tier"])
         for f in ("n", "mean_residual", "ci_low", "ci_high", "p_value", "q_value", "significant", "points_per_credit"):
             add("h2_cells", f"{k[0]}:{k[1]}:{f}", acl.get(k, {}).get(f), c[f])
     acs = {(c["season"], c["role"], c["price_tier"]): c for c in a["h2_cells_by_season"]}
-    for c in mine["h2_cells_by_season"]:
+    for c in real["h2_cells_by_season"]:
         k = (c["season"], c["role"], c["price_tier"])
         for f in ("n", "mean_residual"):
             add("h2_cells_by_season", f"{k[0]}:{k[1]}:{k[2]}:{f}", acs.get(k, {}).get(f), c[f])
@@ -230,7 +231,7 @@ def main() -> None:
     # 1. forecast vs truth
     scores, details = [], []
     for r in forecasts:
-        s, d = score_forecast(r, truth_ref(t, r["season"]), "my_analysis")
+        s, d = score_forecast(r, truth_ref(t, r["season"]), "real_result")
         scores.append(s)
         details += d
     # 3. forecast vs the same model's own analysis runs
@@ -241,7 +242,7 @@ def main() -> None:
             if ref is not None:
                 s, _ = score_forecast(r, ref, f"own_analysis:{a['run_id']}")
                 own.append(s)
-    # 2. agent analysis vs mine
+    # 2. agent analysis vs the real result
     comp = [row for a in analyses for row in compare_analysis(a, t["findings"])]
     var = [variation_row(a) for a in analyses]
 
@@ -255,12 +256,12 @@ def main() -> None:
     if scores:
         sc = pd.DataFrame(scores)
         recall = sc.groupby(["model", "season"])[["h1_abs_err_gain", "coef_accuracy", "cell_mae", "cell_sign_accuracy", "cell_spearman"]].mean().reset_index()
-        print("\nForecast vs my analysis\n" + sc.drop(columns=["reference"]).round(3).to_string(index=False))
+        print("\nForecast vs the real result\n" + sc.drop(columns=["reference"]).round(3).to_string(index=False))
         print("\nRecall check (by model and season)\n" + recall.round(3).to_string(index=False))
     recall.to_csv(out / "recall_check.csv", index=False)
     if comp:
         cd = pd.DataFrame(comp)
-        print("\nAgent analysis vs mine: status counts per run\n" + cd.groupby(["run_id", "status"]).size().unstack(fill_value=0).to_string())
+        print("\nAgent analysis vs the real result: status counts per run\n" + cd.groupby(["run_id", "status"]).size().unstack(fill_value=0).to_string())
     if var:
         print("\nRun variation\n" + pd.DataFrame(var).drop(columns=["answer"]).round(4).to_string(index=False))
 

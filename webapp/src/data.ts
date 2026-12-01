@@ -33,7 +33,7 @@ async function loadReport(): Promise<ReportData | null> {
   const manifest = await getJSON<Manifest>('manifest.json');
   if (!manifest) return null;
   const c = manifest.comparison;
-  const [mine, summary, forecasts, agentFindings, scores, detail, compSummary, claims] = await Promise.all([
+  const [real, summary, forecasts, agentFindings, scores, detail, compSummary, claims] = await Promise.all([
     getJSON<Findings>(manifest.analysis),
     getJSON<Summary>(manifest.summary),
     Promise.all(manifest.forecasts.map((r) => getJSON<Forecast>(r.file))),
@@ -52,7 +52,7 @@ async function loadReport(): Promise<ReportData | null> {
   });
   return {
     manifest,
-    mine,
+    real,
     summary,
     forecasts: forecasts.filter((f): f is Forecast => !!f).sort((a, b) => b.season.localeCompare(a.season)),
     agents: manifest.analyses.flatMap((run, i) => {

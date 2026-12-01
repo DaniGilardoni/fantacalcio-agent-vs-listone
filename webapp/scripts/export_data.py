@@ -2,11 +2,11 @@
 
 Run from the project root:  uv run python webapp/scripts/export_data.py
 
-Copies:   results/analysis/findings.json (my analysis), every collected agent run's findings.json /
+Copies:   results/analysis/findings.json (the real result, computed without the agent), every collected agent run's findings.json /
           forecast.json and run_meta.json, the comparison outputs of results/comparison/compare.py
           (CSV turned into JSON), the reports in results/report/, common/plan.md, the agent's task
           (without its schema) and its rules (agent/AGENTS.md).
-Computes: summary.json: counts by season x role and by role x price tier, from my analysis tables
+Computes: summary.json: counts by season x role and by role x price tier, from the analysis tables
           (results/analysis/tables/10_*.csv). Aggregates only.
 Writes:   manifest.json listing what exists, so the app can show empty states for the rest.
 Never copies data rows, player keys, raw model output or prompts.
@@ -102,7 +102,7 @@ def comparison_summary() -> str | None:
     for run, g in c.groupby("run_id"):
         d = g[g.status != "match"].copy()
         d["field"] = d.item.str.split(":").str[-1]
-        num = pd.to_numeric(d.agent, errors="coerce") - pd.to_numeric(d.mine, errors="coerce")
+        num = pd.to_numeric(d.agent, errors="coerce") - pd.to_numeric(d.real, errors="coerce")
         d["absdiff"] = num.abs()
         out.append({
             "run_id": run,
