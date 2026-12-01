@@ -1,84 +1,94 @@
 # Why the agent's results differ from mine
 
-One section per difference in `results/comparison/comparison.csv`, each linked to the entries in `mistakes.md` that explain it. Status as of 2026-11-29: **two agent runs on the main task** (run 1 `run_20261129T124603Z_…`, run 2 `run_20261129T144742Z_…`, both DeepSeek V4.1 Flash Free) and **two runs on the clarified task** (E3, `run_20261129T150129Z_…_clarified` and `run_20261130T170601Z_…_clarified`), against my analysis (`results/analysis/findings.json`, tenure ≥ 24 months). The D-entries compare run 1 with me; E1 and E3 below test them.
+One section per difference found by `results/comparison/compare.py`, each linked to the entries in `mistakes.md` that explain it. Reference: my analysis, `results/analysis/findings.json` and `results/analysis/tables/` (written without the agent, never shown to it). Agent runs: two forecasts without data (runs 1–2) and two analyses with data (runs 3–4), all DeepSeek V4.1 Flash Free, 2026-12-01.
 
 > DRAFT: written with Claude's help from the comparison outputs; to be checked and rewritten in my own words.
 
-## Where the two sides agree (verified)
+## Where the agent and I agree (verified)
 
-| Quantity | Agent | Me | Check |
+Both analysis runs, compared number by number in `results/comparison/comparison.csv` (333 numbers per run; "match" = within 0.1% or 1e-4):
+
+| Quantity | Agent (runs 3 and 4) | Me | Status |
 |---|---|---|---|
-| Low-risk group size | 3,927 | 3,927 | recomputed in `analysis/10_low_risk_group.py` |
-| Churners / baseline | 561 / 14.29% | 561 / 14.29% | same in all three agent runs |
-| `OnlineSecurity=No & TechSupport=No` | n = 958, 32.15%, not claimed | n = 958, 32.15%, above baseline but no interaction, not claimed | `comparison.csv` row |
-| Under the agent's own definition, a pair above baseline whose two services are both non-elevated | none (all 234 elevated cells contain an elevated single) | none: 0 of my 63 BH-significant pairs | re-check on my tables `10_single_services.csv` + `20_pairs_tested.csv` |
+| Rows, players | 2,164, 888 | 2,164, 888 | match |
+| H1 out of sample, 2025-26: R² A → B | 0.177 → 0.191 | 0.177 → 0.191 | match |
+| Gain and 95% bootstrap interval | +0.014 (−0.0215 to +0.0498) | +0.014 (−0.0215 to +0.0498) | match |
+| H1, each season as test season (6 × 3 values) | identical | | match |
+| 16 in-sample coefficients and their SEs | identical | | match |
+| Joint Wald test | p = 1.7e-11 | p = 1.66e-11 | match |
+| 12 H2 cell means, counts, points per credit | identical | | match |
+| 72 per-season cell residuals | identical | | match |
+| Significant terms / cells | `pv_prev` in all 4 roles; no cell after BH | the same | match |
 
-The agent's arithmetic and its conclusion **under its own definition** are correct. The differences below come from definitions and scope, not from calculation errors.
+288 of 333 numbers match in each run. Runs 3 and 4 are identical to each other on every number, although run 3 was a step-by-step workflow and run 4 ran on its own. My own code was also checked by a second route (`analysis/90_crosscheck.py`: formula API and numpy least squares reproduce H1 and every H2 cell mean to within 4e-13), so the agreement is not two copies of the same bug.
 
----
-
-## D01 — Fibre customers with multiple lines: qualifies for me, not reported by the agent
-
-- **Combination:** `MultipleLines=Yes & InternetService=Fiber optic`
-- **Status in comparison.csv:** analysis_only
-- **Agent says:** not reported. Its rule excludes any combination containing a service that is elevated on its own (Wilson CI above baseline); both `InternetService=Fiber optic` (1.79×) and `MultipleLines=Yes` (1.28×) are elevated by that rule.
-- **I find:** n = 1,336, churn 26.9% (95% CI 24.6–29.3%), 1.88× baseline; positive interaction (OR 2.08, BH q = 0.039). Holds at the 36-month cutoff (1.88×, q = 0.007).
-- **Why they differ:** the task's clause "even though each service on its own is not" is ambiguous. The agent read it as a **filter on the single services** (statistical: CI above baseline ⇒ "elevated on its own"); I read it as a **property of the combination** (it churns more than its two services predict together: a positive interaction). Neither reading is wrong, and the task did not say which.
-- **Practical size:** small. The pair churns only ~1 percentage point more than the no-interaction prediction (26.9% vs 26.0%); most of its excess churn is already explained by fibre alone. For the retention manager this is "fibre customers, especially with several lines", not a hidden combination.
-- **Mistakes:** M01
+**Conclusion: the agent's arithmetic is correct, and with every definition fixed in the task it does not vary between fresh runs.** The differences below are in inference conventions, in prediction, and in interpretation.
 
 ---
 
-## D02 — Phone customers without online backup: qualifies for me, not reported by the agent
+## D01 — p-values, confidence intervals and q-values differ slightly
 
-- **Combination:** `PhoneService=Yes & OnlineBackup=No`
-- **Status in comparison.csv:** analysis_only
-- **Agent says:** not reported, for the same reason as D01: `OnlineBackup=No` (1.45×) is elevated on its own. Interestingly, its "closest" non-elevated cell was the mirror pair `PhoneService=Yes & OnlineBackup=Yes` (1.10×, not significant).
-- **I find:** n = 1,091, churn 22.4% (95% CI 20.0–24.9%), 1.57× baseline; positive interaction (OR 2.93, BH q = 0.023). Holds at 36 months (1.54×, q = 0.028).
-- **Why they differ:** same definitional split as D01. In addition, `PhoneService=Yes` covers about 90% of the group, so this pair is close to `OnlineBackup=No` alone; the interaction is driven by the small no-phone group, where lacking online backup does not raise churn.
-- **Practical size:** small (22.4% vs 21.5% expected without interaction).
-- **Mistakes:** M01
-
----
-
-## D03 — Triples and wider searches: reported by the agent, outside my scope
-
-- **Combination:** `InternetService=Fiber optic & OnlineSecurity=No & TechSupport=No`
-- **Status in comparison.csv:** agent_only (reported, not claimed)
-- **Agent says:** n = 723, churn 37.6%, 2.63×, very strong, but not an answer because all three services are elevated on their own.
-- **I find:** not analysed: my plan restricts combinations to pairs.
-- **Why they differ:** scope. The agent searched combinations of up to 3 services (up to 5 in an exploratory scan, and all 16 categorical columns in a robustness check), with its own minimum cell sizes (50, and 30 in the exploration). None of these choices was in the task, and none was asked about.
-- **Mistakes:** M02
+- **Where:** the other 45 numbers in each analysis run: 2 coefficient p-values, and the 12 H2 cells' intervals (24), p-values (10) and q-values (9).
+- **Agent says:** clustered standard errors with the CR1 small-sample correction and **t-distribution** p-values and intervals with G − 1 degrees of freedom (G = number of players in the sample or cell).
+- **I find:** the same standard errors (statsmodels' cluster-robust covariance, same CR1 correction), with **normal** p-values and intervals.
+- **Why they differ:** a convention `task.md` did not fix (P06). In run 3 the agent asked; the neutral reply ("Your choice …") was given, and it chose t(G−1) and listed the choice. Run 4 made the same choice without asking.
+- **Size:** largest absolute difference 0.011 in a p-value, 0.016 in a q-value, 0.8 fantasy points in an interval bound. The t intervals are wider in every cell: by 0.1–0.5 points for outfield cells and 1.1–1.6 points for the goalkeeper cells (27–36 players each). **No coefficient or cell changes significance** at 5%, and no conclusion changes.
+- **Which is better:** the agent's. With 27–196 players (clusters) per cell, t(G−1) is the more conservative and more standard choice; my normal approximation is slightly too narrow for the goalkeeper cells. I keep my pre-declared method and report this as a limit.
+- **Mistakes:** none on the agent's side (P06 is mine).
 
 ---
 
-## E1 — A second fresh run on the same task: same reading, same answer, wider search
+## D02 — The forecasts: right direction, wrong size, wrong predictors
 
-- **Run:** `results/agent/run_20261129T144742Z_DeepSeek-V4.1-Flash-Free` (DeepSeek V4.1 Flash Free, main task, Build mode throughout)
-- **Prediction (plan):** same numbers; at least one difference in reading or scope.
-- **Result:** same numbers (3,927 customers, 14.29%); **same reading** of the clause (a filter on single services); **same answer** (no combination qualifies; this time it reported none at all). The **scope changed**: combinations of 2 to 6 services instead of 2 to 3, a minimum cell of 30 instead of 50, 9,935 cells tested instead of 1,052. Its own check without any multiple-testing correction still found zero.
-- **What it means:** on this task the agent's reading and answer are stable across fresh runs, so the gap with me is not a one-off draw. Its search choices are not stable: each run decides its own scope and thresholds (M02).
-- **Limit:** one extra run, same model. The planned GLM run was blocked by the free-tier cap on 2026-11-29 and the model was unavailable on 2026-11-30, so E1 says nothing about other models.
-- **Mistakes:** M02
+| | Forecast 2025-26 (run 1) | Real 2025-26 | Forecast 2021-22 (run 2) | Real 2021-22 |
+|---|---|---|---|---|
+| R² price only (A) | 0.50 | 0.177 | 0.55 | 0.249 |
+| R² price + last season (B) | 0.57 | 0.191 | 0.64 | 0.267 |
+| Gain | +0.07 | +0.014 | +0.09 | +0.018 |
+| Coefficient signs right | 7 / 16 | | 8 / 16 | |
+| Cell signs right | 5 / 12 | | 3 / 12 | |
+| Cell mean absolute error | 12.8 points | | 12.0 points | |
+| Cell rank correlation | +0.43 | | −0.55 | |
+
+- **What matches:** the sign of the gain (positive, small) and the four `pv_prev` coefficients (positive in every role) in both forecasts.
+- **What does not:** the explained variance (two to three times too high), the gain (four to five times too high), the predictors (`fm_prev` and the open-play rate forecast positive, real ≈ 0), and the cells (forecast within ±4 points, real within-season values from −30 to +24; signs right no more often than chance).
+- **Why:** the forecast follows a football narrative ("price proxies quality and minutes"; "good players stay good") rather than the design: it ignores that the price already contains last season, and it underestimates the season-to-season noise in fantasy totals. Its stated confidence (0.61 on the signs) exceeds its accuracy (0.44–0.50).
+- **Mistakes:** M01, M02; the cell forecast was also the subject of M03.
 
 ---
 
-## E3 — The clarified task: the agent finds my two pairs, then demands stricter evidence
+## D03 — Recall check: no sign that the forecast was remembered
 
-- **Combination:** `MultipleLines=Yes & InternetService=Fiber optic`, `PhoneService=Yes & OnlineBackup=No`
-- **Run:** `results/agent/run_20261129T150129Z_DeepSeek-V4.1-Flash-Free_clarified` (same model as run 1; the task differs by one sentence defining the clause)
-- **Prediction (plan):** if M01 is right, the agent claims my two pairs.
-- **Result:** it found **exactly** my two pairs with identical figures (n 1,336 and 1,091; churn 26.9% and 22.4%; 26.0% and 21.5% expected without interaction; interaction significant after BH over the pairs, q 0.036 and 0.026 against my 0.039 and 0.023), using the same method (a logistic interaction against the additive prediction). It then **did not claim them**, because it added two stricter checks of its own: BH over all 790 pairs and triples together (q 0.17 and 0.13), and three other definitions of "predicted together", under which the fibre pair's excess turns negative (relative risk −5.8 points, additive risk −2.7 points).
-- **What it means:** M01 is confirmed. With the clause defined, the agent's method and numbers converge on mine; the gap in runs 1 and 2 was the reading of the question, not the arithmetic. What remains is a difference in **how strict** the evidence must be, and the agent's scale point is fair: my two pairs exist on the logistic scale I fixed in advance, are about +0.9 percentage points over the prediction, and are not robust to the choice of scale. I keep my pre-declared method and report this as a limit of the finding.
-- **Second E3 run (2026-11-30):** same two cells, same n and churn, but different choices made without asking: the "predicted together" model fitted on restricted populations (internet users for the add-ons, phone customers for MultipleLines), structural values dropped, minimum cell 40, combinations of 2 to 5 services, BH over 5,274 tests. Expected rates 26.5% and 21.8% instead of 26.0% and 21.5%; interaction p 0.21 for the fibre pair and 0.043 for the backup pair **before** any correction; nothing claimed. It also kept the strict single-service filter as its primary rule, although the clarified sentence says a service may be elevated on its own.
-- **What the two runs together mean:** the definition explains why runs 1 and 2 said "none" (run A converged on my numbers), but even with the definition given, the agent's answer depends on modelling choices it makes alone, and the two E3 runs make different ones. My two pairs are fragile in the same way: they depend on the scale and on the comparison group, not only on the correction.
-- **Mistakes:** M01, M02
+- **Design (plan):** player names and clubs were removed, and the agent forecast an older season (2021-22, very likely in its training data) and a recent one (2025-26, possibly not). Better accuracy on the older season would suggest recall rather than reasoning.
+- **Result (`results/comparison/recall_check.csv`):** the older season is forecast no better: similar errors on H1 (gain error 0.072 vs 0.056), similar coefficient accuracy (0.50 vs 0.44), and *worse* cells (signs right 3/12 vs 5/12, rank correlation −0.55 vs +0.43). The two forecasts agree on 15 of 16 coefficient signs, so the agent gave essentially the same forecast for both seasons.
+- **Reading:** no evidence of recall. With anonymous players and pooled season statistics there was little to recall; the forecasts reflect general beliefs, not knowledge of particular seasons. One forecast per season, one model: this cannot exclude recall in other designs (for example with names).
+- **Mistakes:** none.
+
+---
+
+## D04 — Same numbers, opposite readings: run 3 vs run 4
+
+- **Where:** the `answer` field of the two analysis runs; every number underneath is identical (D01 aside).
+- **Run 3:** "mid-price midfielders are where the auction margin tends to be", for a cell that scores 11.4 points *fewer* than its price predicts (q = 0.26, not significant); and "low-tier players return the most points per credit" offered as a finding, although it is mechanical (prices start at 1 credit).
+- **Run 4:** the correct reading: no cell differs after correction, the midfield gap is not significant, and the points-per-credit gradient is "the price gradient the model already absorbs".
+- **Me:** as run 4. For the manager: follow the price; the one thing it under-weights is how regularly a player played last season (`pv_prev`).
+- **Why they differ:** the interpretation is generated after the computation and nothing checks it against the table; two fresh runs give two readings.
+- **Mistakes:** M05.
+
+---
+
+## D05 — Provenance fields
+
+- **Where:** `model` and `run_id` in `findings.json`.
+- **Agent:** run 3 `model = null` ("no language model produced the analysis"), run 4 `model = "OLS"`; both fixed `run_id` strings.
+- **Me / harness:** the model is recorded by `sync_agent.py collect` in each run's `run_meta.json` (DeepSeek V4.1 Flash Free); the run folder name is the unique id. compare.py uses these, not the agent's fields.
+- **Mistakes:** M06.
 
 ---
 
 ## Overall
 
-- **Same data, same arithmetic, different answers to the question.** Under the agent's reading (filter on singles) there is no answer; under mine (interaction) there are two, both statistically reliable and stable across cutoffs but small in practice. Both sides agree that the high-churn groups among long-tenure customers are driven by single services that are visible on their own: fibre internet, no online security, no tech support, no online backup.
-- **For the retention manager:** there is no hidden service combination worth a campaign of its own; the campaign should target the visible single-service signals (above all fibre customers without security/support add-ons).
-- **The expected agent failure (reporting tiny cells) did not occur in any of the three runs.** With pairs, no cell in this group is below 30 customers; in deeper slices every run set its own minimum (50, 30, 30) and none claimed a pattern from a small cell. My hypothesis about this failure is not supported on this dataset: the agent's real weak point was the reading of an ambiguous question (M01) and self-chosen scope and thresholds (M02), not small samples.
-- **Robustness of my own result:** the agent's two E3 runs showed that my two pairs depend on the scale of the interaction and on the comparison group, and do not survive a correction that also counts larger combinations. They are best read as weak, scale-dependent signals, consistent with the practical conclusion above.
+- **Computation:** correct and reproducible. Once every definition was in `task.md` (the lesson of the churn project, M01–M02 there), two fresh runs, one approved step by step and one on its own, produced the same 288 numbers as my independent analysis. The remaining 45 differences come from one inference convention my task left open, which the agent asked about, chose sensibly and disclosed.
+- **Prediction before looking:** poor. The agent knew the direction of the main effect, but not its size, not which predictors matter beyond the price, and not how noisy the cells are; its confidence was higher than its accuracy. There is no sign that it recalled the seasons.
+- **Interpretation:** unreliable. The same numbers produced a wrong recommendation in one run and a correct one in the next.
+- **For relying on this agent next time:** let it compute, check its numbers once against an independent route, and do the reading myself, claim by claim against the tables. Treat its forecasts as hypotheses about direction only, and never let my answers to its questions carry information about the result.

@@ -1,65 +1,55 @@
 {
-  "generated_at": "2026-11-30T19:57:30+00:00",
-  "config": {
-    "tenure_cutoff_months": 24,
-    "min_cell_size": 30
+ "generated_at": "2026-12-01T22:06:39+00:00",
+ "analysis": "analysis.json",
+ "summary": "summary.json",
+ "forecasts": [
+  {
+   "run_id": "run_20261201T150353Z_DeepSeek-V4.1-Flash-Free_forecast_2025_26",
+   "model": "DeepSeek V4.1 Flash Free",
+   "season": "2025_26",
+   "schema_valid": true,
+   "file": "agent/run_20261201T150353Z_DeepSeek-V4.1-Flash-Free_forecast_2025_26/forecast.json",
+   "notes": "agent/run_20261201T150353Z_DeepSeek-V4.1-Flash-Free_forecast_2025_26/forecast_notes.md"
   },
-  "analysis": "analysis/findings.json",
-  "agent_runs": [
-    {
-      "run_id": "run_20261129T124603Z_DeepSeek-V4.1-Flash-Free",
-      "source": "opencode",
-      "model": "DeepSeek V4.1 Flash Free",
-      "data_mode": null,
-      "variant": "main",
-      "schema_valid": true,
-      "findings": "agent/run_20261129T124603Z_DeepSeek-V4.1-Flash-Free/findings.json",
-      "meta": "agent/run_20261129T124603Z_DeepSeek-V4.1-Flash-Free/run_meta.json"
-    },
-    {
-      "run_id": "run_20261129T144742Z_DeepSeek-V4.1-Flash-Free",
-      "source": "opencode",
-      "model": "DeepSeek V4.1 Flash Free",
-      "data_mode": null,
-      "variant": "main",
-      "schema_valid": true,
-      "findings": "agent/run_20261129T144742Z_DeepSeek-V4.1-Flash-Free/findings.json",
-      "meta": "agent/run_20261129T144742Z_DeepSeek-V4.1-Flash-Free/run_meta.json"
-    },
-    {
-      "run_id": "run_20261129T150129Z_DeepSeek-V4.1-Flash-Free_clarified",
-      "source": "opencode",
-      "model": "DeepSeek V4.1 Flash Free",
-      "data_mode": null,
-      "variant": "clarified",
-      "schema_valid": true,
-      "findings": "agent/run_20261129T150129Z_DeepSeek-V4.1-Flash-Free_clarified/findings.json",
-      "meta": "agent/run_20261129T150129Z_DeepSeek-V4.1-Flash-Free_clarified/run_meta.json"
-    },
-    {
-      "run_id": "run_20261130T170601Z_DeepSeek-V4.1-Flash-Free_clarified",
-      "source": "opencode",
-      "model": "DeepSeek V4.1 Flash Free",
-      "data_mode": null,
-      "variant": "clarified",
-      "schema_valid": true,
-      "findings": "agent/run_20261130T170601Z_DeepSeek-V4.1-Flash-Free_clarified/findings.json",
-      "meta": "agent/run_20261130T170601Z_DeepSeek-V4.1-Flash-Free_clarified/run_meta.json"
-    }
-  ],
-  "comparison": "comparison.json",
-  "run_variation": "run_variation.json",
-  "data_summary": "data_summary.json",
-  "reports": {
-    "why_different": "why_different.md",
-    "mistakes": "mistakes.md",
-    "method": "method.md",
-    "presentation": "presentation.md",
-    "memo_task": "memo_task.md",
-    "memo_rules": "memo_rules.md"
-  },
-  "plan": "plan.md",
-  "comparison_variants": {
-    "clarified": "comparison_clarified.json"
+  {
+   "run_id": "run_20261201T153320Z_DeepSeek-V4.1-Flash-Free_forecast_2021_22",
+   "model": "DeepSeek V4.1 Flash Free",
+   "season": "2021_22",
+   "schema_valid": true,
+   "file": "agent/run_20261201T153320Z_DeepSeek-V4.1-Flash-Free_forecast_2021_22/forecast.json",
+   "notes": null
   }
+ ],
+ "analyses": [
+  {
+   "run_id": "run_20261201T212758Z_DeepSeek-V4.1-Flash-Free",
+   "model": "DeepSeek V4.1 Flash Free",
+   "mode": "workflow: every shell command approved by me",
+   "schema_valid": true,
+   "file": "agent/run_20261201T212758Z_DeepSeek-V4.1-Flash-Free/findings.json"
+  },
+  {
+   "run_id": "run_20261201T214848Z_DeepSeek-V4.1-Flash-Free",
+   "model": "DeepSeek V4.1 Flash Free",
+   "mode": "agent end to end: shell allowed, automatic deny rules",
+   "schema_valid": true,
+   "file": "agent/run_20261201T214848Z_DeepSeek-V4.1-Flash-Free/findings.json"
+  }
+ ],
+ "comparison": {
+  "forecast_scores": "forecast_scores.json",
+  "forecast_detail": "forecast_detail.json",
+  "recall_check": "recall_check.json",
+  "run_variation": "run_variation.json",
+  "summary": "comparison_summary.json"
+ },
+ "reports": {
+  "presentation": "presentation.md",
+  "why_different": "why_different.md",
+  "mistakes": "mistakes.md",
+  "observations": "observations.md",
+  "plan": "plan.md",
+  "task": "task.md",
+  "rules": "rules.md"
+ }
 }

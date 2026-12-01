@@ -1,0 +1,45 @@
+{
+  "run_id": "forecast-2021_22-deepseek-v4.1-flash-free",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "season": "2021_22",
+  "h1": {
+    "r2_a": 0.55,
+    "r2_b": 0.64,
+    "r2_gain": 0.09,
+    "confidence": 0.5,
+    "why": "Initial price already encodes expected quality and minutes, so Model A explains much of total points; prior-season minutes and fantamedia add modest out-of-sample signal."
+  },
+  "coefficient_signs": [
+    {"role": "P", "term": "fm_prev", "sign": "positive", "confidence": 0.6, "why": "Higher prior fantamedia signals quality beyond price."},
+    {"role": "D", "term": "fm_prev", "sign": "positive", "confidence": 0.6, "why": "Prior fantamedia carries quality information not fully priced."},
+    {"role": "C", "term": "fm_prev", "sign": "positive", "confidence": 0.65, "why": "Prior per-game fantamedia persists into current scoring."},
+    {"role": "A", "term": "fm_prev", "sign": "positive", "confidence": 0.65, "why": "Prior per-game fantamedia is a persistent quality signal for forwards."},
+    {"role": "P", "term": "pv_prev", "sign": "positive", "confidence": 0.75, "why": "Prior games with a vote predict current playing time and thus total points."},
+    {"role": "D", "term": "pv_prev", "sign": "positive", "confidence": 0.8, "why": "Prior appearances strongly predict current minutes for defenders."},
+    {"role": "C", "term": "pv_prev", "sign": "positive", "confidence": 0.8, "why": "Prior appearances strongly predict current minutes for midfielders."},
+    {"role": "A", "term": "pv_prev", "sign": "positive", "confidence": 0.8, "why": "Prior appearances strongly predict current minutes for forwards."},
+    {"role": "D", "term": "openplay_rate_prev", "sign": "about_zero", "confidence": 0.45, "why": "Defender attacking returns are rare and noisy beyond price and fantamedia."},
+    {"role": "C", "term": "openplay_rate_prev", "sign": "positive", "confidence": 0.55, "why": "Non-penalty scoring rate is somewhat persistent for midfielders."},
+    {"role": "A", "term": "openplay_rate_prev", "sign": "positive", "confidence": 0.6, "why": "Open-play scoring rate is a persistent signal for forwards."},
+    {"role": "D", "term": "pen_share_prev", "sign": "about_zero", "confidence": 0.55, "why": "Defenders rarely take penalties and the variation is tiny."},
+    {"role": "C", "term": "pen_share_prev", "sign": "about_zero", "confidence": 0.45, "why": "Penalty duties overlap with fantamedia already in the model and are volatile."},
+    {"role": "A", "term": "pen_share_prev", "sign": "positive", "confidence": 0.5, "why": "Being the designated penalty taker is somewhat persistent for forwards."},
+    {"role": "P", "term": "gs_rate_prev", "sign": "negative", "confidence": 0.55, "why": "Higher prior goals-conceded rate signals a weaker defense and lowers GK points, net of price."},
+    {"role": "P", "term": "pen_saved_prev", "sign": "about_zero", "confidence": 0.45, "why": "Penalty saves are rare and noisy, so the coefficient is unlikely to be significant."}
+  ],
+  "cells": [
+    {"role": "P", "price_tier": "low", "mean_residual": -4, "confidence": 0.35, "why": "Cheap or rotational keepers often see little playing time, pulling residuals down in-sample."},
+    {"role": "P", "price_tier": "mid", "mean_residual": 0, "confidence": 0.33, "why": "No strong year-specific deviation expected for mid-priced keepers."},
+    {"role": "P", "price_tier": "high", "mean_residual": 4, "confidence": 0.33, "why": "Expensive starting keepers tend to accumulate minutes and points."},
+    {"role": "D", "price_tier": "low", "mean_residual": 2, "confidence": 0.35, "why": "Cheap defenders who keep starting can slightly beat the price line."},
+    {"role": "D", "price_tier": "mid", "mean_residual": 0, "confidence": 0.33, "why": "Mid-tier defender residuals should be close to zero in-sample."},
+    {"role": "D", "price_tier": "high", "mean_residual": -1, "confidence": 0.33, "why": "Premium defender prices can overpay relative to realized points."},
+    {"role": "C", "price_tier": "low", "mean_residual": 2, "confidence": 0.35, "why": "Low-cost midfielders with minutes can mildly outperform price."},
+    {"role": "C", "price_tier": "mid", "mean_residual": 1, "confidence": 0.33, "why": "Mid-tier midfield residuals expected small and positive."},
+    {"role": "C", "price_tier": "high", "mean_residual": -2, "confidence": 0.33, "why": "Auction premiums on top midfielders can outrun realized points."},
+    {"role": "A", "price_tier": "low", "mean_residual": 3, "confidence": 0.35, "why": "Cheap forwards who get minutes can break out above the price line."},
+    {"role": "A", "price_tier": "mid", "mean_residual": 0, "confidence": 0.33, "why": "Mid-tier forward residuals expected near zero in-sample."},
+    {"role": "A", "price_tier": "high", "mean_residual": -3, "confidence": 0.33, "why": "High-priced forwards often carry a market premium and can fall short on realized points."}
+  ],
+  "overall_reasoning": "From the design alone: fp_total is a season total dominated by games played, and initial price already prices expected quality and minutes, so log price explains most variance and prior terms add a modest amount, mainly through pv_prev and fm_prev. Coefficient signs follow fantacalcio scoring mechanics and persistence of minutes and quality, with penalty-related terms weak or insignificant. Because A_season is fitted on all six seasons including 2021_22, the cell residuals are in-sample deviations from the pooled price relationship and should be small; I forecast mildly positive low-tier and mildly negative high-tier residuals (market premium for expensive players) with low confidence, since cell means are noisy and largely year-specific."
+}

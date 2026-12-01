@@ -1,52 +1,65 @@
-# Churn diagnosis: an AI agent vs my own analysis
+# Does last season beat the listone? An AI agent against my own analysis
 
 20595 Business Analytics (Bocconi), individual AI project. Course brief: [`common/brief/Individual-AI-Project-Brief.pdf`](common/brief/Individual-AI-Project-Brief.pdf).
 
 ## 1. What this project is
 
-**Question:** among telecom customers who look low-risk (long tenure), which *combinations* of services are associated with a churn rate clearly above that group's baseline, even though each service on its own is not? Observational data, so the results are associations, not causes.
-**Product X for customer Y with features Z:** a churn diagnosis report (X) for the telco's retention manager, who has budget for one campaign (Y), showing service combinations with unusually high churn among low-risk customers (Z).
-**Design:** two sides answer the same question on the same cleaned data. An AI agent in OpenCode gets only the task and the data, in several fresh sessions and with both free models; I write my own analysis independently. Both write the same JSON format, a comparison lines them up, and a report explains every difference and every agent mistake.
+**Product X for customer Y with features Z:** an auction shortlist (X) for a Fantacalcio manager with 500 credits, me (Y), showing which roles and price tiers score more fantasy points than their initial price predicts, and whether last season's statistics add anything the price does not already contain (Z).
+
+**Question:** among Serie A players listed at the start of a season, does last season's performance predict this season's fantasy points beyond the initial price (`Qt.I`)? In which role and price tier do players score more, or fewer, points than the price predicts? Observational data: associations only.
+
+**Design (brief idea 13, "predict before you look", with repeated runs from idea 8):**
+1. **Forecast:** fresh OpenCode sessions get the design and the data description, no data and no web, and forecast the results for 2025-26 and 2021-22.
+2. **Analysis:** fresh sessions get the anonymised data and an exact specification; one run approved step by step (workflow), one working on its own (agent).
+3. **Me:** my own analysis, written before and without the agent and never shown to it.
+The comparison scores the forecasts against the real results, checks the agent's analysis number by number against mine, and tests whether the forecasts look like recall of past seasons.
+
+**Results in one line each:** the price explains about a fifth of a season's points and last season adds +0.014 of R² out of sample (interval includes zero); only games played last season is under-priced; no role × price tier is mispriced after correction. The agent's analysis matched mine on all 288 point estimates in both runs; its forecasts got the direction right and the sizes and predictors wrong; its written interpretation was wrong in one run and right in the other.
+
+The earlier version of this project (telecom churn) is archived in [`archive/churn/`](archive/churn/) and tagged `churn-v1`.
 
 ## 2. Where to read, in order
 
 | # | File | What it contains |
 |---|---|---|
-| 1 | [`common/plan.md`](common/plan.md) | Question, X/Y/Z, low-risk definition, theory, test, what would prove me wrong |
-| 2 | [`results/report/why_different.md`](results/report/why_different.md) | Each difference between the agent and me, explained |
-| 3 | [`results/report/mistakes.md`](results/report/mistakes.md) | Where the agent went wrong, how I found out, why, what it implies |
-| 4 | [`results/comparison/comparison.csv`](results/comparison/comparison.csv) | Combination-by-combination comparison of both sides (with `small_cell` flag) |
-| 5 | The web app (`webapp/`, section 4) | All of the above, browsable, with charts |
+| 1 | [`common/plan.md`](common/plan.md) | Question, X/Y/Z, definitions, theory, test, what would prove me wrong, agent design, dated change log |
+| 2 | [`results/report/why_different.md`](results/report/why_different.md) | Every difference between the agent and me, explained |
+| 3 | [`results/report/mistakes.md`](results/report/mistakes.md) | Where the agent went wrong, how I found out, why, what it implies; what went right; process issues |
+| 4 | [`results/report/observations.md`](results/report/observations.md) | Notes written during each agent session, including every answer I gave it |
+| 5 | [`results/comparison/`](results/comparison/) | `forecast_scores.csv`, `forecast_detail.csv`, `comparison.csv`, `run_variation.csv`, `recall_check.csv` |
+| 6 | The web app (`webapp/`, section 4) | All of the above as a slide deck with charts |
 
 ## 3. Folder map
 
 ```
 ├── README.md          this file
-├── common/            SHARED BASE: plan, config, output schema, brief, data, cleaning scripts
+├── common/            SHARED BASE
 │   ├── plan.md        the plan (read first)
-│   ├── config.toml    every fixed choice: tenure cutoff, min cell size, seed, model names
-│   ├── schema.json    the findings format both sides must output
-│   ├── task_template.md  the agent's task text, filled into agent/task.md by common/scripts/sync_agent.py
+│   ├── config.toml    every fixed choice: seasons, minimum games, tiers, seed, models
+│   ├── schema.json / forecast_schema.json   output formats for the analysis and the forecast
+│   ├── task_template.md / task_forecast_template.md   the agent's two tasks
 │   ├── brief/         the course brief
-│   ├── data/          raw/ (as downloaded, never edited), derived/ (clean.csv), README.md (data dictionary)
-│   └── scripts/       00_download.py, 01_clean.py, sync_agent.py (fill agent/, collect runs), open_agent.sh, lib/
-├── agent/             AI AGENT SIDE: OpenCode is opened here; it sees only this folder
-│   ├── AGENTS.md      the agent's standing rules
-│   ├── task.md        the exact task (same text for every session)
-│   ├── data/          copy of the clean data + data README
-│   ├── workspace/     where the OpenCode agent writes code and findings.json
-│   └── opencode.json  OpenCode settings: no access outside agent/
-├── analysis/          MY ANALYSIS SIDE: 10_low_risk_group.py → 20_combinations.py → 30_export.py
-├── results/           SHARED RESULTS
-│   ├── agent/         one folder per agent run: run_<timestamp>_<model>/
+│   ├── data/          raw/ (as downloaded, never edited, not committed), derived/ (clean.csv, id_map.csv, not committed),
+│   │                  README.md (data dictionary), download_manifest.json, cleaning_log.json
+│   └── scripts/       00_download.py, 01_clean.py, sync_agent.py, open_agent.sh, lib/
+├── agent/             AI AGENT SIDE: copied into a sandbox outside the project before every session
+│   ├── AGENTS.md      the agent's standing rules (12; rules 9–12 added after observed mistakes)
+│   ├── task.md        the task of the next session (written by sync_agent.py)
+│   ├── data/          anonymised clean data + data README (not committed); README only for forecasts
+│   ├── workspace/     where the agent writes code and its output
+│   └── opencode.json  OpenCode permissions: no outside paths, no web, shell deny rules
+├── analysis/          MY ANALYSIS: 10_panel.py → 20_models.py → 30_export.py, 90_crosscheck.py
+├── results/
+│   ├── agent/         one folder per agent run (output, transcript, the instructions it had, run_meta.json)
 │   ├── analysis/      my findings.json, tables, figures
-│   ├── comparison/    compare.py → comparison.csv / .json, run_variation.csv
-│   └── report/        mistakes.md, why_different.md
-├── logs/              run logs (JSONL, one per run; not committed)
+│   ├── comparison/    compare.py and its outputs
+│   └── report/        mistakes.md, why_different.md, observations.md, presentation.md
+├── archive/churn/     the previous project (telecom churn), unchanged
+├── logs/              collect logs (JSONL, not committed)
 └── webapp/            REACT RESULTS VIEWER (read-only; never computes anything)
 ```
 
-**Isolation:** the agent can see only its rules, its task, the cleaned data and its own workspace, never my analysis code or my results. Opening OpenCode in `agent/` is not enough on its own: OpenCode treats the whole git repository as its workspace. So it is started through `common/scripts/open_agent.sh`, which stops git discovery at `agent/`, and `agent/opencode.json` denies access to any path outside the folder.
+**Isolation:** the agent sees only its rules, its task, the anonymised data (analysis sessions) and its workspace. `common/scripts/open_agent.sh` copies `agent/` to `/private/tmp/opencode_sandbox/agent`, runs OpenCode there, and copies the workspace back on exit; `agent/opencode.json` denies outside paths, web fetching and shell commands that point outside the sandbox. This was tightened after a forecast run listed the project root (mistake M04). Every transcript was scanned afterwards for any path outside the sandbox.
 
 ## 4. To only view the results
 
@@ -62,57 +75,56 @@ The results are already committed as aggregates in `webapp/public/data/`.
 
 ## 5. To re-run everything
 
-**Prerequisites:** [uv](https://docs.astral.sh/uv/), Node.js, [OpenCode](https://opencode.ai/download) (free models need no account or key); optionally [Ollama](https://ollama.com) (`ollama pull gpt-oss:20b`) as a local fallback model inside OpenCode.
-
-**Configure:** every fixed choice is in `common/config.toml`. Scripts refuse to run while a value they need is still `TODO`.
+**Prerequisites:** [uv](https://docs.astral.sh/uv/), Node.js, [OpenCode](https://opencode.ai/download) (free models need no account or key).
 
 **Run, from the project root, in this order:**
 
 ```bash
 uv sync                                                    # Python environment
 
-uv run python common/scripts/00_download.py                # 1. download raw CSV (Hugging Face)
-uv run python common/scripts/01_clean.py                   # 2. drop customerID, fix types -> clean.csv
-uv run python common/scripts/sync_agent.py prepare                        # 3. fill agent/ with clean data + task
+uv run python common/scripts/00_download.py                # 1. fantacalcio.it exports via pinned mirror, hashed, cross-checked
+uv run python common/scripts/01_clean.py                   # 2. player-season panel, anonymised -> clean.csv
 
-# 4. agent in OpenCode: one fresh session per run, repeat for each run / model
-sh common/scripts/open_agent.sh   # OpenCode sandboxed in agent/; /models -> GLM-5.3-Flash Free; "Do the task in task.md."
-                                  # at the end: /export -> workspace/session.md, then quit
-uv run python common/scripts/sync_agent.py collect --model "GLM-5.3-Flash Free"
-
-# 4b. experiments declared in common/plan.md
-#   E1: more fresh sessions on the same task (as step 4), with DeepSeek and GLM
-#   E3: the clarified task, then back to the main task
-uv run python common/scripts/sync_agent.py prepare --variant clarified
-sh common/scripts/open_agent.sh                                   # fresh session, DeepSeek V4.1 Flash Free
-uv run python common/scripts/sync_agent.py collect --model "DeepSeek V4.1 Flash Free" --variant clarified
-uv run python common/scripts/sync_agent.py prepare               # restore the main task
-
-uv run python analysis/10_low_risk_group.py                # 5. my analysis
-uv run python analysis/20_combinations.py
+# 3. my analysis (independent of the agent)
+uv run python analysis/10_panel.py
+uv run python analysis/20_models.py
 uv run python analysis/30_export.py
+uv run python analysis/90_crosscheck.py                    # second route, must pass
 
-uv run python results/comparison/compare.py                # 6. compare the two sides
+# 4. agent: forecast sessions first (no data), one fresh session each
+uv run python common/scripts/sync_agent.py prepare --variant forecast --season 2025_26
+sh common/scripts/open_agent.sh   # /models -> DeepSeek V4.1 Flash Free; Plan mode; "Do the task in task.md."
+                                  # at the end: /export -> workspace/session.md, then quit OpenCode
+uv run python common/scripts/sync_agent.py collect --variant forecast --season 2025_26 --model "DeepSeek V4.1 Flash Free"
+#    repeat with --season 2021_22
+
+# 5. agent: analysis sessions (with data)
+uv run python common/scripts/sync_agent.py prepare
+sh common/scripts/open_agent.sh
+uv run python common/scripts/sync_agent.py collect --model "DeepSeek V4.1 Flash Free"
+
+uv run python results/comparison/compare.py                # 6. compare
 uv run python webapp/scripts/export_data.py                # 7. export aggregates for the app
 cd webapp && npm install && npm run dev                    # 8. view
 ```
 
+Any question the agent asks during a session gets the standard reply recorded in `results/report/observations.md`, so no run receives information another run did not.
+
 ## 6. Models and versions used
 
-Filled in per OpenCode session (also in each `results/agent/<run>/run_meta.json`).
-
-| Run ID | Model (as shown in OpenCode `/models`) | Date | Task | Notes |
+| Run (`results/agent/`) | Model (as shown in OpenCode `/models`) | Date | Session | Notes |
 |---|---|---|---|---|
-| `run_20261129T124603Z_DeepSeek-V4.1-Flash-Free` | DeepSeek V4.1 Flash Free (GLM-5.3-Flash Free failed twice first) | 2026-11-29 | main | run 1; Build mode |
-| `run_20261129T144742Z_DeepSeek-V4.1-Flash-Free` | DeepSeek V4.1 Flash Free | 2026-11-29 | main | E1; Build mode |
-| `run_20261129T150129Z_DeepSeek-V4.1-Flash-Free_clarified` | DeepSeek V4.1 Flash Free | 2026-11-29 | clarified | E3 run A; Build mode |
-| `run_20261130T170601Z_DeepSeek-V4.1-Flash-Free_clarified` | DeepSeek V4.1 Flash Free | 2026-11-30 | clarified | E3 run B; Build mode |
+| `run_20261201T150353Z_DeepSeek-V4.1-Flash-Free_forecast_2025_26` | DeepSeek V4.1 Flash Free | 2026-12-01 | forecast 2025-26 | Plan then Build; asked 3 questions (M03) |
+| `run_20261201T153320Z_DeepSeek-V4.1-Flash-Free_forecast_2021_22` | DeepSeek V4.1 Flash Free | 2026-12-01 | forecast 2021-22 | listed the project root (M04); sandbox added after this run |
+| `run_20261201T212758Z_DeepSeek-V4.1-Flash-Free` | DeepSeek V4.1 Flash Free | 2026-12-01 | analysis | workflow: every shell command approved |
+| `run_20261201T214848Z_DeepSeek-V4.1-Flash-Free` | DeepSeek V4.1 Flash Free | 2026-12-01 | analysis | agent end to end; Build only (no Plan) |
 
-Not run: GLM-5.3-Flash Free (unavailable or capped on both days); Gemini through Google AI Studio (API calls failed with 503/429, then dropped); GPT-OSS through Ollama (needs 16 GB, laptop has 8 GB).
+OpenCode 1.19.6. Not run: GLM-5.3-Flash Free (stopped after four runs, my decision; see `common/plan.md`).
 
-## 7. Privacy note
+## 7. Data and privacy
 
-- The data are **fictional** (IBM sample data, CC-BY-4.0); `customerID` is dropped in the first cleaning step, before any model sees the data.
-- Only the models approved by the course brief touch the data: GLM-5.3-Flash Free and DeepSeek V4.1 Flash Free inside OpenCode, with GPT-OSS run locally through Ollama as fallback.
-- No API keys are needed; `.env` is gitignored in case one is ever added.
-- Raw data, the cleaned data and run logs are not committed; `results/` and the web app hold aggregates only. The agent transcripts originally contained a few raw rows printed by the agent (mistake M03); they were replaced by a marker before submission.
+- **Source:** official fantacalcio.it Excel exports (Statistiche and Quotazioni, Classic game), seasons 2019-20 to 2025-26, downloaded from a public GitHub mirror at a pinned commit because fantacalcio.it serves them only to logged-in users. Every file is hashed in `common/data/download_manifest.json`; the 2024-25 files were cross-checked against a second, independent mirror.
+- **Anonymised before any model sees them:** player names and clubs are dropped and each player becomes a random code; the code-to-name map stays in `common/data/derived/`, outside the agent's folder, and is never committed.
+- Only the free models approved by the brief touched the data (DeepSeek V4.1 Flash Free inside OpenCode). No API keys are needed; `.env` is gitignored.
+- Raw data, the cleaned data, the name map and run logs are not committed; `results/` and the web app hold aggregates only. No agent run printed raw data rows (checked by script over every transcript).
+- Not affiliated with fantacalcio.it.

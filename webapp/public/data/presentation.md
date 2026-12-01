@@ -1,82 +1,66 @@
 # Presentation: one slide per section
 
-> Short text for each slide of the results page. The full evidence stays in why_different.md, mistakes.md and method.md (the page's appendix). DRAFT: written with Claude's help; rewrite in my own words.
+> Short text for each slide of the results page (`webapp/`). The full evidence stays in `why_different.md`, `mistakes.md`, `observations.md` and `common/plan.md` (the page's appendix). DRAFT: written with Claude's help; rewrite in my own words.
 
-## The problem
+## The question
 
-A telecom retention manager can afford **one** campaign. Customers with 24+ months of tenure look safe, yet **561 of 3,927** still left.
+Every summer I sit at a Fantacalcio auction with **500 credits**. The listone gives every player an initial price, set by fantacalcio.it's editors. Does last season tell me something the price does not already know?
 
-Is there a **hidden combination of services** that marks them, when no single service does?
+- X: an auction shortlist, which kinds of players are underpriced
+- Y: a Fantacalcio manager (me) with 500 credits
+- Z: per role and price tier, points above or below what the price predicts
 
-## Why an AI agent
+## The data
+
+Six seasons of official fantacalcio.it exports, joined player by player: the price at the start of each season, last season's statistics, this season's fantasy points. Players are anonymous codes; names and clubs never reach the agent.
+
+## Why an agent
 
 ### What it can do
-Write and run the code, test hundreds of combinations and document every step, in minutes and for free.
+Write the models, run them on six seasons and report every number in a fixed format, in minutes and for free.
 
 ### What can go wrong
-It decides alone how to read the question, how far to search and how strict to be. With thousands of tests, flukes can look like findings.
+Guess instead of measure, read its own results wrongly, or look where it should not: in the churn project it decided on its own what the question meant.
 
-## The memo
+## Predict before you look
 
-### task.md
-- The question and the low-risk definition (tenure ≥ 24 months)
-- The exact output format
-- Neutral: no hint of what I expect
+1. **Forecast.** A fresh session gets the design and the data description, no data, no web. It forecasts the results for 2025-26 and for 2021-22.
+2. **Analysis.** Two more fresh sessions get the data and the same exact specification: one approved step by step, one working on its own.
+3. **Me.** My own analysis, written before and without the agent, never shown to it.
 
-### AGENTS.md
-- Never touch the data
-- Report row counts and every choice
-- Ask before deviating from the task
-- No causal claims
+## The forecast
 
-## The agent's reading
+The agent knew which way the main effect goes, not how big it is, nor which statistics matter beyond the price.
 
-- Tests each service alone first
-- Throws out every combination containing an elevated service
-- Searches combinations of 2 to 6 services
+## The answer
 
-**A valid answer is a combination of services that each look harmless.**
+- The price explains about a fifth of a season's fantasy points; last season adds only **+0.014** of R² out of sample, and the interval includes zero.
+- The one thing the price under-weights is **games played last season**: positive in every role.
+- No role or price tier scores more or less than its price predicts once 12 comparisons are corrected for.
 
-## My reading
+## Agent vs me
 
-- Tests every pair, groups of 30+ customers
-- Asks whether the pair churns more than its two services predict together
-- Fixed every choice in a plan before running
-
-**A valid answer is a combination that is worse than the sum of its parts.**
-
-## The differences
-
-- D01: Fibre with multiple lines: 26.9% churn. I claim it; the agent filtered it out because fibre alone is already high.
-- D02: Phone without online backup: 22.4% churn. Same story: no backup alone is already high.
-- D03: Fibre without security and support: 37.6%. The agent looked at it; my analysis covers pairs only.
-
-## The test
-
-I added **one sentence** to the task, defining the ambiguous clause, and ran the agent twice more.
-
-- Run A found **exactly my two pairs**, with identical numbers.
-- Run B found the same groups but compared them differently, and the effect weakened or vanished.
-- Both still claimed **nothing**: each chose its own, stricter rules of evidence.
+Both analysis runs reproduced my numbers exactly: every coefficient, R², residual and count. The only differences are p-values and intervals, from a convention my task left open and the agent chose and disclosed.
 
 ## What went wrong
 
-- M01: It picked a reading of an ambiguous question without asking, and that reading decided the answer.
-- M02: Every run chose its own scope, group sizes and corrections; no two runs used the same rules.
-- M03: Every run printed raw data rows first. Harmless here (fictional data), a leak with real customers.
+- M01 [yellow]: Forecast that the price explains half the points; it explains a fifth.
+- M02 [yellow]: Forecast that last season's fantamedia and goals matter beyond the price; they do not. More confident than accurate.
+- M03 [red]: Tried to hand its forecast back to me as a multiple-choice question.
+- M04 [red]: Listed the project folder outside its sandbox; fixed before the analysis runs.
+- M05 [red]: Read its own table backwards and pointed the manager to an overpriced cell; the next run read it right.
+- M06 [yellow]: Wrote the wrong model name, twice, in two different ways.
 
-## Conclusion
+## For my auction
 
-- **The arithmetic is reliable:** same customers, same rates, in every run.
-- **The answer is not:** it depends on choices the agent makes alone.
-- **For the manager:** no hidden combination. Target fibre customers without security and support add-ons.
-- **The failure I expected never came:** no flukes from tiny groups.
+- Follow the listone price: it already contains last season.
+- Pay a little more for players who played regularly last season.
+- Do not chase cheap players for "points per credit": that gradient is the price at work, not a bargain.
 
-## What I would do next time
+## Next time
 
-1. Define every term that can change the answer
-2. Fix the rules of evidence in the task
-3. Make the agent plan first, and approve the plan
-4. Add the new rules: no raw rows, ask when unsure
-5. Never trust a single run
-6. Keep an independent check of the key numbers
+1. Let the agent compute; check its numbers once by a second route.
+2. Read every sentence it writes against the table it cites.
+3. Treat its forecasts as directions, never as sizes.
+4. Decide in advance a neutral answer to every question it may ask.
+5. Isolate it physically, then check every command it ran.

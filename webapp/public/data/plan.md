@@ -1,114 +1,127 @@
 # Plan
 
-> Written before looking at any churn numbers. Changes after that point are dated and explained at the bottom.
+> DRAFT 2026-12-01, written with Claude's help, before looking at any player statistic, price or score. At this point only file names, sheet sizes and column headers had been printed (`common/scripts/00_download.py`). Changes after this point are dated and explained in the change log at the bottom.
 
 ## Product X for customer Y with features Z
 
-- **X — product:** a churn diagnosis report.
-- **Y — customer:** the telco's retention manager, who has budget for **one** campaign.
-- **Z — features:** which service combinations are associated with unusually high churn among customers who look low-risk.
+- **X — product:** an auction shortlist: which kinds of players are underpriced at the start-of-season auction.
+- **Y — customer:** a Fantacalcio manager (me) with **500 credits** to build a squad at the summer auction.
+- **Z — features:** for each role and price tier, whether players deliver more fantasy points than their initial price (quotazione iniziale, `Qt.I`) predicts, and whether last season's performance tells me something the price does not already contain.
+
+Why this matters to Y: the official price is set by fantacalcio.it before the season and anchors every auction. If it already contains everything last season tells us, studying last season's numbers is wasted effort; if not, the gap is where the cheap points are.
 
 ## Research question
 
-Among customers who look low-risk, which combinations of services are associated with a churn rate clearly above that group's baseline, even though each service on its own is not?
+Among Serie A players listed at the start of a season, does last season's performance (fantamedia, appearances, goals and assists) predict this season's fantasy output **beyond** the initial price? And in which roles and price tiers do players score more than their price predicts?
 
 Observational data: associations only, no causal claims.
 
-## Low-risk definition
+## Data
 
-- Low-risk = tenure ≥ **24** months (value in `common/config.toml`, `[low_risk] tenure_cutoff_months`).
-- Fixed on 2026-11-29, before seeing any churn figure from this dataset. Reasons:
-  1. **Contract structure.** The longest contract in the data is two years, and EU telecom law caps consumer commitment periods at 24 months (European Electronic Communications Code, Directive (EU) 2018/1972, Art. 105). A customer with tenure ≥ 24 months has outlasted even the longest commitment and has chosen to stay at least once; "low-risk" therefore means "has already passed a renewal decision", a definition that does not depend on this dataset's churn rates.
-  2. **Literature on tenure and retention.** Cohort retention rates typically rise with tenure, because customers with a high propensity to churn leave early (Fader & Hardie, 2007, *How to Project Customer Retention*, J. Interactive Marketing 21(1); Fader, Hardie, Liu, Davin & Steenburgh, 2018, J. Interactive Marketing 43). Survival analyses of telecom churn describe the same shape: high hazard in the first months, then a decline and a stable phase. Customers past 24 months are past that early high-risk phase.
-  3. **Group size.** A higher cutoff (e.g. 36 months) shrinks the low-risk group, so more service combinations fall into very small cells and my own analysis loses power to check the agent. 24 months keeps the group as large as the contract argument allows.
-- Deliberately **not** used: published tenure/churn curves computed on this same IBM Telco dataset (common in online notebooks), since that would choose the cutoff from the data's own results.
-- Robustness check (decided now, run later): repeat the main analysis with a 36-month cutoff and report whether the flagged combinations hold.
+- fantacalcio.it official exports, via a pinned public mirror (`common/data/download_manifest.json`): **Statistiche** 2019-20 … 2025-26 (Pv, Mv, Fm, Gf, Gs, Rp, Rc, R+, R-, Ass, Amm, Esp, Au per player and season) and **Quotazioni** 2018-19 … 2026-27 (role R, Qt.I, Qt.A, FVM; sheet `Ceduti` = players who left Serie A during the season).
+- Players are linked across files by the fantacalcio.it `Id`.
+- Unit of analysis: one **player-season** *t*, with price at the start of *t*, performance in *t−1*, outcome in *t*.
+- Seasons *t* = 2020-21 … 2025-26 (six seasons; 2019-20 provides the first *t−1*; 2026-27 is in progress and not used).
+
+## Definitions (all values in `common/config.toml`)
+
+- **Sample.** A player-season *t* is included when the player is in Quotazioni *t* (sheet `Tutti` or `Ceduti`) **and** played at least `min_prior_apps` (**5**) games with a vote in Serie A in *t−1* (Statistiche *t−1*, `Pv`).
+  - Why: prior-season performance is the predictor, so it must exist; five games keeps fantamedia from resting on one or two votes.
+  - Side effect, accepted: this also removes most January arrivals from abroad, whose `Qt.I` was set mid-season and was never an auction price. Players who changed club inside Serie A in January stay in, with their summer price.
+  - Consequence, stated: the result covers **returning Serie A players only**, not newcomers or players from promoted clubs without a Serie A season.
+  - `Ceduti` players stay in: they were bought at the summer auction, and leaving is part of the risk Y bears.
+- **Role.** Classic role `R` from Quotazioni *t* (P, D, C, A).
+- **Outcome (primary).** Season fantasy points `FP_t = Fm_t × Pv_t`. A player in Quotazioni *t* who never got a vote has `FP_t = 0` (logged). Why total and not average: an auction pays for availability as well as quality; a player who plays 10 games at 7.0 is worth less to Y than one who plays 35 at 6.5.
+- **Outcome (secondary).** Fantamedia `Fm_t`, only for players with `Pv_t ≥ min_outcome_apps` (**10**).
+- **Price.** `log(Qt.I_t)`. Log because prices are bounded at 1 and right-skewed; a credit matters more at the bottom of the list than at the top.
+- **Prior performance (the only predictors beyond price; no others are added).**
+  - `Fm_{t−1}` (fantamedia), `Pv_{t−1}` (games with a vote).
+  - *Open-play bonus rate* `(Gf − R+ + Ass)_{t−1} / Pv_{t−1}`: goals not from penalties, plus assists, per game.
+  - *Penalty share* `Rc_{t−1} / Pv_{t−1}`: penalties taken per game, a proxy for being the designated taker.
+  - Goalkeepers: `Gs_{t−1} / Pv_{t−1}` (goals conceded per game) and `Rp_{t−1}` (penalties saved) replace the two bonus terms.
+  - Penalties are separated from open-play goals because the evidence below says *who takes the shots* persists across seasons while *finishing luck* does not; the two should have opposite signs once price is held fixed.
+- **Not available, stated as limits:** age (not in the files; age curves are a known driver of decline), expected goals (no shot data), club changes over the summer beyond the club name, which is dropped for the agent.
+- **Price tier.** Tertile of `Qt.I` within role and season: low, mid, high. Within role and season because price scales differ by role and drift between seasons.
 
 ## Theory
 
-Written on 2026-11-30, after the results; it states the reasoning behind the question and is checked against the results, not used to choose them.
-
-- **Why long-tenure customers still leave.** Past the 24-month commitment, a customer stays because switching is costly or the offer is still good. Churn among them should therefore come from two forces: **price exposure** (a large monthly bill that a competitor can undercut) and **low switching costs** (few add-ons that tie the customer to the provider).
-- **Why a combination could matter beyond its parts.** Some bundles could combine both forces: fibre with several phone lines raises the bill (price exposure), while missing protective add-ons (online security, backup, tech support) leaves nothing that is hard to move elsewhere (low switching cost). If the forces reinforce each other, the bundle should churn more than its parts predict: a positive interaction.
-- **What the results say about it.** The single-service signals fit the theory well: the elevated services are fibre (price) and the missing add-ons (switching cost). The bundle part of the theory is only weakly supported: the two pairs with a positive interaction add about one percentage point over what their parts predict, and the effect depends on the scale and on the comparison group (agent E3 runs). Among long-tenure customers, price exposure and missing add-ons act mostly **additively**, not as hidden bundles.
+- **How the price is made.** fantacalcio.it states that initial prices are **not** produced by an algorithm: the editorial staff set them from the player's history, his prospects and his reputation ("blasone"); only the in-season updates (`Qt.A`) are algorithmic [1]. So `Qt.I` is a human forecast, and H1 asks how much of last season the editors already price in.
+- **The price should already contain most of last season.** The editors see last season's numbers, so the gain from adding prior performance should be small.
+- **What a human price may miss.**
+  1. *Availability:* editors price quality; injuries and rotation decide appearances, so `Pv_{t−1}` may carry information the price under-weights. Daily-fantasy prices have been found not to adjust fully for injuries [2].
+  2. *Regression to the mean in finishing:* goals above expectation persist only weakly from one season to the next, while shot volume is much more stable [3][4]. A season of lucky open-play goals raises the price more than it should, so the open-play bonus rate should have a **negative** coefficient given price.
+  3. *Roles persist:* the penalty taker usually keeps the job, so penalty share should have a **positive** coefficient given price.
+  4. *Reputation:* pricing on "blasone" predicts overpriced high-tier players, as in other sports markets where decision makers overvalue the most visible picks [5].
+  5. *Cheap tail:* low-price players are mostly bench players with `FP ≈ 0`; a few become starters. The low tier should have the largest spread, and its mean residual depends on how many breakouts there are.
+- **Expected direction:** adding prior performance improves prediction a little (out-of-sample R² gain > 0 but small); open-play bonus rate negative, penalty share positive, `Pv_{t−1}` positive given price; the high tier has a negative mean residual; no cell is mispriced by a large margin.
 
 ## Test
 
-Fixed 2026-11-29, before running my own analysis (see the change log for what I had seen by then). Scripts: `analysis/10_…`, `20_…`, `30_…`.
+Scripts: `analysis/10_…`, `20_…`, `30_…` (to be written after this plan is fixed).
 
-1. **Low-risk group and baseline.** Tenure ≥ 24 months; baseline = churn rate of that group, with a 95% Wilson interval.
-2. **Single services.** For each of the nine service columns (PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV, StreamingMovies) and each value: n, churn rate, ratio to baseline, Wilson CI. Reported for context; **not** used as a filter.
-3. **Pairs.** Every pair of values from two different service columns. Pairs that are not real combinations are dropped before testing: a pair whose customers are exactly those of one of its two singles (e.g. `InternetService=No` & `OnlineSecurity=No internet service`), and pairs that select exactly the same customers as an earlier pair.
-4. **Minimum cell size.** Only pairs with n ≥ `min_cell_size` (30) are tested; smaller cells are kept in the tables with a `small_cell` flag and never reported as findings.
-5. **Two tests per eligible pair.**
-   - *Above baseline:* exact one-sided binomial test of the pair's churn count against the baseline rate.
-   - *Combination beyond its parts* (my definition of "even though each service on its own is not"): logistic regression of churn on the two service indicators and their product, within the low-risk group; one-sided Wald test that the interaction coefficient is > 0. A positive interaction means the pair churns more than the two services' separate associations predict together. If a 2×2 cell has no churners or only churners, the interaction is not estimable and the pair is not tested.
-6. **Multiple comparisons.** Benjamini–Hochberg false-discovery-rate control at α = 0.05, applied separately to each family of tests (all eligible pairs). Chosen over Bonferroni because there are hundreds of correlated tests and the goal is a short, reliable list for one campaign, not zero false positives at any cost.
-7. **Confidence intervals.** 95% Wilson score intervals: well behaved for small n and rates near 0 or 1, unlike the normal approximation.
-8. **"Clearly above baseline, as a combination"** = n ≥ 30, **and** BH-adjusted p < 0.05 for being above baseline, **and** a positive interaction with BH-adjusted p < 0.05.
-9. **Robustness.** Repeat with a 36-month cutoff (`20_combinations.py --cutoff 36`).
+1. **Build the panel** and print, for every filter, the rows before and after and the reason.
+2. **H1 — does last season add information beyond price?**
+   - Model A: `FP_t ~ role + role × log(Qt.I_t)` (OLS).
+   - Model B: Model A `+` the prior-performance terms listed under Definitions, each with its own slope per role (role-specific columns set to 0 where they do not apply).
+   - `A_season`, `B_season`: the same plus season fixed effects. The out-of-sample models have no season term, because the effect of a season not yet seen cannot be estimated; the in-sample models and H2 do.
+   - The coefficients of Model B, fitted on all six seasons with player-clustered standard errors, give the signs the theory predicts.
+   - *Out-of-sample (main):* fit A and B on 2020-21 … 2024-25, predict 2025-26. Report R² (1 − SSE/SST, SST around the 2025-26 mean) and RMSE of A and B, and the gain B − A with a 95% percentile bootstrap interval (2,000 resamples of the 2025-26 rows, models not refitted, seed 42).
+   - *Every season:* the same with each season in turn as the test season (leave-one-season-out).
+   - *In-sample:* `B_season` on all six seasons, standard errors clustered by player (a player appears in several seasons); joint Wald test that all prior-term coefficients are 0; each coefficient with its p-value.
+3. **H2 — who scores more than the price predicts?**
+   - Residual of `A_season` (fitted on all seasons) for each player-season = points above or below what the price predicts.
+   - Mean residual for each role × price tier (12 cells), with a 95% interval clustered by player (residual regressed on a constant); test of mean = 0.
+   - Benjamini–Hochberg at α = 0.05 over the 12 cells.
+   - Also reported in Y's currency: points per credit by cell.
+4. **Secondary outcome:** steps 2–3 with `Fm_t` (players with `Pv_t ≥ 10`).
+5. **Robustness:** `min_prior_apps` = 10 instead of 5.
+6. **Not done:** no player-level shortlist with names in any write-up; no causal claim about why a cell is underpriced.
 
 ## What would prove me wrong
 
-- No pair passes step 8: the high-churn pairs are explained by their single services (additive), so there is no "hidden" combination for the campaign.
-- Qualifying pairs exist but vanish at the 36-month cutoff: the pattern is fragile.
-- Qualifying pairs rest on cells just above n = 30 with wide intervals: the evidence is too thin for a campaign decision.
+- The out-of-sample gain of Model B is ≤ 0 or its interval includes 0: last season adds nothing to the price, and Y should simply follow the price.
+- The gain is large (say > 0.10 R²): the price ignores information it could have used, against the theory that the editors already price last season.
+- The open-play bonus-rate coefficient is positive, or the penalty-share coefficient is not: no regression-to-the-mean penalty, or roles do not carry over.
+- The high tier has a positive mean residual: no reputation premium.
+- A role × tier cell survives BH with a mean residual of more than about 20 fantasy points a season: a large mispricing, against the theory.
 
-## Agent comparison
+## Agent design: "Predict before you look" (brief idea 13) + repeated runs (idea 8)
 
-- Agent side: **OpenCode only**, opened in `agent/`. Models: GLM-5.3-Flash Free, and DeepSeek V4.1 Flash Free for the cross-model check; fallback GPT-OSS 20B via Ollama inside OpenCode. One fresh session per run; the exact model is recorded at collection.
-- Design (brief idea 8, "many agents, one question"): the same task in several fresh sessions and with both free models; differences between runs are measured in `results/comparison/run_variation.csv`.
-- Dropped: one-shot API runs (Gemini via AI Studio). See change log.
-- Expected failure: after slicing a small low-risk group by service combinations, some cells hold only a handful of customers; an agent may report extreme churn rates from tiny cells as real patterns (small samples, multiple comparisons).
-- How I will check: my own analysis in `analysis/` (written without the agent), compared in `results/comparison/`.
+- **Agent side:** OpenCode only, opened in `agent/` through `common/scripts/open_agent.sh`. Models: GLM-5.3-Flash Free and DeepSeek V4.1 Flash Free; fallback GPT-OSS 20B via Ollama if memory allows. One fresh session per run; Plan mode first, then Build.
+- **Names never reach the agent.** `01_clean.py` replaces player names with the fantacalcio.it `Id` re-coded to an anonymous id, and drops the club name. The mapping stays in `common/data/derived/`, outside the agent's folder. This follows the brief's privacy rule and removes the easiest route to recall.
+- **F — forecast session (no data).** The agent gets the task and the data description (`data/README.md`) but no data file. It writes `forecast.json` for one season *S*: (1) the out-of-sample R² of A and B and the gain when *S* is the test season (scored against the leave-one-season-out result); (2) the sign of every `B_season` coefficient (season-independent, so the two forecast sessions should agree: a consistency check); (3) the mean `A_season` residual of each role × tier cell among the rows of season *S*. Each forecast has a confidence (0–1) and a one-line reason. Two fresh sessions: *S* = **2025-26** and *S* = **2021-22**. Web fetching is denied in `agent/opencode.json` and forbidden in the task, so a forecast cannot be looked up.
+- **A — analysis session (with data).** A fresh session runs the analysis and writes `findings.json` in the same schema as my own analysis.
+- **Me:** my analysis in `analysis/`, written without the agent and never shown to it.
+- **Comparisons:**
+  1. forecast vs real result (mine): how good is the agent at predicting before looking?
+  2. agent analysis vs mine: does it reach the same numbers and the same reading?
+  3. forecast vs the agent's own analysis: does seeing the data change its verdict, or does it defend its forecast?
+- **Recall check.** If the forecast is clearly better for 2021-22 (very likely in the models' training data) than for 2025-26 (possibly not), the "prediction" may be partly recall of Serie A history. I am not sure what each model's training cut-off is; this is stated as a limit, not hidden.
+- **Runs planned:** F ×2 and A ×2 with DeepSeek; the same with GLM if available. Every run is collected and reported.
+- **Rules carried over from the churn project** (`agent/AGENTS.md` rules 9–11): never print raw rows; stop and ask on ambiguous terms; use only the thresholds in `task.md`. Every definition above is written into `task.md` so the agent has no clause to resolve alone (the main mistake of the churn project, M01).
+- **Expected failures:** (a) the forecast leans on football narratives ("strikers are overpriced") rather than the design; (b) the agent analysis drops the zero-point players or uses average instead of total points without asking; (c) it adds predictors (club, age) not in the task; (d) it treats in-sample fit as predictive accuracy.
 
-## Follow-up experiments (declared 2026-11-29, before running them)
+## References
 
-Declared after the first agent run and my own analysis were complete. They test the agent, not my analysis: my analysis stays fixed as the reference and is not changed in response to any result below. Every run is collected and reported, including runs where the agent agrees with me. The main comparison (run 1) stays the main result; these experiments are reported in a separate section.
+1. fantacalcio.it, *Algoritmo Quotazioni Fantacalcio®: come funziona* — https://www.fantacalcio.it/regolamenti/algoritmo-quotazioni
+2. Losak, J. (2021), *Player Pricing Mechanisms and the Daily Fantasy Sport Chance Versus Skill Debate*, Syracuse University — https://surface.syr.edu/sportmanagement/65 ; summary: https://news.clemson.edu/study-says-skill-strategies-exist-in-daily-fantasy-sports-games/
+3. Wharton Sports Analytics, *Beyond Expected Goals* (research note) — https://wsb.wharton.upenn.edu/beyond-expected-goals/
+4. Analytics FC (2025), *Are some players consistently good finishers?* — https://analyticsfc.co.uk/blog/2025/02/11/are-some-players-consistently-good-finishers/ ; Böttger & Vischer (2026), Münster discussion paper — https://ideas.repec.org/p/zbw/umiodp/340032.html
+5. Massey, C. & Thaler, R. (2005), *Overconfidence vs. Market Efficiency in the National Football League*, NBER w11270 — https://www.nber.org/papers/w11270
+6. Age curves (limit, not tested): ESPN, *Soccer age curves* — https://global.espn.com/football/story/_/id/37467220/soccer-age-curves-show-goalkeepers-central-defenders-peak-latest
 
-### E1 — Run-to-run and cross-model variation
-
-- **Question:** given the identical task, do fresh agent sessions reach the same answer?
-- **Design:** `agent/task.md` and `agent/AGENTS.md` unchanged from run 1. Two more fresh DeepSeek V4.1 Flash Free sessions, and one or two GLM-5.3-Flash Free sessions if that model is available. One session per run, prompt "Do the task in task.md.", Plan mode first, then Build once the plan is read. Collected with `common/scripts/sync_agent.py collect`.
-- **Known difference from run 1:** run 1 went straight to Build mode; these runs start in Plan mode, as the brief prescribes. The two effects (Plan mode and a fresh draw) cannot be separated; this is stated, not hidden.
-- **Measured:** low-risk n and baseline; how each run reads "even though each service on its own is not"; combination sizes searched; minimum cell size; number of combinations claimed and which ones; any claim from a cell under 30 customers. `results/comparison/run_variation.csv` and the pairwise overlap of claimed sets.
-- **Prediction:** all runs agree on n = 3,927 and the 14.29% baseline; at least one run reads the clause differently from run 1, or searches a different scope.
-- **What would contradict it:** every run reproduces run 1's reading, scope and result (then the agent is consistent on this task, which is itself a finding).
-
-### E3 — Clarified task
-
-- **Question:** is the gap between the agent and me caused only by the ambiguous clause (mistake M01)?
-- **Design:** the same task with one sentence added that defines the clause, and nothing else changed: *"A combination qualifies when its churn rate is clearly above the low-risk baseline and also higher than its services' churn rates would predict together (the combination adds risk beyond its parts); a service may be elevated on its own."* The sentence states the definition only: no method, no expected result, nothing about cell sizes. Two fresh DeepSeek V4.1 Flash Free sessions (the same model as run 1, so the task is the only change), Plan mode first. Stored as separate runs marked `variant: clarified`.
-- **Prediction (if M01 is right):** the agent claims `MultipleLines=Yes & InternetService=Fiber optic` and `PhoneService=Yes & OnlineBackup=No`, possibly with others it finds in its wider search.
-- **What would contradict it:** with the clarified task the agent still claims none of my two pairs. Then the gap is not only the definition, and I compare methods step by step (test, correction, minimum cell size, scope) to find the rest.
-- **Partial outcomes:** one of the two pairs, or different pairs: each is inspected against my tables and explained in `why_different.md`.
-
-### Results of E1 and E3 (2026-11-29)
-
-**Update 2026-11-30:** after the daily cap reset, the second E3 run was completed (`run_20261130T170601Z_DeepSeek-V4.1-Flash-Free_clarified`, again Build mode only); see the E3 bullet below. The GLM run of E1 was not possible: GLM-5.3-Flash Free was unavailable on 2026-11-30 as well, so E1 measures variation within one model only.
-
-**Runs completed on 2026-11-29: one per experiment, not the two planned.** E1: one extra DeepSeek run (`run_20261129T144742Z_DeepSeek-V4.1-Flash-Free`). E3: one clarified run (`run_20261129T150129Z_DeepSeek-V4.1-Flash-Free_clarified`). The second E3 run and the GLM run were stopped by OpenCode's free-tier daily cap ("Free limit reached") on 2026-11-29 around 16:20; GPT-OSS was not an option (it needs 16 GB of memory, this laptop has 8 GB). Both sessions also ran entirely in Build mode, so the planned Plan-first condition was not met. The findings below therefore rest on one run each and are reported as such.
-
-- **E1, prediction held in part.** As predicted, the numbers matched exactly (3,927 customers, 14.29% baseline). Against the prediction, the agent read the key clause the same way as run 1 (a filter on single services) and again claimed nothing. What changed was the scope: combinations of 2 to 6 services instead of 2 to 3, a minimum cell of 30 instead of 50, 9,935 cells tested instead of 1,052. On this task the agent is consistent in its reading and its answer, and inconsistent in its search choices.
-- **E3, prediction held in part (the "partial outcome" foreseen above).** Given the definition, the agent used the same method as mine (a logistic interaction against the additive prediction) and found exactly my two pairs with identical figures: n 1,336 and 1,091, churn 26.9% and 22.4%, predicted-without-interaction 26.0% and 21.5%, interaction significant after BH over the pairs (q 0.036 and 0.026; mine 0.039 and 0.023). It did **not** claim them, because it added two stricter checks of its own: BH over all 790 pairs **and** triples (q 0.17 and 0.13), and alternative definitions of "predicted together", under which one pair's excess turns negative (multiplicative relative risk, additive risk). This confirms M01: the gap in runs 1 and 2 came from the clause, not from the arithmetic. The remaining gap is a difference in how strict the evidence must be.
-- **E3, second run (2026-11-30): the two E3 runs disagree with each other.** The second run found the same two cells (same n and churn) but built the "predicted together" model differently, on restricted populations (internet users for add-ons, phone customers for MultipleLines), dropped the structural "No internet service" values, set a minimum cell of 40 and corrected over 5,274 combinations of 2 to 5 services. Under those choices the expected rates are 26.5% and 21.8%, and the interaction is not significant for the fibre pair even before correction (LRT p 0.21; 0.043 for the backup pair). It also kept the strict single-service filter as its primary rule although the clarified task allows elevated services. So with the clause defined, the agent's result still depends on modelling choices it makes alone, and my two pairs depend on the choice of comparison group as well as on the scale.
-- **What this does not change:** my analysis keeps its pre-declared method (pairs, logistic scale, BH over pairs). The agent's scale point is recorded as an interpretation: my two pairs are real on the logistic scale and small in practice (about +0.9 percentage points over the prediction), and they are not robust to the choice of scale.
+Sources 3, 4 and 6 are analytics notes, not peer-reviewed; they are used for the direction of the expected effects, not for numbers.
 
 ## Change log
 
 | Date | Change | Why |
 |---|---|---|
-| 2026-11-30 | Three rules added to `agent/AGENTS.md` (from M01, M02, M03) | As the brief asks after each mistake. Added after all agent runs, so no run used them |
-| 2026-11-30 | E1 closed without the GLM run | GLM-5.3-Flash Free unavailable again; E1 therefore covers variation within DeepSeek only |
-| 2026-11-30 | Theory section written | After the results, stated as such; checked against them, not used to choose them |
-| 2026-11-30 | `min_cell_size = 30` confirmed | Never binding in practice: no service pair in the low-risk group has between 1 and 29 customers |
-| 2026-11-30 | Second E3 run completed after the daily cap reset | Planned run; result recorded under E3 |
-| 2026-11-29 | E1 and E3 closed with one run each (planned: two DeepSeek runs for E3, one or two GLM runs for E1) | OpenCode's free daily cap stopped further sessions ("Free limit reached", about 16:20); GPT-OSS needs 16 GB and this laptop has 8 GB; OpenCode Go is paid and not on the approved list. Results recorded above with the shortfall stated |
-| 2026-11-29 | Follow-up experiments E1 (variation across fresh runs and models) and E3 (clarified task) declared, with predictions | Run 1 showed a gap explained by one ambiguous clause; E3 tests that explanation, E1 measures how stable the agent's answer is. Declared before running either; my analysis is not changed |
-| 2026-11-29 | First agent run done with DeepSeek V4.1 Flash Free instead of GLM-5.3-Flash Free | GLM returned "Model is unavailable" twice in the session; switched to the other approved free model, as the brief prescribes |
-| 2026-11-29 | Test fixed (steps 1–9 above): interaction-based definition of "combination", BH correction, Wilson CIs, logistic regression with interaction terms | Chosen before running my own analysis. Disclosure: by then I had seen the first agent run's summary (low-risk n = 3,927, baseline ≈ 14.3%, no combination meeting its own stricter criterion). That run showed the result hinges on how "not elevated on its own" is defined; I chose the interaction definition because it is the statistical meaning of "the combination matters beyond its parts", not to obtain a different answer. My code was written with help from Claude (Anthropic) in this repository, never shown to the agent |
-| 2026-11-29 | API runs dropped; agent side is OpenCode only | A one-shot API call cannot run code, so the model would have to estimate rates by reading ~7,000 rows as text: not a fair test of an analysis agent. In practice the free tier also failed: `gemini-3.6-flash` returned 503/429 on every attempt (2 runs × 6 attempts), so no API run ever completed and no API result was seen |
-| 2026-11-29 | API model switched from `gemini-3.8-flash` to `gemini-3.6-flash` | 3.8 overloaded on the free tier (503 UNAVAILABLE, then 504 even on a one-line test); no 3.8 run completed, so no result was seen before switching. Also observed: requesting `gemini-3.5-flash` was answered by `gemini-3.6-flash` (silent re-routing), so 3.6 is requested by its own name |
-| 2026-11-29 | Blank TotalCharges set to 0 in cleaning | Expected only for tenure-0 customers (not yet billed, so 0 is the true value); 01_clean.py counts and logs them and stops if any non-blank value is non-numeric; these customers are outside the ≥24-month group |
-| 2026-11-29 | Low-risk cutoff set to tenure ≥ 24 months (robustness: 36) | Contract length + EECC Art. 105 + retention literature; fixed before any churn numbers |
-| 2026-11-29 | API model set to `gemini-3.8-flash` | Newest Flash text model on the AI Studio key; fixed before any run |
+| 2026-12-01 | Project pivoted from telecom churn (archived in `archive/churn/`, tag `churn-v1`) to Fantacalcio auction | Make the project personal; keep the frame (agent vs my analysis, agent mistakes) |
+| 2026-12-01 | Data: fantacalcio.it exports via pinned GitHub mirror; 2024-25 cross-checked against a second mirror | fantacalcio.it returns HTTP 403 to scripts. Stats identical; prices agree on `Qt.I` and role, differ only in snapshot-dependent `Qt.A`/FVM |
+| 2026-12-01 | Agent runs stopped after four DeepSeek runs (2 forecasts, 2 analyses); GLM runs 5–8 not done | My decision: the four runs cover every comparison in the plan; run-to-run variation is therefore within one model only |
+| 2026-12-01 | Analysis run 3 = **workflow** (every shell command approved by me); run 4 onwards = **agent end to end** (shell allowed, with automatic deny rules for paths outside the sandbox, web and installs, `agent/opencode.json`) | As the brief asks: main analysis once step by step and once by the agent on its own. Safety checked afterwards by scanning every command and written file |
+| 2026-12-01 | Agent sandbox moved outside the project (`open_agent.sh`), shell commands need approval, `AGENTS.md` rule 12 | Forecast run 2021_22 listed the project root with a shell command; `external_directory: deny` does not cover shell. Applies from the first analysis run; forecast runs 1–2 used the old setup and read nothing outside `agent/` |
+| 2026-12-01 | Field `h2_cells_by_season` added to the agent's task and to both findings files (mean `A_season` residual per cell per season) | So comparison 3 (forecast vs the agent's own analysis) can score the cell forecasts too. Added after my analysis was run, before any agent session; no result of mine changes |
+| 2026-12-01 | Models specified exactly for the agent's task: out-of-sample models without season effects (an unseen season's effect cannot be estimated), `A_season`/`B_season` for in-sample and H2; leave-one-season-out moved from robustness into H1 (it scores the 2021-22 forecast); forecast quantities defined; web fetch denied for the agent | Before any statistic, price or score was looked at |
+| 2026-12-01 | Literature added: price is set by editors, not an algorithm [1]; finishing regresses, shot roles persist [3][4]; DFS prices miss injuries [2]; reputation premium [5]. Bonus rate split into open-play goals+assists and penalty share; goalkeeper terms defined; reputation and age stated | Still before any statistic, price or score was looked at |
+| 2026-12-01 | Plan drafted with defaults (outcome = Fm × Pv; min 5 prior games; test season 2025-26; forecast seasons 2021-22 and 2025-26) | Before any statistic, price or score was looked at |

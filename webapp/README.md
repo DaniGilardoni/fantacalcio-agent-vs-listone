@@ -1,6 +1,6 @@
 # Results viewer (React)
 
-A read-only, static web app that shows the project's results. It computes nothing: it only reads the files in `public/data/`, which hold aggregates and reports, never customer rows.
+A read-only, static web app that presents the project as a slide deck. It computes nothing: it only reads the files in `public/data/`, which hold aggregates and reports, never player rows, names or player codes.
 
 ## View
 
@@ -12,21 +12,28 @@ npm run dev            # http://localhost:5173
 npm run build && npm run preview
 ```
 
-## The page
+Arrow keys move between slides; `#slide-id` links work (for example `#forecast`).
 
-One page, read top to bottom, built for the grader:
+## The deck
 
-| Section | Shows | Reads |
+| Slide | Shows | Reads |
 |---|---|---|
-| Hero ledger | each agent run and my analysis side by side: low-risk n, baseline, combinations reported, combinations claimed | `agent/<run>/findings.json`, `analysis/findings.json` |
-| The question | the research question, X/Y/Z, the low-risk definition | (static) |
-| Where the answers split | every combination either side claimed or the agent reported, both verdicts, link to the reason | `comparison.json` |
-| Every combination, by size | one chart: cell size (log) against churn rate, the 30-customer limit, the baseline | `comparison.json` |
-| Why they differ | the D-entries of `why_different.md`, key fields shown | `why_different.md` |
-| Where the agent went wrong | the M-entries of `mistakes.md`, full entry behind a disclosure | `mistakes.md` |
-| What I checked | the verification table from `why_different.md` | `why_different.md` |
+| Kick-off | the question and the 500-credit budget | — |
+| The question | X / Y / Z | `presentation.md` |
+| The listone | rows, players, seasons, share never played, players per role | `summary.json` |
+| Why an agent | what it can do, what can go wrong | `presentation.md` |
+| Predict before you look | the three sessions: forecast, analysis, me | `presentation.md` |
+| The forecast | forecast vs real R² (chart), the 16 coefficient signs (sheet, per forecast season), cell scores, recall check | `agent/*/forecast.json`, `analysis.json`, `forecast_scores.json` |
+| The answer | out-of-sample R² per test season, A vs B (chart) | `analysis.json` |
+| Who is underpriced | the 12 role × price-tier residuals with 95% CIs (chart) | `analysis.json` |
+| Agent vs me | match / differ scoreboard per analysis run, what the differences are | `comparison_summary.json`, `agent/*/findings.json` |
+| Cards shown | M01–M06 as yellow and red cards | `presentation.md` |
+| For my auction · Next time | conclusions and implications | `presentation.md` |
+| Appendix | `why_different.md`, `mistakes.md`, the agent's own answers and choices, `observations.md`, `plan.md`, the task and rules | as named |
 
-Every section shows a plain message when its file does not exist yet. Design: Hallmark redesign (theme Almanac); the CSS stamp at the top of `src/styles.css` records the decisions.
+Slide wording lives in `results/report/presentation.md`, so it can be edited without touching code. Every section shows a plain message when its file is missing.
+
+**Design.** Matchday-programme theme: pitch green with chalk lines, programme paper, gold credit coins, referee cards. Role colours (P/D/C/A) and the two chart series were checked with a colour-blindness validator; the role letter is always printed next to the colour. Charts are inline SVG with hover and keyboard tooltips; on phones they scroll sideways inside their card instead of shrinking. Not affiliated with fantacalcio.it; no logos or brand assets are used.
 
 ## Refresh the data
 
@@ -36,4 +43,4 @@ From the project root, after `results/` changes:
 uv run python webapp/scripts/export_data.py
 ```
 
-It copies only findings JSON, the comparison, the reports and `common/plan.md`, and computes aggregate data summaries (counts and churn rates per group). No rows, prompts or raw model output.
+It copies my findings, every collected agent run's `findings.json` / `forecast.json`, the outputs of `results/comparison/compare.py`, the reports and the plan, and writes `summary.json` from my analysis tables. No rows, player codes, prompts or raw model output.

@@ -1,0 +1,38 @@
+[
+ {
+  "run_id": "run_20261201T150353Z_DeepSeek-V4.1-Flash-Free_forecast_2025_26",
+  "model": "DeepSeek V4.1 Flash Free",
+  "season": "2025_26",
+  "reference": "my_analysis",
+  "h1_abs_err_r2_a": 0.3229836123,
+  "h1_abs_err_r2_b": 0.379003076,
+  "h1_abs_err_gain": 0.0560194637,
+  "h1_gain_sign_correct": true,
+  "coef_n": 16,
+  "coef_accuracy": 0.4375,
+  "coef_mean_conf": 0.61875,
+  "cell_n": 12,
+  "cell_mae": 12.7669781681,
+  "cell_sign_accuracy": 0.4166666667,
+  "cell_spearman": 0.4253134687,
+  "cell_mean_conf": 0.325
+ },
+ {
+  "run_id": "run_20261201T153320Z_DeepSeek-V4.1-Flash-Free_forecast_2021_22",
+  "model": "DeepSeek V4.1 Flash Free",
+  "season": "2021_22",
+  "reference": "my_analysis",
+  "h1_abs_err_r2_a": 0.3011083585,
+  "h1_abs_err_r2_b": 0.3726801842,
+  "h1_abs_err_gain": 0.0715718256,
+  "h1_gain_sign_correct": true,
+  "coef_n": 16,
+  "coef_accuracy": 0.5,
+  "coef_mean_conf": 0.609375,
+  "cell_n": 12,
+  "cell_mae": 12.0443540424,
+  "cell_sign_accuracy": 0.25,
+  "cell_spearman": -0.5502859467,
+  "cell_mean_conf": 0.3366666667
+ }
+]

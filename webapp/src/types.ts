@@ -1,96 +1,136 @@
-// Mirrors common/schema.json and the files written by compare.py / export_data.py.
+// Mirrors common/schema.json, common/forecast_schema.json and the files written by export_data.py.
 
-export interface Finding {
-  combination: string[];
+export type Role = 'P' | 'D' | 'C' | 'A';
+export type Tier = 'low' | 'mid' | 'high';
+
+export interface OosRow {
+  test_season: string;
+  r2_a: number;
+  r2_b: number;
+  r2_gain: number;
+  rmse_a: number | null;
+  rmse_b: number | null;
+}
+
+export interface Coef {
+  role: Role;
+  term: string;
+  estimate: number;
+  se: number | null;
+  p_value: number | null;
+}
+
+export interface Cell {
+  role: Role;
+  price_tier: Tier;
   n: number;
-  churn_rate: number;
-  ratio_to_baseline: number | null;
+  mean_residual: number;
   ci_low: number | null;
   ci_high: number | null;
   p_value: number | null;
-  claimed_significant: boolean;
-  notes: string;
+  q_value: number | null;
+  significant: boolean;
+  points_per_credit: number | null;
+}
+
+export interface SeasonCell {
+  season: string;
+  role: Role;
+  price_tier: Tier;
+  n: number;
+  mean_residual: number;
 }
 
 export interface Findings {
   side: 'agent' | 'analysis';
   run_id: string;
   model: string | null;
-  low_risk_definition: string;
-  baseline_churn_rate: number;
-  n_low_risk: number;
-  findings: Finding[];
+  n_rows: number;
+  n_players: number;
+  h1_main: OosRow & { gain_ci_low: number | null; gain_ci_high: number | null };
+  h1_by_season: OosRow[];
+  h1_in_sample: { joint_wald_p: number | null; coefficients: Coef[] };
+  h2_cells: Cell[];
+  h2_cells_by_season: SeasonCell[];
+  answer: string;
   choices_made: string[];
+}
+
+export interface Forecast {
+  run_id: string;
+  model: string | null;
+  season: string;
+  h1: { r2_a: number; r2_b: number; r2_gain: number; confidence: number; why: string };
+  coefficient_signs: { role: Role; term: string; sign: 'positive' | 'negative' | 'about_zero'; confidence: number; why: string }[];
+  cells: { role: Role; price_tier: Tier; mean_residual: number; confidence: number; why: string }[];
+  overall_reasoning: string;
+}
+
+export interface ForecastScore {
+  run_id: string;
+  season: string;
+  h1_abs_err_r2_a: number;
+  h1_abs_err_gain: number;
+  coef_accuracy: number;
+  coef_mean_conf: number;
+  cell_mae: number;
+  cell_sign_accuracy: number;
+  cell_spearman: number;
+}
+
+export interface ForecastItem {
+  run_id: string;
+  season: string;
+  part: 'h1' | 'coef_sign' | 'cell';
+  item: string;
+  truth: number | string;
+  forecast: number | string;
+  correct: boolean | null;
+  confidence: number;
+}
+
+export interface ComparisonSummary {
+  run_id: string;
+  n_total: number;
+  status: Record<string, number>;
+  differs_by: { section: string; field: string; n: number; max_abs_diff: number }[];
+}
+
+export interface Summary {
+  n_rows: number;
+  n_players: number;
+  seasons: string[];
+  counts: ({ season: string } & Record<Role, number>)[];
+  by_role_tier: { role: Role; price_tier: Tier; n: number; qt_i_min: number; qt_i_median: number; qt_i_max: number; fp_mean: number; points_per_credit: number }[];
+  share_zero_apps: number;
 }
 
 export interface ManifestRun {
   run_id: string;
-  source: string | null;
   model: string | null;
   schema_valid: boolean | null;
-  variant?: string;
-  findings: string | null;
-  meta: string | null;
+  file: string | null;
 }
 
 export interface Manifest {
-  generated_at: string | null;
-  config: { tenure_cutoff_months: number | null; min_cell_size: number | null };
+  generated_at: string;
   analysis: string | null;
-  agent_runs: ManifestRun[];
-  comparison: string | null;
-  comparison_variants?: Record<string, string | null>;
-  reports: { why_different: string | null; mistakes: string | null; method?: string | null; presentation?: string | null; memo_task?: string | null; memo_rules?: string | null };
-}
-
-export interface ComparisonRow {
-  combination_key: string;
-  combination: string;
-  status: 'both' | 'agent_only' | 'analysis_only' | 'neither';
-  small_cell: boolean;
-  analysis_reported: boolean;
-  analysis_n: number | null;
-  analysis_churn_rate: number | null;
-  analysis_significant: boolean;
-  agent_runs_total: number;
-  agent_runs_reporting: number;
-  agent_runs_flagged: number;
-  agent_n_min: number | null;
-  agent_n_max: number | null;
-  agent_churn_rate_min: number | null;
-  agent_churn_rate_max: number | null;
-}
-
-export interface Claim {
-  combination_key: string;
-  combination: string;
-  source: 'agent' | 'analysis';
-  run_id: string;
-  n: number | null;
-  churn_rate: number | null;
-  claimed_significant: boolean;
-  small_cell: boolean;
-}
-
-export interface Comparison {
-  min_cell_size: number;
-  analysis: { baseline_churn_rate: number; n_low_risk: number } | null;
-  rows: ComparisonRow[];
-  claims: Claim[];
+  summary: string | null;
+  forecasts: (ManifestRun & { season: string; notes: string | null })[];
+  analyses: (ManifestRun & { mode: string | null })[];
+  comparison: Record<'forecast_scores' | 'forecast_detail' | 'recall_check' | 'run_variation' | 'summary', string | null>;
+  reports: Record<'presentation' | 'why_different' | 'mistakes' | 'observations' | 'plan' | 'task' | 'rules', string | null>;
 }
 
 /** Everything the page shows, loaded once. */
 export interface ReportData {
   manifest: Manifest;
-  analysis: Findings | null;
-  agents: Findings[];
-  comparison: Comparison | null;
-  /** Experiment E3: runs on the clarified task, and their own comparison with my analysis. */
-  clarified: { agents: Findings[]; comparison: Comparison | null };
-  why: string | null;
-  mistakes: string | null;
-  method: string | null;
-  presentation: string | null;
-  memoTask: string | null;
-  memoRules: string | null;
+  mine: Findings | null;
+  summary: Summary | null;
+  forecasts: Forecast[];
+  agents: { run: Manifest['analyses'][number]; findings: Findings }[];
+  scores: ForecastScore[];
+  detail: ForecastItem[];
+  compSummary: ComparisonSummary[];
+  reports: Partial<Record<keyof Manifest['reports'], string>>;
 }

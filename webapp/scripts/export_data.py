@@ -2,44 +2,39 @@
 
 Run from the project root:  uv run python webapp/scripts/export_data.py
 
-Copies:   results/analysis/findings.json, results/agent/run_*/findings.json + run_meta.json,
-          results/comparison/comparison.json, results/comparison/run_variation.csv (as JSON),
-          results/report/why_different.md, results/report/mistakes.md, results/report/method.md, results/report/presentation.md,
-          agent/task.md (without its schema) and agent/AGENTS.md (the memo), common/plan.md
-Computes: data_summary.json from common/data/derived/clean.csv, aggregates only
-          (rows, overall churn, churn by tenure group, churn by service value, low-risk group size).
+Copies:   results/analysis/findings.json (my analysis), every collected agent run's findings.json /
+          forecast.json and run_meta.json, the comparison outputs of results/comparison/compare.py
+          (CSV turned into JSON), the reports in results/report/, common/plan.md, the agent's task
+          (without its schema) and its rules (agent/AGENTS.md).
+Computes: summary.json: counts by season x role and by role x price tier, from my analysis tables
+          (results/analysis/tables/10_*.csv). Aggregates only.
 Writes:   manifest.json listing what exists, so the app can show empty states for the rest.
-Never copies data rows, raw model output or prompts.
+Never copies data rows, player keys, raw model output or prompts.
 """
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "common" / "scripts"))
 
-from lib.config import (  # noqa: E402
-    CLEAN_CSV,
-    PLAN_PATH,
-    RESULTS_AGENT,
-    RESULTS_ANALYSIS,
-    RESULTS_COMPARISON,
-    RESULTS_REPORT,
-    is_todo,
-    load_config,
-)
+from lib.config import PLAN_PATH, RESULTS_AGENT, RESULTS_ANALYSIS, RESULTS_COMPARISON, RESULTS_REPORT, TASK_TEMPLATE  # noqa: E402
 from lib.logs import utc_now  # noqa: E402
 
 OUT = ROOT / "webapp" / "public" / "data"
-SERVICE_COLUMNS = [
-    "PhoneService", "MultipleLines", "InternetService", "OnlineSecurity", "OnlineBackup",
-    "DeviceProtection", "TechSupport", "StreamingTV", "StreamingMovies",
-]
-TENURE_BINS = [0, 7, 13, 25, 37, 49, 61, 73]
-TENURE_LABELS = ["0-6", "7-12", "13-24", "25-36", "37-48", "49-60", "61-72"]
+TABLES = RESULTS_ANALYSIS / "tables"
+
+# How each analysis run was driven (results/report/observations.md); not recorded in run_meta.json.
+RUN_MODE = {
+    "run_20261201T212758Z_DeepSeek-V4.1-Flash-Free": "workflow: every shell command approved by me",
+    "run_20261201T214848Z_DeepSeek-V4.1-Flash-Free": "agent end to end: shell allowed, automatic deny rules",
+}
 
 
 def reset_out() -> None:
@@ -59,108 +54,108 @@ def copy(src: Path, rel: str) -> str | None:
     return rel
 
 
-def data_summary(cutoff) -> dict | None:
-    if not CLEAN_CSV.exists():
+def write_json(obj, rel: str) -> str:
+    (OUT / rel).write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return rel
+
+
+def csv_json(src: Path, rel: str) -> str | None:
+    if not src.exists():
         return None
-    import pandas as pd
+    df = pd.read_csv(src)
+    return write_json(json.loads(df.to_json(orient="records")), rel)
 
-    df = pd.read_csv(CLEAN_CSV)
-    churn = (df["Churn"] == "Yes").astype(int)
 
-    def agg(mask=None):
-        c = churn if mask is None else churn[mask]
-        return {"n": int(c.size), "churn_rate": float(c.mean()) if c.size else None}
+def task_without_schema() -> str | None:
+    if not TASK_TEMPLATE.exists():
+        return None
+    text = TASK_TEMPLATE.read_text(encoding="utf-8")
+    text = re.sub(r"\n## Output schema[\s\S]*$", "\n", text).rstrip() + "\n\n*(The JSON schema that followed is in `common/schema.json`.)*\n"
+    (OUT / "task.md").write_text(text, encoding="utf-8")
+    return "task.md"
 
-    band = pd.cut(df["tenure"], bins=TENURE_BINS, labels=TENURE_LABELS, right=False)
-    by_tenure = [{"group": str(g), **agg(band == g)} for g in TENURE_LABELS]
-    by_service = {}
-    for col in [c for c in SERVICE_COLUMNS if c in df.columns]:
-        by_service[col] = [{"value": str(v), **agg(df[col] == v)} for v in sorted(df[col].dropna().unique())]
-    low_risk = None
-    if cutoff is not None:
-        low_risk = {"definition": f"tenure >= {cutoff} months", **agg(df["tenure"] >= cutoff)}
-    return {
-        "n_rows": int(len(df)),
-        "n_columns": int(df.shape[1]),
-        "overall_churn_rate": float(churn.mean()),
-        "tenure_cutoff_months": cutoff,
-        "low_risk": low_risk,
-        "by_tenure_group": by_tenure,
-        "by_service": by_service,
+
+def summary() -> str | None:
+    counts, tiers = TABLES / "10_counts.csv", TABLES / "10_by_role_tier.csv"
+    if not counts.exists() or not tiers.exists():
+        return None
+    c = pd.read_csv(counts).set_index("season")
+    t = pd.read_csv(tiers)
+    findings = json.loads((RESULTS_ANALYSIS / "findings.json").read_text(encoding="utf-8"))
+    obj = {
+        "n_rows": findings["n_rows"],
+        "n_players": findings["n_players"],
+        "seasons": list(c.index),
+        "counts": [{"season": s, **{r: int(c.loc[s, r]) for r in ["P", "D", "C", "A"]}} for s in c.index],
+        "by_role_tier": json.loads(t.round(4).to_json(orient="records")),
+        "share_zero_apps": float((t.share_zero_apps * t.n).sum() / t.n.sum()),
     }
+    return write_json(obj, "summary.json")
+
+
+def comparison_summary() -> str | None:
+    src = RESULTS_COMPARISON / "comparison.csv"
+    if not src.exists():
+        return None
+    c = pd.read_csv(src)
+    out = []
+    for run, g in c.groupby("run_id"):
+        d = g[g.status != "match"].copy()
+        d["field"] = d.item.str.split(":").str[-1]
+        num = pd.to_numeric(d.agent, errors="coerce") - pd.to_numeric(d.mine, errors="coerce")
+        d["absdiff"] = num.abs()
+        out.append({
+            "run_id": run,
+            "n_total": int(len(g)),
+            "status": {k: int(v) for k, v in g.status.value_counts().items()},
+            "differs_by": [{"section": s, "field": f, "n": int(len(x)), "max_abs_diff": float(x.absdiff.max())}
+                           for (s, f), x in d.groupby(["section", "field"])],
+        })
+    return write_json(out, "comparison_summary.json")
 
 
 def main() -> None:
-    cfg = load_config()
-    cutoff = cfg.get("low_risk", {}).get("tenure_cutoff_months")
-    cutoff = None if is_todo(cutoff) else int(cutoff)
-    min_cell = cfg.get("analysis", {}).get("min_cell_size")
     reset_out()
+    manifest: dict = {"generated_at": utc_now()}
+    manifest["analysis"] = copy(RESULTS_ANALYSIS / "findings.json", "analysis.json")
+    manifest["summary"] = summary()
 
-    manifest: dict = {
-        "generated_at": utc_now(),
-        "config": {"tenure_cutoff_months": cutoff, "min_cell_size": None if is_todo(min_cell) else min_cell},
-        "analysis": copy(RESULTS_ANALYSIS / "findings.json", "analysis/findings.json"),
-        "agent_runs": [],
-        "comparison": copy(RESULTS_COMPARISON / "comparison.json", "comparison.json"),
-        "run_variation": None,
-        "data_summary": None,
-        "reports": {
-            "why_different": copy(RESULTS_REPORT / "why_different.md", "why_different.md"),
-            "mistakes": copy(RESULTS_REPORT / "mistakes.md", "mistakes.md"),
-            "method": copy(RESULTS_REPORT / "method.md", "method.md"),
-            "presentation": copy(RESULTS_REPORT / "presentation.md", "presentation.md"),
-        },
+    forecasts, analyses = [], []
+    for meta_path in sorted(RESULTS_AGENT.glob("run_*/run_meta.json")):
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        rid, d = meta["run_id"], meta_path.parent
+        if meta.get("variant") == "forecast":
+            forecasts.append({"run_id": rid, "model": meta["model"], "season": meta.get("season"),
+                              "schema_valid": meta.get("schema_valid"),
+                              "file": copy(d / "forecast.json", f"agent/{rid}/forecast.json"),
+                              "notes": copy(d / "forecast_notes.md", f"agent/{rid}/forecast_notes.md")})
+        else:
+            analyses.append({"run_id": rid, "model": meta["model"], "mode": RUN_MODE.get(rid),
+                             "schema_valid": meta.get("schema_valid"),
+                             "file": copy(d / "findings.json", f"agent/{rid}/findings.json")})
+    manifest["forecasts"], manifest["analyses"] = forecasts, analyses
+
+    manifest["comparison"] = {
+        "forecast_scores": csv_json(RESULTS_COMPARISON / "forecast_scores.csv", "forecast_scores.json"),
+        "forecast_detail": csv_json(RESULTS_COMPARISON / "forecast_detail.csv", "forecast_detail.json"),
+        "recall_check": csv_json(RESULTS_COMPARISON / "recall_check.csv", "recall_check.json"),
+        "run_variation": csv_json(RESULTS_COMPARISON / "run_variation.csv", "run_variation.json"),
+        "summary": comparison_summary(),
+    }
+    manifest["reports"] = {
+        "presentation": copy(RESULTS_REPORT / "presentation.md", "presentation.md"),
+        "why_different": copy(RESULTS_REPORT / "why_different.md", "why_different.md"),
+        "mistakes": copy(RESULTS_REPORT / "mistakes.md", "mistakes.md"),
+        "observations": copy(RESULTS_REPORT / "observations.md", "observations.md"),
         "plan": copy(PLAN_PATH, "plan.md"),
+        "task": task_without_schema(),
+        "rules": copy(ROOT / "agent" / "AGENTS.md", "rules.md"),
     }
-
-    for d in sorted(p for p in RESULTS_AGENT.glob("run_*") if p.is_dir()):
-        meta_rel = copy(d / "run_meta.json", f"agent/{d.name}/run_meta.json")
-        find_rel = copy(d / "findings.json", f"agent/{d.name}/findings.json")
-        meta = json.loads((d / "run_meta.json").read_text(encoding="utf-8")) if meta_rel else {}
-        manifest["agent_runs"].append(
-            {
-                "run_id": d.name,
-                "source": meta.get("source"),
-                "model": meta.get("model"),
-                "data_mode": meta.get("data_mode"),
-                "variant": meta.get("variant") or "main",
-                "schema_valid": meta.get("schema_valid"),
-                "findings": find_rel,
-                "meta": meta_rel,
-            }
-        )
-
-    manifest["comparison_variants"] = {
-        f.stem.removeprefix("comparison_"): copy(f, f.name) for f in sorted(RESULTS_COMPARISON.glob("comparison_*.json"))
-    }
-
-    var_csv = RESULTS_COMPARISON / "run_variation.csv"
-    if var_csv.exists() and var_csv.stat().st_size > 1:
-        import pandas as pd
-
-        try:
-            rows = json.loads(pd.read_csv(var_csv).to_json(orient="records"))
-        except pd.errors.EmptyDataError:
-            rows = []
-        (OUT / "run_variation.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
-        manifest["run_variation"] = "run_variation.json"
-
-    summary = data_summary(cutoff)
-    if summary is not None:
-        (OUT / "data_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-        manifest["data_summary"] = "data_summary.json"
-
-    task = ROOT / "agent" / "task.md"
-    if task.exists():
-        text = task.read_text(encoding="utf-8").split("## Output schema")[0].rstrip()
-        (OUT / "memo_task.md").write_text(text + "\n\n*The full output schema follows in the file; omitted here.*\n", encoding="utf-8")
-        manifest["reports"]["memo_task"] = "memo_task.md"
-    manifest["reports"]["memo_rules"] = copy(ROOT / "agent" / "AGENTS.md", "memo_rules.md")
-
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    present = [k for k, v in manifest.items() if v and k not in ("generated_at", "config")]
-    print(f"Exported to webapp/public/data/: {present} | agent runs: {len(manifest['agent_runs'])}")
+    write_json(manifest, "manifest.json")
+    print(f"Exported to {OUT}:")
+    for p in sorted(OUT.rglob("*")):
+        if p.is_file():
+            print("  ", p.relative_to(OUT))
 
 
 if __name__ == "__main__":

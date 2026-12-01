@@ -1,0 +1,227 @@
+{
+ "n_rows": 2164,
+ "n_players": 888,
+ "seasons": [
+  "2020_21",
+  "2021_22",
+  "2022_23",
+  "2023_24",
+  "2024_25",
+  "2025_26"
+ ],
+ "counts": [
+  {
+   "season": "2020_21",
+   "P": 26,
+   "D": 150,
+   "C": 127,
+   "A": 75
+  },
+  {
+   "season": "2021_22",
+   "P": 24,
+   "D": 140,
+   "C": 121,
+   "A": 79
+  },
+  {
+   "season": "2022_23",
+   "P": 25,
+   "D": 143,
+   "C": 119,
+   "A": 67
+  },
+  {
+   "season": "2023_24",
+   "P": 23,
+   "D": 139,
+   "C": 122,
+   "A": 73
+  },
+  {
+   "season": "2024_25",
+   "P": 26,
+   "D": 135,
+   "C": 118,
+   "A": 70
+  },
+  {
+   "season": "2025_26",
+   "P": 29,
+   "D": 133,
+   "C": 133,
+   "A": 67
+  }
+ ],
+ "by_role_tier": [
+  {
+   "role": "A",
+   "price_tier": "high",
+   "n": 142,
+   "players": 65,
+   "qt_i_min": 15,
+   "qt_i_median": 25.0,
+   "qt_i_max": 49,
+   "fp_mean": 181.5289,
+   "fp_sd": 82.8696,
+   "share_zero_apps": 0.0634,
+   "pv_mean": 24.9225,
+   "points_per_credit": 6.7817
+  },
+  {
+   "role": "A",
+   "price_tier": "low",
+   "n": 147,
+   "players": 105,
+   "qt_i_min": 1,
+   "qt_i_median": 6.0,
+   "qt_i_max": 13,
+   "fp_mean": 82.9633,
+   "fp_sd": 77.0098,
+   "share_zero_apps": 0.2177,
+   "pv_mean": 12.8844,
+   "points_per_credit": 13.285
+  },
+  {
+   "role": "A",
+   "price_tier": "mid",
+   "n": 142,
+   "players": 92,
+   "qt_i_min": 8,
+   "qt_i_median": 13.0,
+   "qt_i_max": 20,
+   "fp_mean": 141.1683,
+   "fp_sd": 74.0681,
+   "share_zero_apps": 0.0563,
+   "pv_mean": 21.5775,
+   "points_per_credit": 10.5839
+  },
+  {
+   "role": "C",
+   "price_tier": "high",
+   "n": 246,
+   "players": 127,
+   "qt_i_min": 9,
+   "qt_i_median": 15.0,
+   "qt_i_max": 30,
+   "fp_mean": 175.8127,
+   "fp_sd": 65.4086,
+   "share_zero_apps": 0.0325,
+   "pv_mean": 26.8293,
+   "points_per_credit": 10.9549
+  },
+  {
+   "role": "C",
+   "price_tier": "low",
+   "n": 250,
+   "players": 167,
+   "qt_i_min": 1,
+   "qt_i_median": 4.0,
+   "qt_i_max": 7,
+   "fp_mean": 106.844,
+   "fp_sd": 70.7496,
+   "share_zero_apps": 0.128,
+   "pv_mean": 17.76,
+   "points_per_credit": 26.7914
+  },
+  {
+   "role": "C",
+   "price_tier": "mid",
+   "n": 244,
+   "players": 159,
+   "qt_i_min": 5,
+   "qt_i_median": 8.0,
+   "qt_i_max": 12,
+   "fp_mean": 127.4978,
+   "fp_sd": 70.2893,
+   "share_zero_apps": 0.0738,
+   "pv_mean": 20.5451,
+   "points_per_credit": 15.7437
+  },
+  {
+   "role": "D",
+   "price_tier": "high",
+   "n": 280,
+   "players": 133,
+   "qt_i_min": 7,
+   "qt_i_median": 10.0,
+   "qt_i_max": 25,
+   "fp_mean": 149.9005,
+   "fp_sd": 62.3761,
+   "share_zero_apps": 0.0464,
+   "pv_mean": 24.4821,
+   "points_per_credit": 13.3287
+  },
+  {
+   "role": "D",
+   "price_tier": "low",
+   "n": 282,
+   "players": 196,
+   "qt_i_min": 1,
+   "qt_i_median": 3.0,
+   "qt_i_max": 5,
+   "fp_mean": 85.6568,
+   "fp_sd": 69.3073,
+   "share_zero_apps": 0.156,
+   "pv_mean": 14.5355,
+   "points_per_credit": 26.6614
+  },
+  {
+   "role": "D",
+   "price_tier": "mid",
+   "n": 278,
+   "players": 188,
+   "qt_i_min": 4,
+   "qt_i_median": 6.0,
+   "qt_i_max": 8,
+   "fp_mean": 122.1977,
+   "fp_sd": 64.9192,
+   "share_zero_apps": 0.0576,
+   "pv_mean": 20.6547,
+   "points_per_credit": 20.03
+  },
+  {
+   "role": "P",
+   "price_tier": "high",
+   "n": 52,
+   "players": 27,
+   "qt_i_min": 10,
+   "qt_i_median": 14.0,
+   "qt_i_max": 18,
+   "fp_mean": 141.4027,
+   "fp_sd": 57.5855,
+   "share_zero_apps": 0.0192,
+   "pv_mean": 27.5962,
+   "points_per_credit": 10.1002
+  },
+  {
+   "role": "P",
+   "price_tier": "low",
+   "n": 53,
+   "players": 36,
+   "qt_i_min": 1,
+   "qt_i_median": 1.0,
+   "qt_i_max": 8,
+   "fp_mean": 51.1772,
+   "fp_sd": 58.9726,
+   "share_zero_apps": 0.1887,
+   "pv_mean": 10.1509,
+   "points_per_credit": 31.9105
+  },
+  {
+   "role": "P",
+   "price_tier": "mid",
+   "n": 48,
+   "players": 27,
+   "qt_i_min": 3,
+   "qt_i_median": 8.0,
+   "qt_i_max": 11,
+   "fp_mean": 134.7502,
+   "fp_sd": 52.6935,
+   "share_zero_apps": 0.0,
+   "pv_mean": 28.1458,
+   "points_per_credit": 16.5846
+  }
+ ],
+ "share_zero_apps": 0.08826247689463956
+}

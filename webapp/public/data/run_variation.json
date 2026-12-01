@@ -1,30 +1,32 @@
 [
-  {
-    "combination_key": "internetservice=fiber optic & onlinesecurity=no & techsupport=no",
-    "combination": "InternetService=Fiber optic & OnlineSecurity=No & TechSupport=No",
-    "agent_runs_total": 2,
-    "runs_reporting": 1,
-    "runs_flagged": 0,
-    "share_flagged": 0.0,
-    "churn_rate_mean": 0.37621,
-    "churn_rate_sd": null,
-    "churn_rate_min": 0.37621,
-    "churn_rate_max": 0.37621,
-    "n_min": 723,
-    "n_max": 723
-  },
-  {
-    "combination_key": "onlinesecurity=no & techsupport=no",
-    "combination": "OnlineSecurity=No & TechSupport=No",
-    "agent_runs_total": 2,
-    "runs_reporting": 1,
-    "runs_flagged": 0,
-    "share_flagged": 0.0,
-    "churn_rate_mean": 0.321503,
-    "churn_rate_sd": null,
-    "churn_rate_min": 0.321503,
-    "churn_rate_max": 0.321503,
-    "n_min": 958,
-    "n_max": 958
-  }
+ {
+  "run_id": "run_20261201T212758Z_DeepSeek-V4.1-Flash-Free",
+  "model": "DeepSeek V4.1 Flash Free",
+  "n_rows": 2164,
+  "r2_a": 0.1770163877,
+  "r2_b": 0.190996924,
+  "r2_gain": 0.0139805363,
+  "gain_ci_low": -0.0215126295,
+  "gain_ci_high": 0.0498110951,
+  "joint_wald_p": 0.0,
+  "n_coef_significant": 4,
+  "n_cells_significant": 0,
+  "n_choices_made": 14,
+  "answer": "H1: prior-season stats add little to price - out of sample on 2025_26, R2 rises from 0.177 with price alone to 0.191 with the prior terms (gain +0.014, 95% CI -0.022 to +0.050), the gain is positive in 5 of 6 seasons, and in-sample the prior terms are jointly significant (p=1.7e-11), mostly through games played (pv_prev). H2: after Benjamini-Hochberg correction no role x price-tier cell is significantly above or below its price-implied points (smallest q=0.26); descriptively, low-tier players return the most points per credit in every role (e.g. P low 31.9, D low 26.7), while C mid (-11.4 points) and D high (-3.5) sit slightly below price, so cheap reliable players and mid-price midfielders are where the auction margin tends to be."
+ },
+ {
+  "run_id": "run_20261201T214848Z_DeepSeek-V4.1-Flash-Free",
+  "model": "DeepSeek V4.1 Flash Free",
+  "n_rows": 2164,
+  "r2_a": 0.1770163877,
+  "r2_b": 0.190996924,
+  "r2_gain": 0.0139805363,
+  "gain_ci_low": -0.0215126295,
+  "gain_ci_high": 0.0498110951,
+  "joint_wald_p": 0.0,
+  "n_coef_significant": 4,
+  "n_cells_significant": 0,
+  "n_choices_made": 10,
+  "answer": "Beyond the initial price, last season's record adds very little out of sample: predicting 2025_26 it raises R² from 0.177 to 0.191, a gain of 0.014 (95% CI -0.022 to 0.050, i.e. compatible with no gain). In sample the only prior term with a consistent positive slope for every role is games played (pv_prev, p=0.00944 to 4.1e-10), while the joint Wald test is p=1.7e-11, so the signal is concentrated in availability rather than in last season's fantamedia or scoring rates. For the auction, no role-by-price-tier cell scores significantly above or below what the price predicts after Benjamini-Hochberg correction (smallest q=0.26; the largest raw deviation is C mid at -11.4 points, q=0.26), and cheap players return far more points per credit (P low 31.9) than expensive ones (A high 6.8), which is the price gradient the model already absorbs."
+ }
 ]

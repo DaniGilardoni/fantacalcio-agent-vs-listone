@@ -1,24 +1,27 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { combosOf, items, prose, sections, subsections, useReport } from './data';
-import type { ComparisonRow, Findings } from './types';
-import { Ledger } from './report/Ledger';
-import { Splits } from './report/Splits';
-import { Scatter } from './report/Scatter';
+import { fmt, items, prose, sections, seasonLabel, signed, subsections, useReport } from './data';
+import type { ReportData } from './types';
 import { Empty, Md } from './report/Md';
 import { CountUp, useDeck, useSlideReveal } from './report/motion';
+import { H1Chart } from './report/H1Chart';
+import { CellsChart } from './report/CellsChart';
+import { ForecastChart } from './report/ForecastChart';
+import { SignsGrid } from './report/SignsGrid';
+import { ROLES, ROLE_NAME, RoleBadge } from './report/roles';
 
 const SLIDES = [
-  ['title', 'Start'],
-  ['problem', 'The problem'],
+  ['title', 'Kick-off'],
+  ['question', 'The question'],
+  ['data', 'The listone'],
   ['agent', 'Why an agent'],
-  ['memo', 'The memo'],
-  ['methods', 'Two readings'],
-  ['result', 'The result'],
-  ['differences', 'The differences'],
-  ['test', 'The test'],
-  ['wrong', 'What went wrong'],
-  ['conclusion', 'Conclusion'],
+  ['design', 'Predict before you look'],
+  ['forecast', 'The forecast'],
+  ['answer', 'The answer'],
+  ['cells', 'Who is underpriced'],
+  ['versus', 'Agent vs me'],
+  ['wrong', 'Cards shown'],
+  ['auction', 'For my auction'],
   ['next', 'Next time'],
 ] as const;
 const SLIDE_IDS = SLIDES.map(([id]) => id);
@@ -26,66 +29,85 @@ const SLIDE_IDS = SLIDES.map(([id]) => id);
 /** Each child of a slide that should arrive in turn gets data-rv and an index for its delay. */
 const rv = (i: number): { 'data-rv': string; style: CSSProperties } => ({ 'data-rv': '', style: { '--i': i } as CSSProperties });
 
-function Slide({ id, title, tone, children }: { id: string; title?: string; tone?: 'paper' | 'ink'; children: ReactNode }) {
+function Slide({ id, title, kicker, tone = 'paper', children }: { id: string; title: string; kicker?: string; tone?: 'paper' | 'pitch' | 'night'; children: ReactNode }) {
   return (
-    <section className={`slide${tone ? ` slide--${tone}` : ''}`} id={id} aria-labelledby={title ? `${id}-h` : undefined}>
+    <section className={`slide slide--${tone}`} id={id} aria-labelledby={`${id}-h`}>
       <div className="container">
-        {title && <h2 id={`${id}-h`} {...rv(0)}>{title}</h2>}
+        {kicker && <p className="kicker" {...rv(0)}>{kicker}</p>}
+        <h2 id={`${id}-h`} {...rv(0)}>{title}</h2>
         {children}
       </div>
     </section>
   );
 }
 
-/** "D01: text" → { id: "D01", text } */
+/** "X: text" → { key: "X", text } ; "M01 [yellow]: text" → { key: "M01", flag: "yellow", text } */
 const tagged = (s: string) => {
-  const m = s.match(/^([A-Z]\d+):\s*(.*)$/);
-  return m ? { id: m[1], text: m[2] } : { id: null, text: s };
+  const m = s.match(/^([A-Z]\d*)\s*(?:\[(\w+)\])?:\s*(.*)$/);
+  return m ? { key: m[1], flag: m[2] ?? null, text: m[3] } : { key: null, flag: null, text: s };
 };
 
-function verdicts(r: ComparisonRow | undefined) {
-  if (!r) return null;
-  const mine = !r.analysis_reported ? 'not analysed' : r.analysis_significant ? 'claimed' : 'not claimed';
-  const agent = r.agent_runs_reporting === 0 ? 'not reported' : r.agent_runs_flagged > 0 ? 'claimed' : 'not claimed';
-  return { mine, agent, split: r.analysis_significant !== r.agent_runs_flagged > 0 };
+function Pitch() {
+  return (
+    <svg className="pitch" viewBox="0 0 1050 680" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="currentColor" strokeWidth="3">
+        <rect x="20" y="20" width="1010" height="640" />
+        <line x1="525" y1="20" x2="525" y2="660" />
+        <circle cx="525" cy="340" r="92" />
+        <rect x="20" y="138" width="165" height="404" />
+        <rect x="865" y="138" width="165" height="404" />
+        <rect x="20" y="248" width="55" height="184" />
+        <rect x="975" y="248" width="55" height="184" />
+        <path d="M185 268 A92 92 0 0 1 185 412" />
+        <path d="M865 268 A92 92 0 0 0 865 412" />
+      </g>
+      <circle cx="525" cy="340" r="5" fill="currentColor" />
+    </svg>
+  );
 }
 
-function Scoreboard({ agents, mine }: { agents: Findings[]; mine: Findings | null }) {
+const FIELD_NAME: Record<string, string> = { p_value: 'p-values', q_value: 'q-values', ci_low: 'lower interval bounds', ci_high: 'upper interval bounds' };
+
+function Versus({ data }: { data: ReportData }) {
+  const { agents, compSummary, mine } = data;
   if (!mine || agents.length === 0) return <Empty>Both sides are needed for the scoreboard.</Empty>;
-  // agents round to a few decimals: equal to 4 significant digits counts as the same value
-  const same = (f: (x: Findings) => number) => agents.every((a) => Math.abs(f(a) - f(mine)) <= Math.abs(f(mine)) * 1e-4);
-  const inAll = agents.length === 2 ? 'same in both agent runs' : `same in all ${agents.length} agent runs`;
-  const agentClaims = Array.from(new Set(agents.map((a) => a.findings.filter((x) => x.claimed_significant).length)));
-  const myClaims = mine.findings.filter((x) => x.claimed_significant).length;
+  const same = agents.length > 1 && agents.every((a) => JSON.stringify(a.findings.h2_cells) === JSON.stringify(agents[0].findings.h2_cells) && a.findings.h1_main.r2_gain === agents[0].findings.h1_main.r2_gain);
   return (
-    <div className="score">
-      <div className="score__row" {...rv(1)}>
-        <span className="score__label">Low-risk customers</span>
-        <span className="score__val"><CountUp to={mine.n_low_risk} /></span>
-        <span className="score__tag">{same((x) => x.n_low_risk) ? inAll : 'differs'}</span>
+    <>
+      <div className="boards">
+        {agents.map((a, i) => {
+          const s = compSummary.find((c) => c.run_id === a.run.run_id);
+          return (
+            <article key={a.run.run_id} className="board" {...rv(i + 1)}>
+              <header className="board__head">
+                <span>Analysis run {i + 1}</span>
+                <span className="board__mode">{a.run.mode ?? ''}</span>
+              </header>
+              <div className="board__score" aria-label={`${s?.status.match ?? 0} numbers match, ${s?.status.differs ?? 0} differ`}>
+                <span className="board__n board__n--ok"><CountUp to={s?.status.match ?? 0} /></span>
+                <span className="board__dash" aria-hidden="true">–</span>
+                <span className="board__n"><CountUp to={s?.status.differs ?? 0} /></span>
+              </div>
+              <div className="board__legend"><span>match</span><span>differ</span></div>
+              <p className="board__note">of {s?.n_total ?? '–'} numbers checked against mine · gain {signed(a.findings.h1_main.r2_gain, 3)}</p>
+            </article>
+          );
+        })}
       </div>
-      <div className="score__row" {...rv(2)}>
-        <span className="score__label">Baseline churn</span>
-        <span className="score__val"><CountUp to={mine.baseline_churn_rate * 100} decimals={2} suffix="%" /></span>
-        <span className="score__tag">{same((x) => x.baseline_churn_rate) ? inAll : 'differs'}</span>
+      {same && <p className="callout" {...rv(3)}>The two runs, one approved step by step and one working alone, produced the same numbers to the last digit.</p>}
+      <div className="diffs" {...rv(4)}>
+        <h3>What the differences are</h3>
+        <ul>
+          {(compSummary[0]?.differs_by ?? []).map((d) => (
+            <li key={`${d.section}-${d.field}`}>
+              <span className="diffs__n">{d.n}</span> {FIELD_NAME[d.field] ?? d.field} in {d.section === 'h2_cells' ? 'the 12 cells' : 'the coefficients'}
+              <span className="diffs__max">largest gap {d.field.startsWith('ci') ? `${fmt(d.max_abs_diff, 1)} points` : fmt(d.max_abs_diff, 4)}</span>
+            </li>
+          ))}
+        </ul>
+        <p>All come from one convention: the agent used t-distribution p-values and intervals, I used the normal approximation. No coefficient or cell changes significance.</p>
       </div>
-      <div className="score__versus" {...rv(3)}>
-        <span className="score__label">Combinations claimed as the answer</span>
-        <div className="versus">
-          <div className="versus__side">
-            <span className="versus__who">Agent</span>
-            <span className="versus__num">{agentClaims.join(' / ')}</span>
-            <span className="versus__note">{agents.length === 2 ? 'in both runs' : `in all ${agents.length} runs`}</span>
-          </div>
-          <span className="versus__vs" aria-hidden="true">vs</span>
-          <div className="versus__side versus__side--me">
-            <span className="versus__who">Me</span>
-            <span className="versus__num">{myClaims}</span>
-            <span className="versus__note">two pairs</span>
-          </div>
-        </div>
-      </div>
-    </div>
+    </>
   );
 }
 
@@ -94,25 +116,21 @@ export default function App() {
   const ready = !!data;
   useSlideReveal(ready);
   const { progress, current } = useDeck(SLIDE_IDS, ready);
-  const [reading, setReading] = useState<'agent' | 'me'>('agent');
-  const [tested, setTested] = useState(false);
+  // Slides render after the data arrives, so a #slide link in the URL is honoured only now.
+  useEffect(() => {
+    if (!ready || !window.location.hash) return;
+    document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView();
+  }, [ready]);
 
-  const story = useMemo(() => sections(data?.presentation ?? null), [data]);
-  const why = useMemo(() => sections(data?.why ?? null), [data]);
+  const story = useMemo(() => sections(data?.reports.presentation), [data]);
   const body = (re: RegExp) => story.find((s) => re.test(s.heading))?.body ?? null;
-
-  const comboOfD = useMemo(() => {
-    const m = new Map<string, string>();
-    why.filter((s) => s.id?.startsWith('D')).forEach((s) => s.id && combosOf(s.body)[0] && m.set(s.id, combosOf(s.body)[0]));
-    return m;
-  }, [why]);
-  const rowByKey = useMemo(() => new Map((data?.comparison?.rows ?? []).map((r) => [r.combination_key, r])), [data]);
-  const allAgents = [...(data?.agents ?? []), ...(data?.clarified.agents ?? [])];
+  const mine = data?.mine ?? null;
+  const sum = data?.summary ?? null;
 
   return (
     <>
       <div className="deckbar">
-        <a className="deckbar__mark" href="#title">Churn diagnosis</a>
+        <a className="deckbar__mark" href="#title"><span className="ball" aria-hidden="true" />Asta · agent vs me</a>
         <span className="deckbar__where">
           {SLIDES[current]?.[1]} <span className="deckbar__count">{current + 1} / {SLIDES.length}</span>
         </span>
@@ -121,18 +139,21 @@ export default function App() {
 
       <main>
         <section className="slide slide--title is-in" id="title" aria-labelledby="title-h">
+          <Pitch />
           <div className="container title__grid">
             <div>
-              <h1 id="title-h">An AI agent against my own analysis</h1>
-              <p className="lead">One churn question, two analyses, and why their answers differ.</p>
-              <a className="btn btn--primary" href="#problem">Start</a>
-              <p className="hint">Press → to move on, ← to go back.</p>
+              <p className="kicker">Fantacalcio · Serie A 2020–2026</p>
+              <h1 id="title-h">Does last season beat the listone?</h1>
+              <p className="lead">An AI agent forecasts and analyses my auction question. I check every number against my own analysis.</p>
+              <div className="title__cta">
+                <a className="btn btn--primary" href="#question">Start the auction</a>
+                <span className="hint">← → to move between slides</span>
+              </div>
             </div>
-            <ol className="agenda" aria-label="Slides">
-              {SLIDES.slice(1).map(([id, label]) => (
-                <li key={id}><a href={`#${id}`}>{label}</a></li>
-              ))}
-            </ol>
+            <div className="coin" aria-label="Budget: 500 credits">
+              <span className="coin__n">500</span>
+              <span className="coin__u">credits</span>
+            </div>
           </div>
         </section>
 
@@ -141,14 +162,44 @@ export default function App() {
 
         {data && (
           <>
-            <Slide id="problem" title="The problem" tone="paper">
-              <div className="problem">
-                <div className="problem__text" {...rv(1)}><Md text={body(/problem/i) ?? ''} /></div>
-                <div className="bigstat" {...rv(2)}>
-                  <span className="bigstat__num"><CountUp to={561} /></span>
-                  <span className="bigstat__of">of <CountUp to={data.analysis?.n_low_risk ?? 3927} /> long-tenure customers still left</span>
-                </div>
+            <Slide id="question" title="The question" kicker="X · Y · Z">
+              <div className="split">
+                <div className="lede" {...rv(1)}><Md text={prose(body(/question/i))} /></div>
+                <ol className="xyz">
+                  {items(body(/question/i)).map((t, i) => {
+                    const { key, text } = tagged(t);
+                    return (
+                      <li key={t} {...rv(i + 2)}>
+                        <span className="xyz__k">{key}</span>
+                        <span>{text}</span>
+                      </li>
+                    );
+                  })}
+                </ol>
               </div>
+            </Slide>
+
+            <Slide id="data" title="The listone" kicker="The data" tone="pitch">
+              <p className="lead" {...rv(1)}>{prose(body(/^the data/i))}</p>
+              {sum ? (
+                <>
+                  <div className="stats">
+                    <div className="stat" {...rv(2)}><span className="stat__n"><CountUp to={sum.n_rows} /></span><span className="stat__l">player-seasons</span></div>
+                    <div className="stat" {...rv(3)}><span className="stat__n"><CountUp to={sum.n_players} /></span><span className="stat__l">players</span></div>
+                    <div className="stat" {...rv(4)}><span className="stat__n"><CountUp to={sum.seasons.length} /></span><span className="stat__l">seasons, {seasonLabel(sum.seasons[0])} to {seasonLabel(sum.seasons[sum.seasons.length - 1])}</span></div>
+                    <div className="stat" {...rv(5)}><span className="stat__n"><CountUp to={sum.share_zero_apps * 100} decimals={0} suffix="%" /></span><span className="stat__l">bought, then never played</span></div>
+                  </div>
+                  <ul className="squad" {...rv(6)}>
+                    {ROLES.map((r) => (
+                      <li key={r}>
+                        <RoleBadge role={r} size="lg" />
+                        <span className="squad__n">{sum.counts.reduce((a, c) => a + c[r], 0).toLocaleString('en-GB')}</span>
+                        <span className="squad__l">{ROLE_NAME[r]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : <Empty>Data summary not exported.</Empty>}
             </Slide>
 
             <Slide id="agent" title="Why an AI agent">
@@ -162,100 +213,84 @@ export default function App() {
               </div>
             </Slide>
 
-            <Slide id="memo" title="The memo to the agent" tone="paper">
-              <p className="lead" {...rv(1)}>Two files, written before the agent saw the data. It never saw my code.</p>
-              <div className="files">
-                {subsections(body(/memo/i)).map((s, i) => (
-                  <article key={s.heading} className="file" {...rv(i + 2)}>
-                    <h3 className="file__name">{s.heading}</h3>
-                    <ul>{items(s.body).map((t) => <li key={t}>{t}</li>)}</ul>
-                  </article>
+            <Slide id="design" title="Predict before you look" kicker="The design" tone="pitch">
+              <ol className="steps">
+                {items(body(/predict before/i)).map((t, i) => (
+                  <li key={t} {...rv(i + 1)}><Md text={t} inline /></li>
                 ))}
-              </div>
+              </ol>
             </Slide>
 
-            <Slide id="methods" title="Same data, two readings">
-              <fieldset className="seg" {...rv(1)}>
-                <legend className="visually-hidden">Whose reading</legend>
-                <input type="radio" name="reading" id="r-agent" checked={reading === 'agent'} onChange={() => setReading('agent')} />
-                <label htmlFor="r-agent">The agent</label>
-                <input type="radio" name="reading" id="r-me" checked={reading === 'me'} onChange={() => setReading('me')} />
-                <label htmlFor="r-me">Me</label>
-              </fieldset>
-              {(['agent', 'me'] as const).map((who) => {
-                const b = body(who === 'agent' ? /agent's reading/i : /my reading/i);
-                return (
-                  <div key={who} className={`reading reading--${who}`} hidden={reading !== who} {...rv(2)}>
-                    <ol className="reading__steps">{items(b).map((t) => <li key={t}>{t}</li>)}</ol>
-                    <div className="reading__verdict"><Md text={prose(b)} /></div>
-                  </div>
-                );
-              })}
-            </Slide>
-
-            <Slide id="result" title="The result" tone="paper">
-              <Scoreboard agents={data.agents} mine={data.analysis} />
-            </Slide>
-
-            <Slide id="differences" title="Where the answers split">
-              <div className="cards3">
-                {items(body(/differences/i)).map((t, i) => {
-                  const { id, text } = tagged(t);
-                  const v = verdicts(id ? rowByKey.get(comboOfD.get(id) ?? '') : undefined);
-                  const [name, ...rest] = text.split(/:\s(.+)/);
-                  return (
-                    <article key={t} className={`dcard${v?.split ? ' dcard--split' : ''}`} {...rv(i + 1)}>
-                      <span className={`tag${v?.split ? '' : ' tag--line'}`}>{v?.split ? 'Split' : 'One side only'}</span>
-                      <h3>{name}</h3>
-                      <p>{rest.join(' ')}</p>
-                      {v && (
-                        <dl className="dcard__v">
-                          <div><dt>Me</dt><dd className={v.mine === 'claimed' ? 'is-claimed' : ''}>{v.mine}</dd></div>
-                          <div><dt>Agent</dt><dd className={v.agent === 'claimed' ? 'is-claimed' : ''}>{v.agent}</dd></div>
-                        </dl>
-                      )}
-                    </article>
-                  );
-                })}
-              </div>
-            </Slide>
-
-            <Slide id="test" title="One sentence, two more runs" tone="paper">
-              <div className="test">
-                <div {...rv(1)}><Md text={prose(body(/the test/i))} /></div>
-                <button type="button" className="btn btn--primary" aria-expanded={tested} aria-controls="test-out" onClick={() => setTested((x) => !x)} {...rv(2)}>
-                  {tested ? 'Hide what happened' : 'Add the sentence'}
-                </button>
-                <ol id="test-out" className={`outcome${tested ? ' is-open' : ''}`} hidden={!tested}>
-                  {items(body(/the test/i)).map((t, i) => (
-                    <li key={t} style={{ '--i': i } as CSSProperties}><Md text={t} inline /></li>
+            <Slide id="forecast" title="The forecast, against reality" kicker="Before seeing any data">
+              <p className="lead" {...rv(1)}>{prose(body(/^the forecast/i))}</p>
+              {mine && data.forecasts.length > 0 ? (
+                <div className="forecast">
+                  <div {...rv(2)}><ForecastChart forecasts={data.forecasts} real={mine.h1_by_season} /></div>
+                  <div {...rv(3)}><SignsGrid forecasts={data.forecasts} coefs={mine.h1_in_sample.coefficients} /></div>
+                </div>
+              ) : <Empty>Forecasts not exported.</Empty>}
+              {data.scores.length > 0 && (
+                <ul className="tiles" {...rv(4)}>
+                  {data.scores.map((s) => (
+                    <li key={s.run_id}>
+                      <span className="tiles__k">Cells {seasonLabel(s.season)}</span>
+                      <span className="tiles__v">{Math.round(s.cell_sign_accuracy * 12)} / 12</span>
+                      <span className="tiles__l">signs right · off by {fmt(s.cell_mae, 0)} points on average</span>
+                    </li>
                   ))}
-                </ol>
-              </div>
+                  <li>
+                    <span className="tiles__k">Recall check</span>
+                    <span className="tiles__v">none</span>
+                    <span className="tiles__l">the older season is forecast no better than the recent one</span>
+                  </li>
+                </ul>
+              )}
             </Slide>
 
-            <Slide id="wrong" title="What went wrong" tone="ink">
-              <div className="cards3">
+            <Slide id="answer" title="The answer" kicker="H1 · my analysis">
+              {mine ? (
+                <div className="split split--chart">
+                  <div {...rv(1)}><H1Chart rows={mine.h1_by_season} main={mine.h1_main.test_season} /></div>
+                  <ul className="claims">
+                    {items(body(/^the answer/i)).map((t, i) => <li key={t} {...rv(i + 2)}><Md text={t} inline /></li>)}
+                  </ul>
+                </div>
+              ) : <Empty>My analysis is not exported.</Empty>}
+            </Slide>
+
+            <Slide id="cells" title="Who is underpriced?" kicker="H2 · 12 role × price-tier cells">
+              {mine ? <div {...rv(1)}><CellsChart cells={mine.h2_cells} /></div> : <Empty>My analysis is not exported.</Empty>}
+            </Slide>
+
+            <Slide id="versus" title="Agent vs me" kicker="The analysis runs" tone="pitch">
+              <p className="lead" {...rv(1)}>{prose(body(/agent vs me/i))}</p>
+              <Versus data={data} />
+            </Slide>
+
+            <Slide id="wrong" title="Cards shown to the agent" kicker="What went wrong" tone="night">
+              <div className="cards">
                 {items(body(/went wrong/i)).map((t, i) => {
-                  const { id, text } = tagged(t);
+                  const { key, flag, text } = tagged(t);
                   return (
-                    <article key={t} className="mcard" {...rv(i + 1)}>
-                      <span className="mcard__id">{id}</span>
+                    <article key={t} className={`ref ref--${flag ?? 'yellow'}`} {...rv(i + 1)}>
+                      <span className="ref__card" aria-hidden="true" />
+                      <span className="ref__id">{key}<span className="visually-hidden">, {flag} card</span></span>
                       <p>{text}</p>
                     </article>
                   );
                 })}
               </div>
+              <p className="cards__key" {...rv(8)}><span className="ref__card ref__card--yellow" aria-hidden="true" /> a weakness to manage · <span className="ref__card ref__card--red" aria-hidden="true" /> would have corrupted the result if not caught</p>
             </Slide>
 
-            <Slide id="conclusion" title="Conclusion" tone="paper">
-              <ul className="claims">
-                {items(body(/conclusion/i)).map((t, i) => <li key={t} {...rv(i + 1)}><Md text={t} inline /></li>)}
-              </ul>
+            <Slide id="auction" title="For my auction" kicker="Conclusion">
+              <ol className="tips">
+                {items(body(/for my auction/i)).map((t, i) => <li key={t} {...rv(i + 1)}><Md text={t} inline /></li>)}
+              </ol>
             </Slide>
 
-            <Slide id="next" title="What I would do next time">
-              <ol className="steps6">
+            <Slide id="next" title="Next time I rely on the agent" kicker="Implications" tone="pitch">
+              <ol className="steps steps--tight">
                 {items(body(/next time/i)).map((t, i) => <li key={t} {...rv(i + 1)}>{t}</li>)}
               </ol>
             </Slide>
@@ -264,32 +299,42 @@ export default function App() {
               <div className="container">
                 <h2 id="appendix-h">Appendix: the full evidence</h2>
                 <details>
-                  <summary>Every run against my analysis, and every combination</summary>
-                  <Ledger agents={data.agents} analysis={data.analysis} />
-                  <div className="appendix__gap"><Splits comparison={data.comparison} reasonOf={new Map(Array.from(comboOfD, ([d, k]) => [k, d]))} /></div>
-                  <div className="appendix__gap"><Scatter comparison={data.comparison} /></div>
+                  <summary>Why the agent's results differ from mine</summary>
+                  {data.reports.why_different ? <Md text={data.reports.why_different} /> : <Empty>Not exported.</Empty>}
                 </details>
                 <details>
-                  <summary>The clarified task (E3), in numbers</summary>
-                  <Ledger agents={data.clarified.agents} analysis={data.analysis} />
-                  <div className="appendix__gap"><Splits comparison={data.clarified.comparison} reasonOf={new Map()} showReason={false} /></div>
+                  <summary>Where the agent went wrong, and how I found out</summary>
+                  {data.reports.mistakes ? <Md text={data.reports.mistakes} /> : <Empty>Not exported.</Empty>}
                 </details>
                 <details>
-                  <summary>Why they differ: full report</summary>
-                  {data.why ? <Md text={data.why} /> : <Empty>Not exported.</Empty>}
+                  <summary>The agent's own answers, run by run</summary>
+                  {data.agents.map((a, i) => (
+                    <div key={a.run.run_id} className="answer">
+                      <h3>Analysis run {i + 1} <span className="answer__mode">{a.run.mode}</span></h3>
+                      <p>{a.findings.answer}</p>
+                      <h4>Choices it made on its own</h4>
+                      <ul>{a.findings.choices_made.map((c) => <li key={c}>{c}</li>)}</ul>
+                    </div>
+                  ))}
+                  {data.forecasts.map((f) => (
+                    <div key={f.run_id} className="answer">
+                      <h3>Forecast {seasonLabel(f.season)}</h3>
+                      <p>{f.overall_reasoning}</p>
+                    </div>
+                  ))}
                 </details>
                 <details>
-                  <summary>Where the agent went wrong: full report</summary>
-                  {data.mistakes ? <Md text={data.mistakes} /> : <Empty>Not exported.</Empty>}
+                  <summary>Session notes, written while the agent ran</summary>
+                  {data.reports.observations ? <Md text={data.reports.observations} /> : <Empty>Not exported.</Empty>}
                 </details>
                 <details>
-                  <summary>The two methods in full</summary>
-                  {data.method ? <Md text={data.method} /> : <Empty>Not exported.</Empty>}
+                  <summary>The plan, fixed before the results</summary>
+                  {data.reports.plan ? <Md text={data.reports.plan} /> : <Empty>Not exported.</Empty>}
                 </details>
                 <details>
-                  <summary>The memo files, as the agent received them</summary>
-                  {data.memoTask && <Md text={data.memoTask} />}
-                  {data.memoRules && <Md text={data.memoRules} />}
+                  <summary>The task and the rules, as the agent received them</summary>
+                  {data.reports.task && <Md text={data.reports.task} />}
+                  {data.reports.rules && <Md text={data.reports.rules} />}
                 </details>
               </div>
             </section>
@@ -300,11 +345,11 @@ export default function App() {
       <footer className="colophon">
         <div className="container">
           <p>
-            Data: IBM Telco Customer Churn (fictional), CC-BY-4.0. Agent: OpenCode with{' '}
-            {Array.from(new Set(allAgents.map((a) => a.model).filter(Boolean))).join(' and ') || 'free models'}, isolated in its own
-            folder. My analysis: Python, pandas and statsmodels, code written with help from Claude. No customer rows on this page.
+            Data: official fantacalcio.it Statistiche and Quotazioni exports (Classic), seasons 2019–20 to 2025–26, via a pinned public mirror,
+            anonymised before any model saw them. Agent: OpenCode with {Array.from(new Set(data?.agents.map((a) => a.run.model).filter(Boolean) ?? [])).join(', ') || 'free models'}, in a
+            sandbox outside the project. My analysis: Python, pandas and statsmodels, code written with help from Claude. No player names on this page.
           </p>
-          <p className="colophon__meta">20595 Business Analytics, Bocconi.</p>
+          <p className="colophon__meta">20595 Business Analytics, Bocconi. Not affiliated with fantacalcio.it.</p>
         </div>
       </footer>
     </>
