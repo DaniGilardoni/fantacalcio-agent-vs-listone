@@ -1,0 +1,2252 @@
+{
+  "source": "fantacalcio.it official Excel exports (Statistiche, Quotazioni), via public GitHub mirror",
+  "mirror_repo": "https://github.com/duiliocirino/FantaHelpML",
+  "mirror_commit": "05eca488e544e1079dd317cf737940b973d138ba",
+  "why_mirror": "fantacalcio.it requires login and returns HTTP 403 to scripts",
+  "downloaded_at_utc": "2026-12-01T13:59:49+00:00",
+  "files": [
+    {
+      "kind": "stats",
+      "season": "2019_20",
+      "file": "Statistiche_Fantacalcio_Stagione_2019_20.xlsx",
+      "repo_path": "data/historical/Statistiche_Fantacalcio_Stagione_2019_20.xlsx",
+      "sha256": "3b90c862d0534fc4d1add1d08da914e808e1418e4fee7a3e33e49a2299e29475",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            686,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2019 20",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            83,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2019 20",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            236,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2019 20",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            235,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2019 20",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            138,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2019 20",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "stats",
+      "season": "2020_21",
+      "file": "Statistiche_Fantacalcio_Stagione_2020_21.xlsx",
+      "repo_path": "data/historical/Statistiche_Fantacalcio_Stagione_2020_21.xlsx",
+      "sha256": "f7986d7e181eb255013b117715ca509f9464a6df465d4a5f3714f111c3926c60",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            680,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2020 21",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            79,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2020 21",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            241,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2020 21",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            219,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2020 21",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            147,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2020 21",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "stats",
+      "season": "2021_22",
+      "file": "Statistiche_Fantacalcio_Stagione_2021_22.xlsx",
+      "repo_path": "data/historical/Statistiche_Fantacalcio_Stagione_2021_22.xlsx",
+      "sha256": "7d48046126896c4755ef782f0876163a539a7f394bbc19a832699708ce780b6f",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            677,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2021 22",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            76,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2021 22",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            240,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2021 22",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            214,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2021 22",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            153,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2021 22",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "stats",
+      "season": "2022_23",
+      "file": "Statistiche_Fantacalcio_Stagione_2022_23.xlsx",
+      "repo_path": "data/historical/Statistiche_Fantacalcio_Stagione_2022_23.xlsx",
+      "sha256": "7d104f836fd8b94f6af95b543cddd2f4f94c529f695948394be8e7af7d1a1531",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            674,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2022 23",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            78,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2022 23",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            241,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2022 23",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            234,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2022 23",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            127,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2022 23",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "stats",
+      "season": "2023_24",
+      "file": "Statistiche_Fantacalcio_Stagione_2023_24.xlsx",
+      "repo_path": "data/historical/Statistiche_Fantacalcio_Stagione_2023_24.xlsx",
+      "sha256": "32ade2b5cfbd161f7788a513ad39be85d7f13c65bf3d2858118c16c02643c492",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            666,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2023 24",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            74,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2023 24",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            231,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2023 24",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            225,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2023 24",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            142,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2023 24",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "stats",
+      "season": "2024_25",
+      "file": "Statistiche_Fantacalcio_Stagione_2024_25.xlsx",
+      "repo_path": "data/historical/Statistiche_Fantacalcio_Stagione_2024_25.xlsx",
+      "sha256": "b7e942a1d78f511ffb47434664a72416bf89e2379f622501529398fc04cba957",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            681,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2024 25",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            85,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2024 25",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            241,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2024 25",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            228,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2024 25",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            133,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2024 25",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "stats",
+      "season": "2025_26",
+      "file": "Statistiche_Fantacalcio_Stagione_2025_26.xlsx",
+      "repo_path": "data/historical/Statistiche_Fantacalcio_Stagione_2025_26.xlsx",
+      "sha256": "ee3867517239c1f6d4731a2ea730db50878195e9e13e7316b96c235829ee8ae1",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            665,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2025 26",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            77,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2025 26",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            234,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2025 26",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            219,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2025 26",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            141,
+            18
+          ],
+          "first_row": [
+            "Statistiche Fantacalcio Stagione 2025 26",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "prices",
+      "season": "2018_19",
+      "file": "Quotazioni_Fantacalcio_Stagione_2018_19.xlsx",
+      "repo_path": "data/raw/historical/Quotazioni_Fantacalcio_Stagione_2018_19.xlsx",
+      "sha256": "e4883a1c1705c016b96cc661087a1b5bce166585816c8250d6a4e5ee394b2001",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            525,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2018 19",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            67,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2018 19",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            182,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2018 19",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            175,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2018 19",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            107,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2018 19",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Ceduti": {
+          "shape": [
+            120,
+            13
+          ],
+          "first_row": [
+            "Calciatori Ceduti 2018 19",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "prices",
+      "season": "2019_20",
+      "file": "Quotazioni_Fantacalcio_Stagione_2019_20.xlsx",
+      "repo_path": "data/raw/historical/Quotazioni_Fantacalcio_Stagione_2019_20.xlsx",
+      "sha256": "c6fa0f8a62a2a4fdc75d230e843daabf5cf0fe19f122d61fc8c8c234445332d6",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            531,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2019 20",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            65,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2019 20",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            189,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2019 20",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            183,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2019 20",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            100,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2019 20",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Ceduti": {
+          "shape": [
+            157,
+            13
+          ],
+          "first_row": [
+            "Calciatori Ceduti 2019 20",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "prices",
+      "season": "2020_21",
+      "file": "Quotazioni_Fantacalcio_Stagione_2020_21.xlsx",
+      "repo_path": "data/raw/historical/Quotazioni_Fantacalcio_Stagione_2020_21.xlsx",
+      "sha256": "1d87466f3556bc2594d1207debe1ff608b488e58946dab4469270e993ad42d89",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            566,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2020 21",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            71,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2020 21",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            201,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2020 21",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            179,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2020 21",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            121,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2020 21",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Ceduti": {
+          "shape": [
+            116,
+            13
+          ],
+          "first_row": [
+            "Calciatori Ceduti 2020 21",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "prices",
+      "season": "2021_22",
+      "file": "Quotazioni_Fantacalcio_Stagione_2021_22.xlsx",
+      "repo_path": "data/raw/historical/Quotazioni_Fantacalcio_Stagione_2021_22.xlsx",
+      "sha256": "f3ca3ef1d75f2121cccfa0437d4c902eca1c28c317c95a552e3eb5fb4f140983",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            552,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2021 22",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            67,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2021 22",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            199,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2021 22",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            178,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2021 22",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            114,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2021 22",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Ceduti": {
+          "shape": [
+            127,
+            13
+          ],
+          "first_row": [
+            "Calciatori Ceduti 2021 22",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "prices",
+      "season": "2022_23",
+      "file": "Quotazioni_Fantacalcio_Stagione_2022_23.xlsx",
+      "repo_path": "data/raw/historical/Quotazioni_Fantacalcio_Stagione_2022_23.xlsx",
+      "sha256": "523ed1e08b1e2174e16c453711ad013544e422074a28958bd9c17ae715ed0dae",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            547,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2022 23",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            68,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2022 23",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            201,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2022 23",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            181,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2022 23",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            103,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2022 23",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Ceduti": {
+          "shape": [
+            129,
+            13
+          ],
+          "first_row": [
+            "Calciatori Ceduti 2022 23",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "prices",
+      "season": "2023_24",
+      "file": "Quotazioni_Fantacalcio_Stagione_2023_24.xlsx",
+      "repo_path": "data/raw/historical/Quotazioni_Fantacalcio_Stagione_2023_24.xlsx",
+      "sha256": "b3809770f85881288951bf7250f23c59fd641e9ce1c54f591d91498d62ae8e7a",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            541,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2023 24",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            66,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2023 24",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            196,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2023 24",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            180,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2023 24",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            105,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2023 24",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Ceduti": {
+          "shape": [
+            127,
+            13
+          ],
+          "first_row": [
+            "Calciatori Ceduti 2023 24",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "prices",
+      "season": "2024_25",
+      "file": "Quotazioni_Fantacalcio_Stagione_2024_25.xlsx",
+      "repo_path": "data/raw/historical/Quotazioni_Fantacalcio_Stagione_2024_25.xlsx",
+      "sha256": "5dfb24068a8c82652664eadc2c64d5e300f3e6db7125195fe1daec84b507b403",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            531,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2024 25",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            65,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2024 25",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            192,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2024 25",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            180,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2024 25",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            100,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2024 25",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Ceduti": {
+          "shape": [
+            51,
+            13
+          ],
+          "first_row": [
+            "Calciatori Ceduti 2024 25",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "prices",
+      "season": "2025_26",
+      "file": "Quotazioni_Fantacalcio_Stagione_2025_26.xlsx",
+      "repo_path": "data/raw/25-26/Quotazioni_Fantacalcio_Stagione_2025_26.xlsx",
+      "sha256": "dbdb59cec355592a63192b23500404a75b5637b3f12e580dc92fde0538be6fee",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            534,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2025 26",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            69,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2025 26",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            186,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2025 26",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            180,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2025 26",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            105,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2025 26",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Ceduti": {
+          "shape": [
+            133,
+            13
+          ],
+          "first_row": [
+            "Calciatori Ceduti 2025 26",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "prices",
+      "season": "2026_27",
+      "file": "Quotazioni_Fantacalcio_Stagione_2026_27.xlsx",
+      "repo_path": "data/raw/26-27/Quotazioni_Fantacalcio_Stagione_2026_27.xlsx",
+      "sha256": "896d969914608553b8914e922504951ff79524a3c9da150b2d2faa6733a09eca",
+      "sheets": {
+        "Tutti": {
+          "shape": [
+            529,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2026 27",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Portieri": {
+          "shape": [
+            65,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2026 27",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Difensori": {
+          "shape": [
+            189,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2026 27",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Centrocampisti": {
+          "shape": [
+            192,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2026 27",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Attaccanti": {
+          "shape": [
+            89,
+            13
+          ],
+          "first_row": [
+            "Quotazioni Fantacalcio Stagione 2026 27",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        "Ceduti": {
+          "shape": [
+            43,
+            13
+          ],
+          "first_row": [
+            "Calciatori Ceduti 2026 27",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      }
+    }
+  ],
+  "cross_checks": [
+    {
+      "kind": "stats",
+      "season": "2024_25",
+      "other_repo": "filippomolino/fantacalcio-26-27",
+      "other_path": "datasets/stats/Statistiche_Fantacalcio_Stagione_2024_25.xlsx",
+      "identical_bytes": true,
+      "identical_values": true,
+      "players_mine": 679,
+      "players_other": 679,
+      "players_common": 679,
+      "n_disagreeing_by_column": {
+        "R": 0,
+        "Rm": 0,
+        "Squadra": 0,
+        "Pv": 0,
+        "Mv": 0,
+        "Fm": 0,
+        "Gf": 0,
+        "Gs": 0,
+        "Rp": 0,
+        "Rc": 0,
+        "R+": 0,
+        "R-": 0,
+        "Ass": 0,
+        "Amm": 0,
+        "Esp": 0,
+        "Au": 0
+      }
+    },
+    {
+      "kind": "prices",
+      "season": "2024_25",
+      "other_repo": "filippomolino/fantacalcio-26-27",
+      "other_path": "datasets/prices/Quotazioni_Fantacalcio_Stagione_2024_25.xlsx",
+      "identical_bytes": false,
+      "identical_values": false,
+      "players_mine": 529,
+      "players_other": 560,
+      "players_common": 466,
+      "n_disagreeing_by_column": {
+        "R": 0,
+        "RM": 0,
+        "Squadra": 31,
+        "Qt.A": 403,
+        "Qt.I": 0,
+        "Diff.": 403,
+        "Qt.A M": 399,
+        "Qt.I M": 0,
+        "Diff.M": 399,
+        "FVM": 408,
+        "FVM M": 410
+      }
+    }
+  ]
+}

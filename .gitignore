@@ -34,3 +34,6 @@ webapp/.hallmark/shots/
 webapp/.hallmark/*.json
 webapp/.hallmark/*.txt
 webapp/.hallmark/salt
+
+# churn project data kept locally, never committed
+archive/churn/data_local/

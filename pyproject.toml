@@ -12,6 +12,7 @@ dependencies = [
     "huggingface_hub>=0.24",
     "jsonschema>=4.21",
     "tomli>=2.0; python_version < '3.11'",
+    "openpyxl>=3.1.5",
 ]
 
 [tool.uv]
