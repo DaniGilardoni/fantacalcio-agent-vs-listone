@@ -4,7 +4,8 @@ Run from the project root:  uv run python webapp/scripts/export_data.py
 
 Copies:   results/analysis/findings.json, results/agent/run_*/findings.json + run_meta.json,
           results/comparison/comparison.json, results/comparison/run_variation.csv (as JSON),
-          results/report/why_different.md, results/report/mistakes.md, results/report/method.md, common/plan.md
+          results/report/why_different.md, results/report/mistakes.md, results/report/method.md, results/report/presentation.md,
+          agent/task.md (without its schema) and agent/AGENTS.md (the memo), common/plan.md
 Computes: data_summary.json from common/data/derived/clean.csv, aggregates only
           (rows, overall churn, churn by tenure group, churn by service value, low-risk group size).
 Writes:   manifest.json listing what exists, so the app can show empty states for the rest.
@@ -108,6 +109,7 @@ def main() -> None:
             "why_different": copy(RESULTS_REPORT / "why_different.md", "why_different.md"),
             "mistakes": copy(RESULTS_REPORT / "mistakes.md", "mistakes.md"),
             "method": copy(RESULTS_REPORT / "method.md", "method.md"),
+            "presentation": copy(RESULTS_REPORT / "presentation.md", "presentation.md"),
         },
         "plan": copy(PLAN_PATH, "plan.md"),
     }
@@ -148,6 +150,13 @@ def main() -> None:
     if summary is not None:
         (OUT / "data_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         manifest["data_summary"] = "data_summary.json"
+
+    task = ROOT / "agent" / "task.md"
+    if task.exists():
+        text = task.read_text(encoding="utf-8").split("## Output schema")[0].rstrip()
+        (OUT / "memo_task.md").write_text(text + "\n\n*The full output schema follows in the file; omitted here.*\n", encoding="utf-8")
+        manifest["reports"]["memo_task"] = "memo_task.md"
+    manifest["reports"]["memo_rules"] = copy(ROOT / "agent" / "AGENTS.md", "memo_rules.md")
 
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     present = [k for k, v in manifest.items() if v and k not in ("generated_at", "config")]

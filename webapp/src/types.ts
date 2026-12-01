@@ -40,7 +40,7 @@ export interface Manifest {
   agent_runs: ManifestRun[];
   comparison: string | null;
   comparison_variants?: Record<string, string | null>;
-  reports: { why_different: string | null; mistakes: string | null; method?: string | null };
+  reports: { why_different: string | null; mistakes: string | null; method?: string | null; presentation?: string | null; memo_task?: string | null; memo_rules?: string | null };
 }
 
 export interface ComparisonRow {
@@ -90,4 +90,7 @@ export interface ReportData {
   why: string | null;
   mistakes: string | null;
   method: string | null;
+  presentation: string | null;
+  memoTask: string | null;
+  memoRules: string | null;
 }

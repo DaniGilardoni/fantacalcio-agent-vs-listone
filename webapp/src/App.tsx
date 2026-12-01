@@ -1,202 +1,296 @@
-import { useMemo } from 'react';
-import { int, sections, useReport, combosOf } from './data';
+import { useMemo, useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { combosOf, items, prose, sections, subsections, useReport } from './data';
+import type { ComparisonRow, Findings } from './types';
 import { Ledger } from './report/Ledger';
 import { Splits } from './report/Splits';
 import { Scatter } from './report/Scatter';
-import { Reasons } from './report/Reasons';
-import { Mistakes } from './report/Mistakes';
-import { Method } from './report/Method';
 import { Empty, Md } from './report/Md';
+import { CountUp, useDeck, useSlideReveal } from './report/motion';
 
-const LINKS = [
-  ['#question', 'The question'],
-  ['#method', 'The two methods'],
-  ['#split', 'Where they split'],
-  ['#why', 'Why'],
-  ['#e3', 'Tests'],
-  ['#mistakes', 'Agent mistakes'],
-  ['#checks', 'Checks'],
+const SLIDES = [
+  ['title', 'Start'],
+  ['problem', 'The problem'],
+  ['agent', 'Why an agent'],
+  ['memo', 'The memo'],
+  ['methods', 'Two readings'],
+  ['result', 'The result'],
+  ['differences', 'The differences'],
+  ['test', 'The test'],
+  ['wrong', 'What went wrong'],
+  ['conclusion', 'Conclusion'],
+  ['next', 'Next time'],
 ] as const;
+const SLIDE_IDS = SLIDES.map(([id]) => id);
+
+/** Each child of a slide that should arrive in turn gets data-rv and an index for its delay. */
+const rv = (i: number): { 'data-rv': string; style: CSSProperties } => ({ 'data-rv': '', style: { '--i': i } as CSSProperties });
+
+function Slide({ id, title, tone, children }: { id: string; title?: string; tone?: 'paper' | 'ink'; children: ReactNode }) {
+  return (
+    <section className={`slide${tone ? ` slide--${tone}` : ''}`} id={id} aria-labelledby={title ? `${id}-h` : undefined}>
+      <div className="container">
+        {title && <h2 id={`${id}-h`} {...rv(0)}>{title}</h2>}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/** "D01: text" → { id: "D01", text } */
+const tagged = (s: string) => {
+  const m = s.match(/^([A-Z]\d+):\s*(.*)$/);
+  return m ? { id: m[1], text: m[2] } : { id: null, text: s };
+};
+
+function verdicts(r: ComparisonRow | undefined) {
+  if (!r) return null;
+  const mine = !r.analysis_reported ? 'not analysed' : r.analysis_significant ? 'claimed' : 'not claimed';
+  const agent = r.agent_runs_reporting === 0 ? 'not reported' : r.agent_runs_flagged > 0 ? 'claimed' : 'not claimed';
+  return { mine, agent, split: r.analysis_significant !== r.agent_runs_flagged > 0 };
+}
+
+function Scoreboard({ agents, mine }: { agents: Findings[]; mine: Findings | null }) {
+  if (!mine || agents.length === 0) return <Empty>Both sides are needed for the scoreboard.</Empty>;
+  // agents round to a few decimals: equal to 4 significant digits counts as the same value
+  const same = (f: (x: Findings) => number) => agents.every((a) => Math.abs(f(a) - f(mine)) <= Math.abs(f(mine)) * 1e-4);
+  const inAll = agents.length === 2 ? 'same in both agent runs' : `same in all ${agents.length} agent runs`;
+  const agentClaims = Array.from(new Set(agents.map((a) => a.findings.filter((x) => x.claimed_significant).length)));
+  const myClaims = mine.findings.filter((x) => x.claimed_significant).length;
+  return (
+    <div className="score">
+      <div className="score__row" {...rv(1)}>
+        <span className="score__label">Low-risk customers</span>
+        <span className="score__val"><CountUp to={mine.n_low_risk} /></span>
+        <span className="score__tag">{same((x) => x.n_low_risk) ? inAll : 'differs'}</span>
+      </div>
+      <div className="score__row" {...rv(2)}>
+        <span className="score__label">Baseline churn</span>
+        <span className="score__val"><CountUp to={mine.baseline_churn_rate * 100} decimals={2} suffix="%" /></span>
+        <span className="score__tag">{same((x) => x.baseline_churn_rate) ? inAll : 'differs'}</span>
+      </div>
+      <div className="score__versus" {...rv(3)}>
+        <span className="score__label">Combinations claimed as the answer</span>
+        <div className="versus">
+          <div className="versus__side">
+            <span className="versus__who">Agent</span>
+            <span className="versus__num">{agentClaims.join(' / ')}</span>
+            <span className="versus__note">{agents.length === 2 ? 'in both runs' : `in all ${agents.length} runs`}</span>
+          </div>
+          <span className="versus__vs" aria-hidden="true">vs</span>
+          <div className="versus__side versus__side--me">
+            <span className="versus__who">Me</span>
+            <span className="versus__num">{myClaims}</span>
+            <span className="versus__note">two pairs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   const { data, loading } = useReport();
+  const ready = !!data;
+  useSlideReveal(ready);
+  const { progress, current } = useDeck(SLIDE_IDS, ready);
+  const [reading, setReading] = useState<'agent' | 'me'>('agent');
+  const [tested, setTested] = useState(false);
 
+  const story = useMemo(() => sections(data?.presentation ?? null), [data]);
   const why = useMemo(() => sections(data?.why ?? null), [data]);
-  const mistakes = useMemo(() => sections(data?.mistakes ?? null), [data]);
-  const reasons = why.filter((s) => s.id?.startsWith('D'));
-  const checks = why.find((s) => /agree/i.test(s.heading)) ?? null;
-  const overall = why.find((s) => /^overall/i.test(s.heading)) ?? null;
-  const tests = why.filter((s) => s.id?.startsWith('E'));
-  const reasonOf = useMemo(() => {
-    const m = new Map<string, string>();
-    reasons.forEach((s) => combosOf(s.body).forEach((k) => s.id && m.set(k, s.id)));
-    return m;
-  }, [reasons]);
+  const body = (re: RegExp) => story.find((s) => re.test(s.heading))?.body ?? null;
 
-  const nLow = data?.analysis?.n_low_risk ?? data?.agents[0]?.n_low_risk ?? null;
-  const rows = data?.comparison?.rows ?? [];
-  const splitCount = rows.filter((r) => r.analysis_significant !== r.agent_runs_flagged > 0).length;
-  const smallCount = (data?.comparison?.claims ?? []).filter((c) => c.small_cell).length;
-  const minCell = data?.comparison?.min_cell_size ?? 30;
-  const models = Array.from(new Set((data?.agents ?? []).map((a) => a.model).filter(Boolean))).join(' and ');
+  const comboOfD = useMemo(() => {
+    const m = new Map<string, string>();
+    why.filter((s) => s.id?.startsWith('D')).forEach((s) => s.id && combosOf(s.body)[0] && m.set(s.id, combosOf(s.body)[0]));
+    return m;
+  }, [why]);
+  const rowByKey = useMemo(() => new Map((data?.comparison?.rows ?? []).map((r) => [r.combination_key, r])), [data]);
+  const allAgents = [...(data?.agents ?? []), ...(data?.clarified.agents ?? [])];
 
   return (
     <>
-      <header className="mast">
-        <div className="container">
-          <a className="mast__mark" href="#top">Churn diagnosis</a>
-          <nav aria-label="Sections">
-            <ul>
-              {LINKS.map(([href, label]) => (
-                <li key={href}><a href={href}>{label}</a></li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </header>
+      <div className="deckbar">
+        <a className="deckbar__mark" href="#title">Churn diagnosis</a>
+        <span className="deckbar__where">
+          {SLIDES[current]?.[1]} <span className="deckbar__count">{current + 1} / {SLIDES.length}</span>
+        </span>
+        <span className="deckbar__progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+      </div>
 
-      <main id="top">
-        <section className="hero">
-          <div className="container hero__grid">
-            <div className="hero__text">
-              <h1>Which service pairs drive churn?</h1>
-              <p className="lead">
-                An AI agent and I answered it on {nLow === null ? 'the same' : int(nLow)} long-tenure customers.
-              </p>
-              <a className="btn btn--primary" href="#split">See where we split</a>
+      <main>
+        <section className="slide slide--title is-in" id="title" aria-labelledby="title-h">
+          <div className="container title__grid">
+            <div>
+              <h1 id="title-h">An AI agent against my own analysis</h1>
+              <p className="lead">One churn question, two analyses, and why their answers differ.</p>
+              <a className="btn btn--primary" href="#problem">Start</a>
+              <p className="hint">Press → to move on, ← to go back.</p>
             </div>
-            {loading ? (
-              <p className="empty">Loading the results.</p>
-            ) : !data ? (
-              <p className="empty">No exported results found. Run webapp/scripts/export_data.py from the project root, then reload.</p>
-            ) : (
-              <Ledger agents={data.agents} analysis={data.analysis} />
-            )}
+            <ol className="agenda" aria-label="Slides">
+              {SLIDES.slice(1).map(([id, label]) => (
+                <li key={id}><a href={`#${id}`}>{label}</a></li>
+              ))}
+            </ol>
           </div>
         </section>
 
+        {loading && <p className="container empty">Loading the results.</p>}
+        {!loading && !data && <p className="container empty">No exported results found. Run webapp/scripts/export_data.py, then reload.</p>}
+
         {data && (
           <>
-            <section className="question" id="question">
-              <div className="container">
-                <p className="statement">
-                  Among customers who look low-risk, which combinations of services are associated with a churn rate clearly
-                  above that group’s baseline, even though each service on its own is not?
-                </p>
-                <dl className="facts">
-                  <div><dt>Product</dt><dd>A churn diagnosis report</dd></div>
-                  <div><dt>For</dt><dd>The retention manager, with budget for one campaign</dd></div>
-                  <div><dt>Low-risk</dt><dd>Tenure of 24 months or more</dd></div>
-                  <div><dt>Data</dt><dd>IBM Telco Customer Churn, fictional, 7,043 customers</dd></div>
-                </dl>
-              </div>
-            </section>
-
-            <section className="method" id="method">
-              <div className="container">
-                <div className="head">
-                  <h2>How each side read the question</h2>
-                  <p className="lead">Same data, same first steps. One clause, read two ways.</p>
+            <Slide id="problem" title="The problem" tone="paper">
+              <div className="problem">
+                <div className="problem__text" {...rv(1)}><Md text={body(/problem/i) ?? ''} /></div>
+                <div className="bigstat" {...rv(2)}>
+                  <span className="bigstat__num"><CountUp to={561} /></span>
+                  <span className="bigstat__of">of <CountUp to={data.analysis?.n_low_risk ?? 3927} /> long-tenure customers still left</span>
                 </div>
-                <Method text={data.method} />
               </div>
-            </section>
+            </Slide>
 
-            <section className="split" id="split">
-              <div className="container">
-                <div className="head">
-                  <h2>Where the answers split</h2>
-                  <p className="lead">
-                    Same customers, same counts. The verdicts differ on {splitCount === 1 ? 'one combination' : `${splitCount} combinations`}.
-                  </p>
-                </div>
-                <Splits comparison={data.comparison} reasonOf={reasonOf} />
+            <Slide id="agent" title="Why an AI agent">
+              <div className="duo">
+                {subsections(body(/agent/i)).map((s, i) => (
+                  <article key={s.heading} className={`duo__card${i === 1 ? ' duo__card--risk' : ''}`} {...rv(i + 1)}>
+                    <h3>{s.heading}</h3>
+                    <Md text={s.body} />
+                  </article>
+                ))}
               </div>
-            </section>
+            </Slide>
 
-            <section className="cells" id="cells">
-              <div className="container">
-                <div className="head head--split">
-                  <h2>Every combination, by size</h2>
-                  <p className="lead">
-                    {smallCount === 0
-                      ? `No reported combination sits below ${minCell} customers.`
-                      : `${smallCount} reported combinations sit below ${minCell} customers.`}
-                  </p>
-                </div>
-                <Scatter comparison={data.comparison} />
+            <Slide id="memo" title="The memo to the agent" tone="paper">
+              <p className="lead" {...rv(1)}>Two files, written before the agent saw the data. It never saw my code.</p>
+              <div className="files">
+                {subsections(body(/memo/i)).map((s, i) => (
+                  <article key={s.heading} className="file" {...rv(i + 2)}>
+                    <h3 className="file__name">{s.heading}</h3>
+                    <ul>{items(s.body).map((t) => <li key={t}>{t}</li>)}</ul>
+                  </article>
+                ))}
               </div>
-            </section>
+            </Slide>
 
-            <section className="why" id="why">
-              <div className="container">
-                <div className="head">
-                  <h2>Why they differ</h2>
-                </div>
-                <Reasons entries={reasons} />
-                {overall && (
-                  <div className="overall">
-                    <h3>Overall</h3>
-                    <Md text={overall.body} />
+            <Slide id="methods" title="Same data, two readings">
+              <fieldset className="seg" {...rv(1)}>
+                <legend className="visually-hidden">Whose reading</legend>
+                <input type="radio" name="reading" id="r-agent" checked={reading === 'agent'} onChange={() => setReading('agent')} />
+                <label htmlFor="r-agent">The agent</label>
+                <input type="radio" name="reading" id="r-me" checked={reading === 'me'} onChange={() => setReading('me')} />
+                <label htmlFor="r-me">Me</label>
+              </fieldset>
+              {(['agent', 'me'] as const).map((who) => {
+                const b = body(who === 'agent' ? /agent's reading/i : /my reading/i);
+                return (
+                  <div key={who} className={`reading reading--${who}`} hidden={reading !== who} {...rv(2)}>
+                    <ol className="reading__steps">{items(b).map((t) => <li key={t}>{t}</li>)}</ol>
+                    <div className="reading__verdict"><Md text={prose(b)} /></div>
                   </div>
-                )}
-              </div>
-            </section>
+                );
+              })}
+            </Slide>
 
-            <section className="experiment" id="e3">
-              <div className="container">
-                <div className="head">
-                  <h2>Tests on the agent</h2>
-                  <p className="lead">
-                    Declared before running. E1 asks the same task again; E3 adds one sentence defining the clause.
-                  </p>
-                </div>
-                {tests.length > 0 && (
-                  <ol className="rows rows--tests">
-                    {tests.map((s) => (
-                      <li className="row" id={s.id ?? undefined} key={s.heading}>
-                        <div className="row__head">
-                          <h3>
-                            <span className="row__id">{s.id}</span>
-                            {s.heading.replace(/^[A-Z]\d+\s*[—–-]\s*/, '')}
-                          </h3>
-                        </div>
-                        <div className="row__body">
-                          <Md text={s.body.replace(/\n---\s*$/, '')} />
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                )}
-                <h3 className="experiment__sub">E3 in numbers: the clarified run against my analysis</h3>
-                {data.clarified.agents.length === 0 ? (
-                  <Empty>Not run yet. Declared in common/plan.md before any run.</Empty>
-                ) : (
-                  <>
-                    <Ledger agents={data.clarified.agents} analysis={data.analysis} />
-                    <div className="experiment__table">
-                      <Splits comparison={data.clarified.comparison} reasonOf={new Map()} showReason={false} />
-                    </div>
-                  </>
-                )}
-              </div>
-            </section>
+            <Slide id="result" title="The result" tone="paper">
+              <Scoreboard agents={data.agents} mine={data.analysis} />
+            </Slide>
 
-            <section className="band" id="mistakes">
-              <div className="container">
-                <div className="head">
-                  <h2>Where the agent went wrong</h2>
-                </div>
-                <Mistakes entries={mistakes.filter((s) => s.id?.startsWith('M'))} process={mistakes.find((s) => /^process/i.test(s.heading)) ?? null} />
+            <Slide id="differences" title="Where the answers split">
+              <div className="cards3">
+                {items(body(/differences/i)).map((t, i) => {
+                  const { id, text } = tagged(t);
+                  const v = verdicts(id ? rowByKey.get(comboOfD.get(id) ?? '') : undefined);
+                  const [name, ...rest] = text.split(/:\s(.+)/);
+                  return (
+                    <article key={t} className={`dcard${v?.split ? ' dcard--split' : ''}`} {...rv(i + 1)}>
+                      <span className={`tag${v?.split ? '' : ' tag--line'}`}>{v?.split ? 'Split' : 'One side only'}</span>
+                      <h3>{name}</h3>
+                      <p>{rest.join(' ')}</p>
+                      {v && (
+                        <dl className="dcard__v">
+                          <div><dt>Me</dt><dd className={v.mine === 'claimed' ? 'is-claimed' : ''}>{v.mine}</dd></div>
+                          <div><dt>Agent</dt><dd className={v.agent === 'claimed' ? 'is-claimed' : ''}>{v.agent}</dd></div>
+                        </dl>
+                      )}
+                    </article>
+                  );
+                })}
               </div>
-            </section>
+            </Slide>
 
-            <section className="checks" id="checks">
+            <Slide id="test" title="One sentence, two more runs" tone="paper">
+              <div className="test">
+                <div {...rv(1)}><Md text={prose(body(/the test/i))} /></div>
+                <button type="button" className="btn btn--primary" aria-expanded={tested} aria-controls="test-out" onClick={() => setTested((x) => !x)} {...rv(2)}>
+                  {tested ? 'Hide what happened' : 'Add the sentence'}
+                </button>
+                <ol id="test-out" className={`outcome${tested ? ' is-open' : ''}`} hidden={!tested}>
+                  {items(body(/the test/i)).map((t, i) => (
+                    <li key={t} style={{ '--i': i } as CSSProperties}><Md text={t} inline /></li>
+                  ))}
+                </ol>
+              </div>
+            </Slide>
+
+            <Slide id="wrong" title="What went wrong" tone="ink">
+              <div className="cards3">
+                {items(body(/went wrong/i)).map((t, i) => {
+                  const { id, text } = tagged(t);
+                  return (
+                    <article key={t} className="mcard" {...rv(i + 1)}>
+                      <span className="mcard__id">{id}</span>
+                      <p>{text}</p>
+                    </article>
+                  );
+                })}
+              </div>
+            </Slide>
+
+            <Slide id="conclusion" title="Conclusion" tone="paper">
+              <ul className="claims">
+                {items(body(/conclusion/i)).map((t, i) => <li key={t} {...rv(i + 1)}><Md text={t} inline /></li>)}
+              </ul>
+            </Slide>
+
+            <Slide id="next" title="What I would do next time">
+              <ol className="steps6">
+                {items(body(/next time/i)).map((t, i) => <li key={t} {...rv(i + 1)}>{t}</li>)}
+              </ol>
+            </Slide>
+
+            <section className="appendix" id="appendix" aria-labelledby="appendix-h">
               <div className="container">
-                <div className="head">
-                  <h2>What I checked, against what</h2>
-                </div>
-                {checks ? <div className="sheet"><Md text={checks.body} /></div> : <Empty>No checks recorded yet.</Empty>}
+                <h2 id="appendix-h">Appendix: the full evidence</h2>
+                <details>
+                  <summary>Every run against my analysis, and every combination</summary>
+                  <Ledger agents={data.agents} analysis={data.analysis} />
+                  <div className="appendix__gap"><Splits comparison={data.comparison} reasonOf={new Map(Array.from(comboOfD, ([d, k]) => [k, d]))} /></div>
+                  <div className="appendix__gap"><Scatter comparison={data.comparison} /></div>
+                </details>
+                <details>
+                  <summary>The clarified task (E3), in numbers</summary>
+                  <Ledger agents={data.clarified.agents} analysis={data.analysis} />
+                  <div className="appendix__gap"><Splits comparison={data.clarified.comparison} reasonOf={new Map()} showReason={false} /></div>
+                </details>
+                <details>
+                  <summary>Why they differ: full report</summary>
+                  {data.why ? <Md text={data.why} /> : <Empty>Not exported.</Empty>}
+                </details>
+                <details>
+                  <summary>Where the agent went wrong: full report</summary>
+                  {data.mistakes ? <Md text={data.mistakes} /> : <Empty>Not exported.</Empty>}
+                </details>
+                <details>
+                  <summary>The two methods in full</summary>
+                  {data.method ? <Md text={data.method} /> : <Empty>Not exported.</Empty>}
+                </details>
+                <details>
+                  <summary>The memo files, as the agent received them</summary>
+                  {data.memoTask && <Md text={data.memoTask} />}
+                  {data.memoRules && <Md text={data.memoRules} />}
+                </details>
               </div>
             </section>
           </>
@@ -206,13 +300,11 @@ export default function App() {
       <footer className="colophon">
         <div className="container">
           <p>
-            Data: IBM Telco Customer Churn (fictional company), CC-BY-4.0, from Hugging Face. Agent: OpenCode
-            {models ? ` with ${models}` : ''}, isolated in its own folder. My analysis: Python, pandas and statsmodels, code
-            written with help from Claude. This page only displays exported results and holds no customer rows.
+            Data: IBM Telco Customer Churn (fictional), CC-BY-4.0. Agent: OpenCode with{' '}
+            {Array.from(new Set(allAgents.map((a) => a.model).filter(Boolean))).join(' and ') || 'free models'}, isolated in its own
+            folder. My analysis: Python, pandas and statsmodels, code written with help from Claude. No customer rows on this page.
           </p>
-          <p className="colophon__meta">
-            20595 Business Analytics, Bocconi. {data?.manifest.generated_at ? `Exported ${data.manifest.generated_at.slice(0, 10)}.` : ''}
-          </p>
+          <p className="colophon__meta">20595 Business Analytics, Bocconi.</p>
         </div>
       </footer>
     </>

@@ -32,6 +32,11 @@ async function getText(path: string | null): Promise<string | null> {
 async function loadReport(): Promise<ReportData | null> {
   const manifest = await getJSON<Manifest>('manifest.json');
   if (!manifest) return null;
+  const [presentation, memoTask, memoRules] = await Promise.all([
+    getText(manifest.reports.presentation ?? null),
+    getText(manifest.reports.memo_task ?? null),
+    getText(manifest.reports.memo_rules ?? null),
+  ]);
   const [analysis, comparison, why, mistakes, method, agents] = await Promise.all([
     getJSON<Findings>(manifest.analysis),
     getJSON<Comparison>(manifest.comparison),
@@ -44,7 +49,7 @@ async function loadReport(): Promise<ReportData | null> {
     agents.filter((a, i): a is Findings => a !== null && (manifest.agent_runs[i].variant ?? 'main') === v);
   const clarifiedComparison = await getJSON<Comparison>(manifest.comparison_variants?.clarified ?? null);
   return {
-    manifest, analysis, comparison, why, mistakes, method,
+    manifest, analysis, comparison, why, mistakes, method, presentation, memoTask, memoRules,
     agents: ofVariant('main'),
     clarified: { agents: ofVariant('clarified'), comparison: clarifiedComparison },
   };
@@ -116,4 +121,35 @@ export function combosOf(body: string): string[] {
     .map((m) => m[1])
     .filter((c) => c.includes('=') && !/^TODO/i.test(c))
     .map((c) => comboKey(c.split(/\s*&\s*/)));
+}
+
+/** "### Name" blocks inside one section body. */
+export function subsections(body: string | null): { heading: string; body: string }[] {
+  if (!body) return [];
+  return body
+    .split(/^### /m)
+    .slice(1)
+    .map((p) => {
+      const nl = p.indexOf('\n');
+      return { heading: (nl === -1 ? p : p.slice(0, nl)).trim(), body: nl === -1 ? '' : p.slice(nl + 1).trim() };
+    });
+}
+
+/** The items of the Markdown lists in a body ("- x" or "1. x"). */
+export function items(body: string | null): string[] {
+  if (!body) return [];
+  return body
+    .split('\n')
+    .filter((l) => /^\s*(?:[-*]|\d+\.)\s+/.test(l))
+    .map((l) => l.replace(/^\s*(?:[-*]|\d+\.)\s+/, '').trim());
+}
+
+/** The body without its list items (intro and closing lines). */
+export function prose(body: string | null): string {
+  if (!body) return '';
+  return body
+    .split('\n')
+    .filter((l) => !/^\s*(?:[-*]|\d+\.)\s+/.test(l))
+    .join('\n')
+    .trim();
 }

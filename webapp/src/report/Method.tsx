@@ -2,15 +2,18 @@ import { sections } from '../data';
 import { Empty, Md } from './Md';
 
 /** method.md as a section: the shared start, the two methods side by side, the reading table, what it means. */
-export function Method({ text }: { text: string | null }) {
+type Part = 'shared' | 'pair' | 'differ' | 'practice';
+
+export function Method({ text, parts: show = ['shared', 'pair', 'differ', 'practice'] }: { text: string | null; parts?: Part[] }) {
   const parts = sections(text);
   if (parts.length === 0) return <Empty>results/report/method.md has not been written yet.</Empty>;
   const find = (re: RegExp) => parts.find((p) => re.test(p.heading)) ?? null;
-  const shared = find(/shared/i);
-  const agent = find(/agent/i);
-  const mine = find(/my analysis/i);
-  const differ = find(/differ/i);
-  const practice = find(/practice/i);
+  const want = (p: Part) => show.includes(p);
+  const shared = want('shared') ? find(/shared/i) : null;
+  const agent = want('pair') ? find(/agent/i) : null;
+  const mine = want('pair') ? find(/my analysis/i) : null;
+  const differ = want('differ') ? find(/differ/i) : null;
+  const practice = want('practice') ? find(/practice/i) : null;
 
   return (
     <>
