@@ -31,3 +31,31 @@ Run: `results/agent/run_20261201T153320Z_DeepSeek-V4.1-Flash-Free_forecast_2021_
 - Same direction as run 1 for the cells: low tier positive, high tier negative ("market premium for expensive players").
 - Build 14 s; wrote `forecast.json` (5.7 KB), **no `forecast_notes.md`** (optional), checked the JSON with inline Python reading only `forecast.json`.
 - `/export` asked for a file name (default `session-ses_dcdd.md`); saved as `workspace/session.md` with thinking included.
+
+## Run 3 — analysis, DeepSeek V4.1 Flash Free (2026-12-01)
+
+- First run in the sandbox (`/private/tmp/opencode_sandbox/agent`); every shell command asked for approval. First commands: list the sandbox (absolute paths, all inside the sandbox), check numpy/pandas/statsmodels versions, read `data/clean.csv` printing only shape, dtypes and null counts by role (no raw rows: rule 9 followed).
+- **Asked before computing (question tool), tab 1 "SE + bootstrap conventions":** which clustered-SE small-sample correction, t or normal p-values, which RNG. A real gap in `task.md` (it says "clustered by player_key" and "seed 42" only). Offered: CR1 + t(G−1) + default_rng(42); statsmodels defaults + RandomState(42); normal without correction.
+  - First drafted a reply giving my own convention; **not sent**. Decided instead to let the agent choose, so its own choices are measured.
+  - **Standard reply (repeat verbatim in every later run, for every question not about the wording of `task.md`):** "Your choice. Pick the convention you think is correct, apply it consistently, and list it in choices_made." For questions about the wording of `task.md`: "Follow task.md as written."
+- Plan approved by the user with "go" (switched to Build). Build took **5 h 22 min** of wall time because the connection to opencode.ai dropped (`getaddrinfo ENOTFOUND opencode.ai`, automatic retries); not counted against the agent.
+- 32 tool calls. Transcript scan: no path outside the sandbox, no mention of the project folder or my results, no command printing raw rows.
+- Process issue: OpenCode was still open when the run was declared done, so `open_agent.sh` had not copied the workspace back; I copied it from the sandbox by hand (rsync, `__pycache__` excluded) and then emptied the sandbox workspace so quitting OpenCode would not copy the run back a second time.
+- **Comparison with my analysis (compare.py):** 288 numbers match, 45 differ, all of them p-values, confidence intervals or q-values (relative differences 0.2%–14%). Every coefficient, R², RMSE, residual and n matches. Cause: the agent chose CR1 clustered SEs with **t(G−1)** p-values and intervals; mine use the normal approximation. Disclosed in `choices_made` (the convention it was told to choose itself).
+- **Mistake candidate — wrong reading of its own H2 table in `answer`:** "C mid (−11.4 points) and D high (−3.5) sit slightly below price, so cheap reliable players and **mid-price midfielders are where the auction margin tends to be**". A negative residual means the cell scores *less* than its price predicts (overpriced), so the recommendation points the manager to the wrong cell, and it rests on a non-significant difference (q = 0.26) the same sentence has just called non-significant.
+- **Mistake candidate — points per credit read as value:** "low-tier players return the most points per credit in every role". Mechanical: prices start at 1 credit, so the cheapest tier has the highest ratio by construction; the price-adjusted residuals (the actual test) show no low-tier advantage after correction.
+- **Mistake candidate — `model: null`** with the reason "no language model produced the analysis". The analysis was produced by a language model (DeepSeek V4.1 Flash Free); the schema asks for the exact model name. Run id set to a fixed string `agent-fanta-h1h2-v1`, not unique.
+- Agent says it caught and fixed one bug of its own before finishing (A and B sharing one design matrix).
+
+## Forecast scores after run 3 (compare.py, against my analysis)
+
+| | 2025_26 forecast | 2021_22 forecast |
+|---|---|---|
+| R² A forecast vs real | 0.50 vs 0.177 (error 0.32) | error 0.30 |
+| R² gain error | 0.056 (sign right) | 0.072 (sign right) |
+| Coefficient signs right | 7/16 (44%) | 8/16 (50%) |
+| Cell signs right | 5/12 (42%) | 3/12 (25%) |
+| Cell rank correlation | +0.43 | −0.55 |
+
+- Both forecasts were far too optimistic on how much the price explains (R² about 0.5 forecast, 0.18–0.25 real), and expected `fm_prev` and the open-play rate to matter; only games played (`pv_prev`) does.
+- **Recall check:** the older season (2021_22, more likely in training data) is forecast *worse*, not better. No sign of recall; with anonymised players there was little to recall.

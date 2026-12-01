@@ -1,0 +1,14 @@
+n_rows=2164
+n_players=888
+n_cols=21
+no rows dropped: input has 2164 rows, output has 2164 rows (all rows kept, pv=0 included)
+rows_per_season={'2020_21': 378, '2021_22': 364, '2022_23': 354, '2023_24': 357, '2024_25': 349, '2025_26': 362}
+rows_per_role={'P': 153, 'D': 840, 'C': 740, 'A': 431}
+pv_zero_rows=191
+fp_total_zero_rows=191
+raw_empty_openplay_rate_prev_roles=['P'] n_empty=153
+raw_empty_pen_share_prev_roles=['P'] n_empty=153
+raw_empty_gs_rate_prev_roles=['A', 'C', 'D'] n_empty=2011
+raw_empty_pen_saved_prev_roles=['A', 'C', 'D'] n_empty=2011
+role_x_tier_cells=12 min_n=48 max_n=282 any_zero=False
+season_x_role_x_tier_cells=72 min_n=7 any_zero=False
