@@ -14,22 +14,21 @@ npm run build && npm run preview
 
 Arrow keys move between slides; `#slide-id` links work (for example `#forecast`).
 
-## The deck
+## The deck: a match report, agent vs the real results
 
 | Slide | Shows | Reads |
 |---|---|---|
 | Kick-off | the question and the 500-credit budget | — |
 | The question | X / Y / Z | `presentation.md` |
-| The listone | rows, players, seasons, share never played, players per role | `summary.json` |
-| Why an agent | what it can do, what can go wrong | `presentation.md` |
-| Predict before you look | the three steps: forecast, analysis, real result | `presentation.md` |
-| The forecast | forecast vs real R² (chart), the 16 coefficient signs (sheet, per forecast season), cell scores, recall check | `agent/*/forecast.json`, `analysis.json`, `forecast_scores.json` |
-| The real answer | out-of-sample R² per test season, A vs B (chart) | `analysis.json` |
-| Who is underpriced | the 12 role × price-tier residuals with 95% CIs (chart) | `analysis.json` |
-| Agent vs the real results | match / differ scoreboard per analysis run, what the differences are | `comparison_summary.json`, `agent/*/findings.json` |
-| Checked on the data | every claim tested with plain averages on the raw files | `claims_check.json` |
-| Cards shown | M01–M06 as yellow and red cards | `presentation.md` |
-| For my auction · Next time | conclusions and implications | `presentation.md` |
+| The pitch | rows, players, seasons, share never played, players per role | `summary.json` |
+| Line-ups | the agent's sessions against how the real result is established | `presentation.md` |
+| 1st half · forecast vs real | scoreboard (forecast R² vs real), forecast vs real chart, the 16 coefficient signs per forecast season, cell scores, recall check | `agent/*/forecast.json`, `analysis.json`, `forecast_scores.json` |
+| 2nd half · analysis vs real | scoreboard (gain vs real), match / differ boards per analysis run, what the differences are | `agent/*/findings.json`, `comparison_summary.json` |
+| Replay · H1 and H2 | the real result: out-of-sample R² per season (A vs B), the 12 role × price-tier residuals with CIs | `analysis.json` |
+| VAR check | every claim tested with plain averages on the raw files, with a verdict | `claims_check.json` |
+| Cards | M01–M06 as yellow and red cards | `presentation.md` |
+| Full time | what to trust, check every time, not trust | `presentation.md` |
+| My auction | the conclusions for the auction | `presentation.md` |
 | Appendix | `why_different.md`, `mistakes.md`, the agent's own answers and choices, `observations.md`, `plan.md`, the task and rules | as named |
 
 Slide wording lives in `results/report/presentation.md`, so it can be edited without touching code. Every section shows a plain message when its file is missing.

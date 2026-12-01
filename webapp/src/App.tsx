@@ -13,17 +13,16 @@ import { ROLES, ROLE_NAME, RoleBadge } from './report/roles';
 const SLIDES = [
   ['title', 'Kick-off'],
   ['question', 'The question'],
-  ['data', 'The listone'],
-  ['agent', 'Why an agent'],
-  ['design', 'Predict before you look'],
-  ['forecast', 'The forecast'],
-  ['answer', 'The answer'],
-  ['cells', 'Who is underpriced'],
-  ['versus', 'Agent vs real'],
-  ['reality', 'Checked on the data'],
-  ['wrong', 'Cards shown'],
-  ['auction', 'For my auction'],
-  ['next', 'Next time'],
+  ['data', 'The pitch'],
+  ['lineup', 'Line-ups'],
+  ['half1', '1st half · forecast'],
+  ['half2', '2nd half · analysis'],
+  ['answer', 'Replay · H1'],
+  ['cells', 'Replay · H2'],
+  ['var', 'VAR check'],
+  ['wrong', 'Cards'],
+  ['fulltime', 'Full time'],
+  ['auction', 'My auction'],
 ] as const;
 const SLIDE_IDS = SLIDES.map(([id]) => id);
 
@@ -64,6 +63,23 @@ function Pitch() {
       </g>
       <circle cx="525" cy="340" r="5" fill="currentColor" />
     </svg>
+  );
+}
+
+/** Big match scoreboard: the agent (home) against the real result (away). */
+function MatchScore({ minute, agent, real, verdict, ok }: { minute: string; agent: string; real: string; verdict: string; ok: boolean }) {
+  return (
+    <div className={`match ${ok ? 'match--ok' : 'match--miss'}`} {...rv(1)} aria-label={`${minute}: agent ${agent}, real result ${real}. ${verdict}`}>
+      <span className="match__min">{minute}</span>
+      <div className="match__teams" aria-hidden="true">
+        <span className="match__team">Agent</span>
+        <span className="match__val">{agent}</span>
+        <span className="match__sep">|</span>
+        <span className="match__val match__val--real">{real}</span>
+        <span className="match__team">Real</span>
+      </div>
+      <span className="match__verdict">{ok ? '✔' : '✖'} {verdict}</span>
+    </div>
   );
 }
 
@@ -143,11 +159,11 @@ export default function App() {
           <Pitch />
           <div className="container title__grid">
             <div>
-              <p className="kicker">Fantacalcio · Serie A 2020–2026</p>
+              <p className="kicker">Fantacalcio · Serie A 2020–2026 · Agent vs the real results</p>
               <h1 id="title-h">Does last season beat the listone?</h1>
               <p className="lead">An AI agent forecasts and analyses my auction question. Every result is checked against what the data really say.</p>
               <div className="title__cta">
-                <a className="btn btn--primary" href="#question">Start the auction</a>
+                <a className="btn btn--primary" href="#question">Kick off</a>
                 <span className="hint">← → to move between slides</span>
               </div>
             </div>
@@ -180,7 +196,7 @@ export default function App() {
               </div>
             </Slide>
 
-            <Slide id="data" title="The listone" kicker="The data" tone="pitch">
+            <Slide id="data" title="The pitch: six seasons of listone" kicker="The data" tone="pitch">
               <p className="lead" {...rv(1)}>{prose(body(/^the data/i))}</p>
               {sum ? (
                 <>
@@ -203,27 +219,24 @@ export default function App() {
               ) : <Empty>Data summary not exported.</Empty>}
             </Slide>
 
-            <Slide id="agent" title="Why an AI agent">
-              <div className="duo">
-                {subsections(body(/agent/i)).map((s, i) => (
-                  <article key={s.heading} className={`duo__card${i === 1 ? ' duo__card--risk' : ''}`} {...rv(i + 1)}>
-                    <h3>{s.heading}</h3>
-                    <Md text={s.body} />
+            <Slide id="lineup" title="Line-ups" kicker="Agent vs the real results" tone="pitch">
+              <div className="teams">
+                {subsections(body(/line-ups/i)).map((t, i) => (
+                  <article key={t.heading} className={`team team--${i === 0 ? 'agent' : 'real'}`} {...rv(i + 1)}>
+                    <header className="team__head"><span className="team__kit" aria-hidden="true" />{t.heading}</header>
+                    <ol className="team__list">{items(t.body).map((x) => <li key={x}><Md text={x} inline /></li>)}</ol>
                   </article>
                 ))}
               </div>
             </Slide>
 
-            <Slide id="design" title="Predict before you look" kicker="The design" tone="pitch">
-              <ol className="steps">
-                {items(body(/predict before/i)).map((t, i) => (
-                  <li key={t} {...rv(i + 1)}><Md text={t} inline /></li>
-                ))}
-              </ol>
-            </Slide>
-
-            <Slide id="forecast" title="The forecast, against reality" kicker="Before seeing any data">
-              <p className="lead" {...rv(1)}>{prose(body(/^the forecast/i))}</p>
+            <Slide id="half1" title="The agent predicts before looking" kicker="1st half · forecast vs real">
+              <p className="lead" {...rv(1)}>{prose(body(/first half/i))}</p>
+              {real && data.forecasts[0] && (() => {
+                const fc = data.forecasts[0];
+                const re = real.h1_by_season.find((x) => x.test_season === fc.season);
+                return re ? <MatchScore minute={`Forecast ${seasonLabel(fc.season)} · how much the price explains (R²)`} agent={fmt(fc.h1.r2_a, 2)} real={fmt(re.r2_a, 2)} verdict={`${fmt(fc.h1.r2_a / re.r2_a, 1)}× too high`} ok={false} /> : null;
+              })()}
               {real && data.forecasts.length > 0 ? (
                 <div className="forecast">
                   <div {...rv(2)}><ForecastChart forecasts={data.forecasts} real={real.h1_by_season} /></div>
@@ -248,30 +261,31 @@ export default function App() {
               )}
             </Slide>
 
-            <Slide id="answer" title="The real answer" kicker="H1 · from the data, without the agent">
+            <Slide id="half2" title="The agent analyses the data" kicker="2nd half · analysis vs real" tone="pitch">
+              <p className="lead" {...rv(1)}>{prose(body(/second half/i))}</p>
+              {real && data.agents[0] && <MatchScore minute={`Gain from last season, ${seasonLabel(real.h1_main.test_season)}`} agent={signed(data.agents[0].findings.h1_main.r2_gain, 3)} real={signed(real.h1_main.r2_gain, 3)} verdict="identical, in both runs" ok />}
+              <Versus data={data} />
+            </Slide>
+
+            <Slide id="answer" title="Replay: what the data say" kicker="H1 · the real result, computed without the agent">
               {real ? (
                 <div className="split split--chart">
                   <div {...rv(1)}><H1Chart rows={real.h1_by_season} main={real.h1_main.test_season} /></div>
                   <ul className="claims">
-                    {items(body(/^the answer/i)).map((t, i) => <li key={t} {...rv(i + 2)}><Md text={t} inline /></li>)}
+                    {items(body(/real answer/i)).map((t, i) => <li key={t} {...rv(i + 2)}><Md text={t} inline /></li>)}
                   </ul>
                 </div>
               ) : <Empty>The real result is not exported.</Empty>}
             </Slide>
 
-            <Slide id="cells" title="Who is underpriced?" kicker="H2 · 12 role × price-tier cells">
+            <Slide id="cells" title="Replay: who is underpriced?" kicker="H2 · the real result, 12 role × price-tier cells">
               {real ? <div {...rv(1)}><CellsChart cells={real.h2_cells} /></div> : <Empty>The real result is not exported.</Empty>}
             </Slide>
 
-            <Slide id="versus" title="Agent vs the real results" kicker="The analysis runs" tone="pitch">
-              <p className="lead" {...rv(1)}>{prose(body(/agent vs/i))}</p>
-              <Versus data={data} />
-            </Slide>
-
-            <Slide id="reality" title="Checked on the data" kicker="No model: plain averages on the raw files">
-              <p className="lead" {...rv(1)}>Two analyses that follow the same specification can be wrong together. So every claim was also tested on the raw fantacalcio.it files, comparing players at the same role, price tier and season.</p>
+            <Slide id="var" title="VAR check: every claim on the raw data" kicker="No model · plain averages" tone="night">
+              <p className="lead" {...rv(1)}>{prose(body(/var check/i))}</p>
               {data.claims.length > 0 ? (
-                <ol className="checks">
+                <ol className="checks checks--var">
                   {data.claims.map((c, i) => {
                     const v = c.verdict.startsWith('holds') ? 'ok' : c.verdict.startsWith('false') ? 'no' : 'mid';
                     return (
@@ -289,7 +303,7 @@ export default function App() {
               ) : <Empty>Direct checks not exported.</Empty>}
             </Slide>
 
-            <Slide id="wrong" title="Cards shown to the agent" kicker="What went wrong" tone="night">
+            <Slide id="wrong" title="Cards shown to the agent" kicker="Referee report · what went wrong" tone="night">
               <div className="cards">
                 {items(body(/went wrong/i)).map((t, i) => {
                   const { key, flag, text } = tagged(t);
@@ -305,15 +319,22 @@ export default function App() {
               <p className="cards__key" {...rv(8)}><span className="ref__card ref__card--yellow" aria-hidden="true" /> a weakness to manage · <span className="ref__card ref__card--red" aria-hidden="true" /> would have corrupted the result if not caught</p>
             </Slide>
 
-            <Slide id="auction" title="For my auction" kicker="Conclusion">
-              <ol className="tips">
-                {items(body(/for my auction/i)).map((t, i) => <li key={t} {...rv(i + 1)}><Md text={t} inline /></li>)}
-              </ol>
+            <Slide id="fulltime" title="Full time: what to trust" kicker="Final whistle" tone="pitch">
+              <div className="verdicts">
+                {(['trust', 'check', 'distrust'] as const).map((k, i) => (
+                  <article key={k} className={`verdict verdict--${k}`} {...rv(i + 1)}>
+                    <h3>{k === 'trust' ? 'Trust' : k === 'check' ? 'Check every time' : 'Do not trust'}</h3>
+                    <ul>
+                      {items(body(/full time/i)).filter((t) => t.startsWith(`${k}:`)).map((t) => <li key={t}>{t.slice(k.length + 1).trim()}</li>)}
+                    </ul>
+                  </article>
+                ))}
+              </div>
             </Slide>
 
-            <Slide id="next" title="Next time I rely on the agent" kicker="Implications" tone="pitch">
-              <ol className="steps steps--tight">
-                {items(body(/next time/i)).map((t, i) => <li key={t} {...rv(i + 1)}>{t}</li>)}
+            <Slide id="auction" title="For my auction" kicker="After the match">
+              <ol className="tips">
+                {items(body(/for my auction/i)).map((t, i) => <li key={t} {...rv(i + 1)}><Md text={t} inline /></li>)}
               </ol>
             </Slide>
 
