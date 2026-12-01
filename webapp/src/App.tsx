@@ -20,6 +20,7 @@ const SLIDES = [
   ['answer', 'The answer'],
   ['cells', 'Who is underpriced'],
   ['versus', 'Agent vs me'],
+  ['reality', 'Checked on the data'],
   ['wrong', 'Cards shown'],
   ['auction', 'For my auction'],
   ['next', 'Next time'],
@@ -265,6 +266,27 @@ export default function App() {
             <Slide id="versus" title="Agent vs me" kicker="The analysis runs" tone="pitch">
               <p className="lead" {...rv(1)}>{prose(body(/agent vs me/i))}</p>
               <Versus data={data} />
+            </Slide>
+
+            <Slide id="reality" title="Checked on the data" kicker="No model: plain averages on the raw files">
+              <p className="lead" {...rv(1)}>Two analyses that follow the same specification can be wrong together. So every claim was also tested on the raw fantacalcio.it files, comparing players at the same role, price tier and season.</p>
+              {data.claims.length > 0 ? (
+                <ol className="checks">
+                  {data.claims.map((c, i) => {
+                    const v = c.verdict.startsWith('holds') ? 'ok' : c.verdict.startsWith('false') ? 'no' : 'mid';
+                    return (
+                      <li key={c.claim} className={`check check--${v}`} {...rv(i + 2)}>
+                        <span className="check__stamp">{c.verdict}</span>
+                        <div>
+                          <p className="check__claim">“{c.statement}”</p>
+                          <p className="check__who">{c.source}</p>
+                          <p className="check__res">{c.result}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : <Empty>Direct checks not exported.</Empty>}
             </Slide>
 
             <Slide id="wrong" title="Cards shown to the agent" kicker="What went wrong" tone="night">

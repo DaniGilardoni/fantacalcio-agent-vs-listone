@@ -26,7 +26,7 @@ The earlier version of this project (telecom churn) is archived in [`archive/chu
 | 2 | [`results/report/why_different.md`](results/report/why_different.md) | Every difference between the agent and me, explained |
 | 3 | [`results/report/mistakes.md`](results/report/mistakes.md) | Where the agent went wrong, how I found out, why, what it implies; what went right; process issues |
 | 4 | [`results/report/observations.md`](results/report/observations.md) | Notes written during each agent session, including every answer I gave it |
-| 5 | [`results/comparison/`](results/comparison/) | `forecast_scores.csv`, `forecast_detail.csv`, `comparison.csv`, `run_variation.csv`, `recall_check.csv` |
+| 5 | [`results/comparison/`](results/comparison/) | `forecast_scores.csv`, `forecast_detail.csv`, `comparison.csv`, `run_variation.csv`, `recall_check.csv`, and `claims_check.csv`: every claim tested directly on the raw files, without any model |
 | 6 | The web app (`webapp/`, section 4) | All of the above as a slide deck with charts |
 
 ## 3. Folder map
@@ -104,6 +104,7 @@ sh common/scripts/open_agent.sh
 uv run python common/scripts/sync_agent.py collect --model "DeepSeek V4.1 Flash Free"
 
 uv run python results/comparison/compare.py                # 6. compare
+uv run python results/comparison/check_claims.py           #    every claim checked on the raw files, no model
 uv run python webapp/scripts/export_data.py                # 7. export aggregates for the app
 cd webapp && npm install && npm run dev                    # 8. view
 ```

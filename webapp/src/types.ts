@@ -96,6 +96,15 @@ export interface ComparisonSummary {
   differs_by: { section: string; field: string; n: number; max_abs_diff: number }[];
 }
 
+export interface ClaimCheck {
+  claim: string;
+  source: string;
+  statement: string;
+  test: string;
+  result: string;
+  verdict: string;
+}
+
 export interface Summary {
   n_rows: number;
   n_players: number;
@@ -118,7 +127,7 @@ export interface Manifest {
   summary: string | null;
   forecasts: (ManifestRun & { season: string; notes: string | null })[];
   analyses: (ManifestRun & { mode: string | null })[];
-  comparison: Record<'forecast_scores' | 'forecast_detail' | 'recall_check' | 'run_variation' | 'summary', string | null>;
+  comparison: Record<'forecast_scores' | 'forecast_detail' | 'recall_check' | 'run_variation' | 'summary' | 'claims', string | null>;
   reports: Record<'presentation' | 'why_different' | 'mistakes' | 'observations' | 'plan' | 'task' | 'rules', string | null>;
 }
 
@@ -132,5 +141,6 @@ export interface ReportData {
   scores: ForecastScore[];
   detail: ForecastItem[];
   compSummary: ComparisonSummary[];
+  claims: ClaimCheck[];
   reports: Partial<Record<keyof Manifest['reports'], string>>;
 }

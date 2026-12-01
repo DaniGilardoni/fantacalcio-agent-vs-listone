@@ -45,7 +45,7 @@ Both analysis runs reproduced my numbers exactly: every coefficient, R², residu
 ## What went wrong
 
 - M01 [yellow]: Forecast that the price explains half the points; it explains a fifth.
-- M02 [yellow]: Forecast that last season's fantamedia and goals matter beyond the price; they do not. More confident than accurate.
+- M02 [yellow]: Forecast that last season's fantamedia and goals clearly matter beyond the price; goals do not, fantamedia only weakly. More confident than accurate.
 - M03 [red]: Tried to hand its forecast back to me as a multiple-choice question.
 - M04 [red]: Listed the project folder outside its sandbox; fixed before the analysis runs.
 - M05 [red]: Read its own table backwards and pointed the manager to an overpriced cell; the next run read it right.
@@ -55,7 +55,7 @@ Both analysis runs reproduced my numbers exactly: every coefficient, R², residu
 
 - Follow the listone price: it already contains last season.
 - Pay a little more for players who played regularly last season.
-- Do not chase cheap players for "points per credit": that gradient is the price at work, not a bargain.
+- Do not chase cheap players for "points per credit": they score far fewer points, the ratio is the price at work, not a bargain.
 
 ## Next time
 

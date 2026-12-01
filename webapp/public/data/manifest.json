@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T22:06:39+00:00",
+ "generated_at": "2026-12-01T22:10:58+00:00",
  "analysis": "analysis.json",
  "summary": "summary.json",
  "forecasts": [
@@ -41,7 +41,8 @@
   "forecast_detail": "forecast_detail.json",
   "recall_check": "recall_check.json",
   "run_variation": "run_variation.json",
-  "summary": "comparison_summary.json"
+  "summary": "comparison_summary.json",
+  "claims": "claims_check.json"
  },
  "reports": {
   "presentation": "presentation.md",

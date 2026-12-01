@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { ComparisonSummary, Findings, Forecast, ForecastItem, ForecastScore, Manifest, ReportData, Summary } from './types';
+import type { ClaimCheck, ComparisonSummary, Findings, Forecast, ForecastItem, ForecastScore, Manifest, ReportData, Summary } from './types';
 
 const BASE = `${import.meta.env.BASE_URL}data/`;
 
@@ -33,7 +33,7 @@ async function loadReport(): Promise<ReportData | null> {
   const manifest = await getJSON<Manifest>('manifest.json');
   if (!manifest) return null;
   const c = manifest.comparison;
-  const [mine, summary, forecasts, agentFindings, scores, detail, compSummary] = await Promise.all([
+  const [mine, summary, forecasts, agentFindings, scores, detail, compSummary, claims] = await Promise.all([
     getJSON<Findings>(manifest.analysis),
     getJSON<Summary>(manifest.summary),
     Promise.all(manifest.forecasts.map((r) => getJSON<Forecast>(r.file))),
@@ -41,6 +41,7 @@ async function loadReport(): Promise<ReportData | null> {
     getJSON<ForecastScore[]>(c.forecast_scores),
     getJSON<ForecastItem[]>(c.forecast_detail),
     getJSON<ComparisonSummary[]>(c.summary),
+    getJSON<ClaimCheck[]>(c.claims),
   ]);
   const keys = Object.keys(manifest.reports) as (keyof Manifest['reports'])[];
   const texts = await Promise.all(keys.map((k) => getText(manifest.reports[k])));
@@ -61,6 +62,7 @@ async function loadReport(): Promise<ReportData | null> {
     scores: scores ?? [],
     detail: detail ?? [],
     compSummary: compSummary ?? [],
+    claims: claims ?? [],
     reports,
   };
 }

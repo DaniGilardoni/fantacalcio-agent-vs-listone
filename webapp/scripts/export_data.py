@@ -141,6 +141,7 @@ def main() -> None:
         "recall_check": csv_json(RESULTS_COMPARISON / "recall_check.csv", "recall_check.json"),
         "run_variation": csv_json(RESULTS_COMPARISON / "run_variation.csv", "run_variation.json"),
         "summary": comparison_summary(),
+        "claims": csv_json(RESULTS_COMPARISON / "claims_check.csv", "claims_check.json"),
     }
     manifest["reports"] = {
         "presentation": copy(RESULTS_REPORT / "presentation.md", "presentation.md"),

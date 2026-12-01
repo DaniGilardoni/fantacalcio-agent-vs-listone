@@ -69,7 +69,7 @@ Both analysis runs, compared number by number in `results/comparison/comparison.
 ## D04 — Same numbers, opposite readings: run 3 vs run 4
 
 - **Where:** the `answer` field of the two analysis runs; every number underneath is identical (D01 aside).
-- **Run 3:** "mid-price midfielders are where the auction margin tends to be", for a cell that scores 11.4 points *fewer* than its price predicts (q = 0.26, not significant); and "low-tier players return the most points per credit" offered as a finding, although it is mechanical (prices start at 1 credit).
+- **Run 3:** "mid-price midfielders are where the auction margin tends to be", for a cell that scores 11.4 points *fewer* than its price predicts (q = 0.26, not significant); and "low-tier players return the most points per credit" offered as a finding, although it says nothing beyond the price (cheap players score 90 points per season on average, expensive ones 164; the ratio favours the cheap tier because points do not fall in proportion to price).
 - **Run 4:** the correct reading: no cell differs after correction, the midfield gap is not significant, and the points-per-credit gradient is "the price gradient the model already absorbs".
 - **Me:** as run 4. For the manager: follow the price; the one thing it under-weights is how regularly a player played last season (`pv_prev`).
 - **Why they differ:** the interpretation is generated after the computation and nothing checks it against the table; two fresh runs give two readings.
@@ -86,8 +86,27 @@ Both analysis runs, compared number by number in `results/comparison/comparison.
 
 ---
 
+## D06 — The claims checked directly against the dataset, without any model
+
+Everything above compares models: the agent's with mine, the forecasts with my estimates. Agreement between two analyses that follow the same specification does not show the specification is right. So every concrete claim was also tested on the **raw fantacalcio.it files**, with a separate script that rebuilds the player-seasons itself and uses only averages within the same role × price tier × season (`results/comparison/check_claims.py` → `claims_check.csv`, `claims_check_detail.csv`).
+
+| Claim | Who made it | Direct check on the data | Verdict |
+|---|---|---|---|
+| C1 The price explains about half of a season's points | forecasts (R² 0.50–0.55) | R² of points on log price, by role, each season, even in sample: 0.22 to 0.33 | false |
+| C2 Last season's fantamedia predicts points beyond the price | forecasts | at the same price: +10.6 points, positive in 68% of comparisons; at the same price **and** similar games played: +9.2, positive in 60% | weak at most |
+| C3 Open-play goals + assists predict points beyond the price | forecasts | at the same price: +6.9, 69%; at the same price and similar games played: +2.8, 53% (a coin flip) | false |
+| C4 Games played last season predict points beyond the price | me (and the forecasts) | at the same price: **+30.2 points, positive in 87%** of 71 comparisons | holds |
+| C5 Mid-price midfielders are where the auction margin is | analysis run 3 | below the price line through cheap and expensive midfielders in 5 of 6 seasons | false |
+| C6 Cheap players return the most points per credit | analysis run 3 | true (22.6 vs 10.2 points per credit), but cheap players score 90 points against 164 | true, uninformative |
+
+- **What this adds:** the model-free check confirms the main conclusion (C4, games played) and the agent's two wrong statements (C1, C5) without relying on the regression the agent and I share. It also corrects my own wording: fantamedia is not exactly zero beyond the price, it is a weak edge (C2) that the regression cannot separate from noise once games played is in the model. The forecast's error was in the size and the confidence (it expected a clear positive effect in every role), not in the sign.
+- **Mistakes:** M01 (C1), M02 (C2, C3), M05 (C5, C6).
+
+---
+
 ## Overall
 
+- **Against the data itself (D06):** the model-free check on the raw files confirms the main conclusion and the agent's errors; it softens one of my own statements (fantamedia: weak, not zero).
 - **Computation:** correct and reproducible. Once every definition was in `task.md` (the lesson of the churn project, M01–M02 there), two fresh runs, one approved step by step and one on its own, produced the same 288 numbers as my independent analysis. The remaining 45 differences come from one inference convention my task left open, which the agent asked about, chose sensibly and disclosed.
 - **Prediction before looking:** poor. The agent knew the direction of the main effect, but not its size, not which predictors matter beyond the price, and not how noisy the cells are; its confidence was higher than its accuracy. There is no sign that it recalled the seasons.
 - **Interpretation:** unreliable. The same numbers produced a wrong recommendation in one run and a correct one in the next.

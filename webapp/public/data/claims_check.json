@@ -1,0 +1,66 @@
+[
+ {
+  "claim": "C1",
+  "source": "forecasts (runs 1-2)",
+  "statement": "price explains about half of season points (R² ≈ 0.50-0.55)",
+  "test": "R² of points on log price, role-specific line, each season, IN-sample (generous to the claim)",
+  "result": "R² per season 0.22 to 0.33 (mean 0.27); never above 0.35",
+  "verdict": "false"
+ },
+ {
+  "claim": "C2",
+  "source": "forecasts (runs 1-2)",
+  "statement": "last season's fantamedia predicts points beyond the price",
+  "test": "same role x price tier x season: players above vs at/below the median of the statistic",
+  "result": "gap positive in 68% of 72 cells; average gap +10.6 points per season (median +12.9)",
+  "verdict": "weak"
+ },
+ {
+  "claim": "C3",
+  "source": "forecasts (runs 1-2)",
+  "statement": "last season's open-play goals+assists predict points beyond the price",
+  "test": "same role x price tier x season: players above vs at/below the median of the statistic",
+  "result": "gap positive in 69% of 54 cells; average gap +6.9 points per season (median +13.9)",
+  "verdict": "weak"
+ },
+ {
+  "claim": "C4",
+  "source": "my conclusion (and the forecasts)",
+  "statement": "games played last season predict points beyond the price",
+  "test": "same role x price tier x season: players above vs at/below the median of the statistic",
+  "result": "gap positive in 87% of 71 cells; average gap +30.2 points per season (median +27.1)",
+  "verdict": "holds"
+ },
+ {
+  "claim": "C2b",
+  "source": "check of C2/C3",
+  "statement": "fantamedia, at the same price AND similar games played",
+  "test": "same role x price tier x season x half of games played last season: above vs at/below the median",
+  "result": "gap positive in 60% of 108 cells; average gap +9.2 points per season (median +10.6)",
+  "verdict": "weak"
+ },
+ {
+  "claim": "C3b",
+  "source": "check of C2/C3",
+  "statement": "open-play goals+assists, at the same price AND similar games played",
+  "test": "same role x price tier x season x half of games played last season: above vs at/below the median",
+  "result": "gap positive in 53% of 108 cells; average gap +2.8 points per season (median +1.3)",
+  "verdict": "false"
+ },
+ {
+  "claim": "C5",
+  "source": "analysis run 3 (answer)",
+  "statement": "mid-price midfielders are where the auction margin is",
+  "test": "each season: mid-price midfielders' mean points vs the price line through cheap and expensive midfielders",
+  "result": "below that line in 5 of 6 seasons; points per credit cheap 26.8, mid 15.7, expensive 11.0",
+  "verdict": "false"
+ },
+ {
+  "claim": "C6",
+  "source": "analysis run 3 (answer)",
+  "statement": "cheap players return the most points per credit",
+  "test": "points per credit by price tier; share of the cheap tier priced at 1 credit; mean points by tier",
+  "result": "points per credit low 22.6 / mid 15.4 / high 10.2; but mean points low 90 / high 164, and 13% of the cheap tier costs 1 credit",
+  "verdict": "true but mechanical"
+ }
+]
