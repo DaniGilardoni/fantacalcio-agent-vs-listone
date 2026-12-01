@@ -3,6 +3,16 @@
   "permission": {
     "external_directory": "deny",
     "webfetch": "deny",
-    "bash": "ask"
+    "bash": {
+      "*": "allow",
+      "*/Users*": "deny",
+      "*../*": "deny",
+      "*~/*": "deny",
+      "*find /*": "deny",
+      "*ls /*": "deny",
+      "*curl *": "deny",
+      "*wget *": "deny",
+      "*pip install*": "deny"
+    }
   }
 }
