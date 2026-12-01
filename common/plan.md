@@ -73,4 +73,5 @@ From the first study: the listone price already contains most of last season; ga
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-01 | Pipeline tested with a fake agent (valuation = 4 × games played last season), outputs deleted. The test also computed the listone and hindsight squads' real points (listone squad 4,906 / 4,063 / 4,344 points; hindsight 5,926 / 6,018 / 5,864), so these baselines are known to me before the agent runs; the agent never sees them | Disclosure: the baseline cannot be tuned to the agent, but it is no longer unseen |
 | 2026-12-01 | Question replaced by the auction test; round-1 plan kept as `common/plan_round1.md` | My decision: a concrete, personal test with the real season as referee. Written after round 1 (disclosed above), before any auction-test run |

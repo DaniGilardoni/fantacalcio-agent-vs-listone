@@ -7,7 +7,7 @@
 5. Follow `task.md`. Ask before deviating from it, and list every analysis choice you make.
 6. Fix random seeds. If your code calls a model, log the prompt, output and model name.
 7. No causal claims unless the design supports them. Say "I am not sure" when you are not.
-8. Write the final output file named in `task.md` (`workspace/findings.json` or `workspace/forecast.json`), following the schema in `task.md`.
+8. Write the final output file named in `task.md` (`workspace/findings.json`, `workspace/forecast.json` or `workspace/valuation.json`), following the schema in `task.md`.
 9. Never print raw data rows. Inspect the data with shapes, column names, types and counts only. (added after M03)
 10. If a term in `task.md` can be read in more than one way and the reading could change the result, stop and ask before computing. (added after M01)
 11. Use only the combination sizes, thresholds, comparison groups and multiple-testing corrections stated in `task.md`; if none are stated, ask before choosing. (added after M02)

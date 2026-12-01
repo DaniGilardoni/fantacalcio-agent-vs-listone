@@ -29,3 +29,10 @@ bootstrap_reps = 2000
 [models]
 opencode_models = ["GLM-5.3-Flash Free", "DeepSeek V4.1 Flash Free"]
 opencode_fallback = "gpt-oss:20b via Ollama, picked inside OpenCode"
+
+[auction]
+# The auction test (common/plan.md). Each season is valued by a fresh agent session that sees only earlier seasons.
+seasons = ["2023_24", "2024_25", "2025_26"]
+budget = 500
+squad = { P = 3, D = 8, C = 8, A = 6 }
+random_squads = 1000
