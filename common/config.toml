@@ -1,29 +1,31 @@
 # Single source of truth for every choice that must be fixed before looking at results.
 # Any value starting with "TODO" blocks the scripts that need it, with a clear message.
+# Reasons for each value: common/plan.md.
 
 [project]
 seed = 42
 
-[low_risk]
-# Low-risk group = customers with tenure >= this many months.
-# Fix it BEFORE seeing any churn numbers, and write the reason in common/plan.md.
-tenure_cutoff_months = 24   # fixed 2026-11-29, before any churn numbers; reasons in common/plan.md
+[seasons]
+# Season labels as in the fantacalcio.it file names.
+analysis = ["2020_21", "2021_22", "2022_23", "2023_24", "2024_25", "2025_26"]  # season t; t-1 = previous label
+test_season = "2025_26"            # out-of-sample season for H1
+forecast_seasons = ["2021_22", "2025_26"]  # seasons the agent forecasts before seeing data (recall check)
 
-[cleaning]
-# What 01_clean.py does with rows whose TotalCharges is blank (expected: zero-tenure customers).
-#   "drop"     -> remove those rows (logged)
-#   "zero"     -> set TotalCharges to 0 (logged)
-#   "keep_nan" -> keep the rows, TotalCharges stays missing (logged)
-blank_total_charges = "zero"   # fixed 2026-11-29: blanks expected only at tenure 0 (not yet billed); outside the >=24-month group anyway
+[sample]
+min_prior_apps = 5                 # Pv in t-1 needed to enter the sample
+min_prior_apps_robustness = 10
+include_ceduti = true              # players who left Serie A during t stay in (bought at the summer auction)
+
+[outcome]
+primary = "fp_total"               # Fm_t * Pv_t; 0 if listed but never voted
+secondary = "fm"                   # fantamedia, only with Pv_t >= min_outcome_apps
+min_outcome_apps = 10
 
 [analysis]
-# Minimum number of customers in a cell before a churn rate is reported as a finding.
-min_cell_size = 30          # confirmed 2026-11-30 (never binding: no pair has 1 to 29 customers)
-alpha = 0.05
+price_tiers = 3                    # tertiles of Qt.I within role and season
+alpha = 0.05                       # BH over the 12 role x tier cells
+bootstrap_reps = 2000
 
 [models]
-# The agent runs only in OpenCode (decision 2026-11-29; see plan.md change log).
-# Models approved by the brief, in order of preference. The exact model used is recorded
-# per run with `common/scripts/sync_agent.py collect --model "..."`.
 opencode_models = ["GLM-5.3-Flash Free", "DeepSeek V4.1 Flash Free"]
 opencode_fallback = "gpt-oss:20b via Ollama, picked inside OpenCode"
