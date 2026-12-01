@@ -1,0 +1,272 @@
+{
+  "script": "01_clean",
+  "started_at": "2026-12-01T14:09:01+00:00",
+  "finished_at": "2026-12-01T14:09:02+00:00",
+  "output": "common/data/derived/clean.csv",
+  "n_rows": 2164,
+  "n_players": 888,
+  "rows_per_season_role": {
+    "2020_21": {
+      "A": 75,
+      "C": 127,
+      "D": 150,
+      "P": 26
+    },
+    "2021_22": {
+      "A": 79,
+      "C": 121,
+      "D": 140,
+      "P": 24
+    },
+    "2022_23": {
+      "A": 67,
+      "C": 119,
+      "D": 143,
+      "P": 25
+    },
+    "2023_24": {
+      "A": 73,
+      "C": 122,
+      "D": 139,
+      "P": 23
+    },
+    "2024_25": {
+      "A": 70,
+      "C": 118,
+      "D": 135,
+      "P": 26
+    },
+    "2025_26": {
+      "A": 67,
+      "C": 133,
+      "D": 133,
+      "P": 29
+    }
+  },
+  "id_checks": [
+    {
+      "season": "2020_21",
+      "name_changed_same_id": 1
+    },
+    {
+      "season": "2021_22",
+      "name_changed_same_id": 1
+    },
+    {
+      "season": "2022_23",
+      "name_changed_same_id": 0
+    },
+    {
+      "season": "2023_24",
+      "name_changed_same_id": 2
+    },
+    {
+      "season": "2024_25",
+      "name_changed_same_id": 3
+    },
+    {
+      "season": "2025_26",
+      "name_changed_same_id": 12
+    }
+  ],
+  "columns": [
+    "player_key",
+    "season",
+    "role",
+    "left_serie_a",
+    "qt_i",
+    "log_qt_i",
+    "price_tier",
+    "pv_prev",
+    "fm_prev",
+    "gf_prev",
+    "pen_goals_prev",
+    "pen_taken_prev",
+    "ass_prev",
+    "gs_prev",
+    "pen_saved_prev",
+    "openplay_rate_prev",
+    "pen_share_prev",
+    "gs_rate_prev",
+    "pv",
+    "fm",
+    "fp_total"
+  ],
+  "steps": [
+    {
+      "step": "2020_21: listed",
+      "rows_before": 0,
+      "rows_after": 678,
+      "reason": "Quotazioni 2020_21: Tutti + Ceduti",
+      "n_ceduti": 114
+    },
+    {
+      "step": "2020_21: in Serie A t-1",
+      "rows_before": 678,
+      "rows_after": 471,
+      "reason": "kept players present in Statistiche 2019_20 (returning players)"
+    },
+    {
+      "step": "2020_21: prior apps",
+      "rows_before": 471,
+      "rows_after": 378,
+      "reason": "kept Pv_(t-1) >= 5"
+    },
+    {
+      "step": "2020_21: outcome attached",
+      "rows_before": 378,
+      "rows_after": 378,
+      "reason": "Statistiche 2020_21 joined; listed but absent or no vote -> FP = 0",
+      "n_absent_from_stats_t": 0,
+      "n_zero_apps_t": 27
+    },
+    {
+      "step": "2021_22: listed",
+      "rows_before": 0,
+      "rows_after": 675,
+      "reason": "Quotazioni 2021_22: Tutti + Ceduti",
+      "n_ceduti": 125
+    },
+    {
+      "step": "2021_22: in Serie A t-1",
+      "rows_before": 675,
+      "rows_after": 447,
+      "reason": "kept players present in Statistiche 2020_21 (returning players)"
+    },
+    {
+      "step": "2021_22: prior apps",
+      "rows_before": 447,
+      "rows_after": 364,
+      "reason": "kept Pv_(t-1) >= 5"
+    },
+    {
+      "step": "2021_22: outcome attached",
+      "rows_before": 364,
+      "rows_after": 364,
+      "reason": "Statistiche 2021_22 joined; listed but absent or no vote -> FP = 0",
+      "n_absent_from_stats_t": 0,
+      "n_zero_apps_t": 31
+    },
+    {
+      "step": "2022_23: listed",
+      "rows_before": 0,
+      "rows_after": 672,
+      "reason": "Quotazioni 2022_23: Tutti + Ceduti",
+      "n_ceduti": 127
+    },
+    {
+      "step": "2022_23: in Serie A t-1",
+      "rows_before": 672,
+      "rows_after": 447,
+      "reason": "kept players present in Statistiche 2021_22 (returning players)"
+    },
+    {
+      "step": "2022_23: prior apps",
+      "rows_before": 447,
+      "rows_after": 354,
+      "reason": "kept Pv_(t-1) >= 5"
+    },
+    {
+      "step": "2022_23: outcome attached",
+      "rows_before": 354,
+      "rows_after": 354,
+      "reason": "Statistiche 2022_23 joined; listed but absent or no vote -> FP = 0",
+      "n_absent_from_stats_t": 0,
+      "n_zero_apps_t": 26
+    },
+    {
+      "step": "2023_24: listed",
+      "rows_before": 0,
+      "rows_after": 664,
+      "reason": "Quotazioni 2023_24: Tutti + Ceduti",
+      "n_ceduti": 125
+    },
+    {
+      "step": "2023_24: in Serie A t-1",
+      "rows_before": 664,
+      "rows_after": 429,
+      "reason": "kept players present in Statistiche 2022_23 (returning players)"
+    },
+    {
+      "step": "2023_24: prior apps",
+      "rows_before": 429,
+      "rows_after": 357,
+      "reason": "kept Pv_(t-1) >= 5"
+    },
+    {
+      "step": "2023_24: outcome attached",
+      "rows_before": 357,
+      "rows_after": 357,
+      "reason": "Statistiche 2023_24 joined; listed but absent or no vote -> FP = 0",
+      "n_absent_from_stats_t": 0,
+      "n_zero_apps_t": 43
+    },
+    {
+      "step": "2024_25: listed",
+      "rows_before": 0,
+      "rows_after": 578,
+      "reason": "Quotazioni 2024_25: Tutti + Ceduti",
+      "n_ceduti": 49
+    },
+    {
+      "step": "2024_25: in Serie A t-1",
+      "rows_before": 578,
+      "rows_after": 407,
+      "reason": "kept players present in Statistiche 2023_24 (returning players)"
+    },
+    {
+      "step": "2024_25: prior apps",
+      "rows_before": 407,
+      "rows_after": 349,
+      "reason": "kept Pv_(t-1) >= 5"
+    },
+    {
+      "step": "2024_25: outcome attached",
+      "rows_before": 349,
+      "rows_after": 349,
+      "reason": "Statistiche 2024_25 joined; listed but absent or no vote -> FP = 0",
+      "n_absent_from_stats_t": 0,
+      "n_zero_apps_t": 30
+    },
+    {
+      "step": "2025_26: listed",
+      "rows_before": 0,
+      "rows_after": 663,
+      "reason": "Quotazioni 2025_26: Tutti + Ceduti",
+      "n_ceduti": 131
+    },
+    {
+      "step": "2025_26: in Serie A t-1",
+      "rows_before": 663,
+      "rows_after": 435,
+      "reason": "kept players present in Statistiche 2024_25 (returning players)"
+    },
+    {
+      "step": "2025_26: prior apps",
+      "rows_before": 435,
+      "rows_after": 362,
+      "reason": "kept Pv_(t-1) >= 5"
+    },
+    {
+      "step": "2025_26: outcome attached",
+      "rows_before": 362,
+      "rows_after": 362,
+      "reason": "Statistiche 2025_26 joined; listed but absent or no vote -> FP = 0",
+      "n_absent_from_stats_t": 0,
+      "n_zero_apps_t": 34
+    },
+    {
+      "step": "all seasons",
+      "rows_before": 0,
+      "rows_after": 2164,
+      "reason": "concatenated",
+      "n_players": 888
+    },
+    {
+      "step": "pseudonymise",
+      "rows_before": 2164,
+      "rows_after": 2164,
+      "reason": "Id -> random player_key; Nome dropped; map in derived/id_map.csv"
+    }
+  ]
+}
