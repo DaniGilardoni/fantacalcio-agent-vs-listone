@@ -1,0 +1,41 @@
+{
+  "run_id": "run_20261201T230251Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
+  "source": "opencode",
+  "model": "DeepSeek V4.1 Flash Free",
+  "variant": "auction",
+  "season": "2025_26",
+  "had_data_file": true,
+  "coverage": {
+    "auction_players": 362,
+    "predicted": 362,
+    "missing": 0,
+    "unknown": 0,
+    "duplicates": 0
+  },
+  "collected_at_utc": "2026-12-01T23:02:52+00:00",
+  "output_file": "valuation.json",
+  "schema_valid": true,
+  "schema_errors": [],
+  "files": [
+    "01_explore.py",
+    "02_cv.py",
+    "02_cv_results.csv",
+    "03_cv_results.csv",
+    "03_features_cv.py",
+    "04_decompose.py",
+    "05_splines.py",
+    "06_ablation.py",
+    "07_tune.py",
+    "08_final_model.py",
+    "09_verify.py",
+    "10_recalibration_check.py",
+    "_instructions/AGENTS.md",
+    "_instructions/task.md",
+    "model_coefficients.csv",
+    "prediction_summary.csv",
+    "predictions.csv",
+    "session.md",
+    "valuation.json"
+  ],
+  "note": "OpenCode logs its own calls; the session transcript is exported into the workspace before collecting."
+}

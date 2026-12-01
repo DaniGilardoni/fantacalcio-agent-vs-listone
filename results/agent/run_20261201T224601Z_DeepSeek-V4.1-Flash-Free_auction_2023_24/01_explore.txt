@@ -1,0 +1,101 @@
+history rows: 1096 cols: 21
+auction rows: 357 cols: 17
+history seasons: ['2020_21', '2021_22', '2022_23']
+auction season(s): ['2023_24']
+history unique players: 568
+auction unique players: 357
+auction players also in history: 253
+
+rows by role/season (history):
+role      A    C    D   P
+season                   
+2020_21  75  127  150  26
+2021_22  79  121  140  24
+2022_23  67  119  143  25
+
+rows by role (auction):
+role
+A     73
+C    122
+D    139
+P     23
+dtype: int64
+
+fp_total by role/season (mean, median, sd, n):
+               mean  median   std  count
+role season                             
+A    2020_21  146.9   156.5  89.2     75
+     2021_22  136.8   149.5  93.5     79
+     2022_23  137.7   145.4  81.2     67
+C    2020_21  134.8   142.1  78.8    127
+     2021_22  134.4   142.0  76.9    121
+     2022_23  146.7   166.9  73.3    119
+D    2020_21  112.5   124.7  69.5    150
+     2021_22  118.2   121.8  67.8    140
+     2022_23  115.2   127.6  68.8    143
+P    2020_21  109.9   130.2  65.1     26
+     2021_22  104.0   131.2  69.6     24
+     2022_23  120.6   138.6  65.8     25
+
+share pv==0 by role:
+role
+A    0.081
+C    0.084
+D    0.072
+P    0.053
+Name: z, dtype: float64
+
+share left_serie_a by role:
+role
+A    0.167
+C    0.139
+D    0.129
+P    0.000
+Name: left_serie_a, dtype: float64
+
+missing count for keeper-only / outfield-only features, by role:
+pen_saved_prev {'A': 221, 'C': 367, 'D': 433, 'P': 0}
+gs_prev {'A': 0, 'C': 0, 'D': 0, 'P': 0}
+gs_rate_prev {'A': 221, 'C': 367, 'D': 433, 'P': 0}
+openplay_rate_prev {'A': 0, 'C': 0, 'D': 0, 'P': 75}
+pen_share_prev {'A': 0, 'C': 0, 'D': 0, 'P': 75}
+
+corr with fp_total (overall):
+fp_total              1.000
+fp_prev               0.514
+log_qt_i              0.508
+qt_i                  0.471
+pv_prev               0.469
+ass_prev              0.354
+gf_prev               0.349
+openplay_rate_prev    0.343
+fm_prev               0.335
+pen_saved_prev        0.246
+pen_goals_prev        0.202
+pen_share_prev        0.181
+gs_prev              -0.017
+gs_rate_prev         -0.175
+Name: fp_total, dtype: float64
+
+corr with fp_total by role:
+A {'log_qt_i': 0.62, 'qt_i': 0.57, 'fp_prev': 0.56, 'pv_prev': 0.53, 'gf_prev': 0.48, 'fm_prev': 0.47, 'openplay_rate_prev': 0.46, 'ass_prev': 0.41, 'pen_goals_prev': 0.33, 'pen_share_prev': 0.31, 'gs_prev': nan, 'gs_rate_prev': nan, 'pen_saved_prev': nan}
+C {'fp_prev': 0.5, 'pv_prev': 0.48, 'log_qt_i': 0.45, 'qt_i': 0.43, 'gf_prev': 0.34, 'ass_prev': 0.34, 'fm_prev': 0.31, 'openplay_rate_prev': 0.3, 'pen_goals_prev': 0.11, 'pen_share_prev': 0.07, 'gs_prev': nan, 'gs_rate_prev': nan, 'pen_saved_prev': nan}
+D {'log_qt_i': 0.5, 'qt_i': 0.47, 'fp_prev': 0.46, 'pv_prev': 0.43, 'fm_prev': 0.34, 'gf_prev': 0.28, 'ass_prev': 0.26, 'openplay_rate_prev': 0.26, 'pen_share_prev': 0.01, 'pen_goals_prev': 0.01, 'gs_prev': nan, 'gs_rate_prev': nan, 'pen_saved_prev': nan}
+P {'log_qt_i': 0.55, 'qt_i': 0.5, 'fp_prev': 0.47, 'pv_prev': 0.44, 'gs_prev': 0.29, 'pen_saved_prev': 0.25, 'fm_prev': 0.14, 'ass_prev': 0.04, 'gs_rate_prev': -0.18, 'gf_prev': nan, 'pen_goals_prev': nan, 'openplay_rate_prev': nan, 'pen_share_prev': nan}
+
+qt_i quantiles by role (history):
+      min   25%   50%   75%   max
+role                             
+A     1.0  10.0  14.0  23.0  49.0
+C     1.0   5.0   8.0  13.0  30.0
+D     1.0   4.0   6.0   9.0  25.0
+P     1.0   1.0   9.0  12.0  18.0
+
+auction feature ranges by role:
+     qt_i            pv_prev            fm_prev             
+      min median max     min median max     min median   max
+role                                                        
+A       1   12.0  43       6   24.0  37    5.50   6.52  9.14
+C       1    8.0  28       5   26.5  38    5.40   6.22  7.44
+D       1    6.0  19       5   23.0  37    5.10   5.97  6.76
+P       1    9.0  17       5   28.0  38    4.47   4.97  6.05

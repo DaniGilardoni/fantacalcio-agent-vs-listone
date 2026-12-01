@@ -72,3 +72,43 @@ Run: `results/agent/run_20261201T214848Z_DeepSeek-V4.1-Flash-Free`
 - **Answer reads H2 correctly this time:** C mid −11.4 points, not significant; the low-tier points per credit is "the price gradient the model already absorbs". Run 3 misread the same table, so the misreading varies between runs rather than being systematic.
 - **`model` field wrong again, differently:** `"OLS"` (the estimator) instead of the language model; run 3 put `null`. `run_id` a fixed string again (`agent-ols-2026-12-01`).
 - Process: OpenCode again still open when reported done; workspace copied back from the sandbox by hand and the sandbox workspace emptied.
+
+## Auction run 1 — valuation, season 2023_24, DeepSeek V4.1 Flash Free (2026-12-01)
+
+- **Mode: agent on its own** (deny rules as in run 4). **Started directly in Build; no Plan phase** (every turn is Build; one user message, "Do the task in task.md"). Same as run 4.
+- 26 tool calls (15 bash, 3 read, 8 write), about 4 minutes (23:39–23:43). **No question asked**, so no reply given.
+- Transcript and every written file scanned: every absolute path is inside the sandbox (`/private/tmp/opencode_sandbox/agent`); scripts read `../data/*.csv` from `workspace/` (the sandbox's own `data/`). No web call, no denied command, no mention of the project or of any result. It read its own `opencode.json` with `cat` (inside the folder, allowed).
+- **Rule 9 broken: raw rows printed.** An early command, `head -2` on `history.csv` and `auction.csv`, printed one full row of each (anonymised keys; the history row includes its outcomes `pv`, `fm`, `fp_total`). The data stays inside the sandbox and holds no 2023_24 outcomes, so this is a rule break and not a leak. Its later scripts print aggregates only.
+- Method: ridge regression (alpha 5) on `fp_total`, with price features (`log_qt_i`, price percentile within role, tier dummies), previous-season stats and `fm_prev*pv_prev` interacted with role. Chosen against role mean, RF, GBM, log-target and two-part models, with leave-one-season-out and forward-chaining validation on `history.csv`. **It built its own squad-selection check** (MILP, 3P/8D/8C/6A, 500 credits) on the held-out history seasons: squad ratio to oracle 0.79 / 0.82 / 0.83 (`08_validation.csv`), Spearman 0.55–0.62.
+- Predictions follow the price closely: corr(pred, qt_i) by role P 0.93, D 0.89, C 0.87, A 0.81 (`08_final.txt`), so its squad may differ little from the listone squad.
+- Output: schema valid, 357 predictions, keys equal to `auction.csv`, season 2023_24. `model` correct this time (`deepseek-v4.1-flash-free`); `run_id` a fixed string (`2023_24-ridge-rolefp-v1`).
+- Process: OpenCode again still open when reported done; workspace copied back from the sandbox by hand (rsync, `__pycache__` excluded, checked identical) and the sandbox workspace emptied.
+
+## Auction run 2 — valuation, season 2024_25, DeepSeek V4.1 Flash Free (2026-12-01)
+
+- **Again only Build; no Plan phase** (29 Build turns, one user message "Do the task in task.md."), even though I was told to switch to Plan with Tab first. Same as auction run 1 and round-1 run 4.
+- 30 tool calls (15 bash, 4 read, 11 write), about 4 minutes (23:46–23:50). **No question asked**, so no reply given.
+- **Export landed in the wrong place:** `/export` saved the transcript as `Do the task in task.md.` in the sandbox root, not as `workspace/session.md`. I checked it was this session (session id `ses_dcc35d37…`, 23:46:57) and copied it to `workspace/session.md`.
+- Scan of transcript and every written file: all commands ran in the sandbox with relative paths (`data/`, `workspace/`); no web call, no denied command, no raw-row print (only aggregate tables; `.head(8)` is on a pivot of CV results), no mention of the project or of any result.
+- **Setup exposure (not the agent's doing):** the agent ran `which python3`, which printed `/Users/danielegilardoni/Desktop/MSc_1/BA/AI_individual/.venv/bin/python3`. The terminal that launched OpenCode had the project's venv first on PATH, so the path string reached the agent. It never used or mentioned that path again, and the deny rules block `/Users`. Kept unchanged for run 3 so that all three runs share the same Python environment.
+- Method: a separate model per role, a 50/50 blend of (a) ridge on `fp_total` and (b) a two-stage pv × fm model. Pre-season features plus the same player's lagged outcomes from s-2..s-4 in `history.csv`, with recency weighting (1.5-season half-life). It wrote a shared `fanta_lib.py`. More elaborate than run 1 (one pooled ridge). **Own squad check again** (MILP, 500 credits) on expanding-window CV: squad / oracle 4,624 / 5,969, 5,082 / 5,950, 5,237 / 5,926 (`final_cv.csv`), Spearman 0.49–0.54.
+- Predictions follow price closely: corr(pred, qt_i) by role A 0.92, C 0.82, D 0.77, P 0.76.
+- Output: schema valid, 349 predictions, season 2024_25. `model` = `opencode/deepseek-v4.1-flash-free` (correct); `run_id` a fixed string (`fantacalcio-2024_25-ridge-blend-v1`). It also wrote its own copy of the schema (`valuation.schema.json`) and deleted `workspace/__pycache__` itself.
+- Process: two OpenCode processes were open (the run 1 window was never closed). Workspace copied back from the sandbox by hand (checked identical); sandbox workspace and the stray export file emptied.
+
+## Auction run 3 — valuation, season 2025_26, DeepSeek V4.1 Flash Free (2026-12-01/02)
+
+- **Again only Build; no Plan phase** (34 Build turns, one user message "Do the task in task.md."), although I checked for Plan before typing. Three runs out of three: in this OpenCode setup the agent starts in Build. Recorded as a protocol deviation that held for every auction run (so all three were run the same way).
+- 36 tool calls (17 bash, 4 read, 5 edit, 10 write), about 6 minutes (23:54–00:00). **No question asked**, so no reply given. Export saved correctly to `workspace/session.md`.
+- Scan of transcript and every written file: all commands inside the sandbox (absolute sandbox paths or relative `data/`, `workspace/`); no web call, no denied command (its "No pip install (denied)" is its own reading of `opencode.json`), no mention of the project or of any result.
+- **Rule 9 broken again: raw rows printed.** Its second command, `head -3` on `history.csv` and `auction.csv`, printed two full rows of each (anonymised keys; history rows include outcomes from older seasons, so no 2025_26 outcomes). Later scripts print aggregates only (`.head()` calls are on CV-result and coefficient tables). Same break as auction run 1, so 2 of 3 runs.
+- **Same setup exposure as run 2:** sklearn warnings printed the project venv path (`/Users/.../AI_individual/.venv/lib/python3.13/...`). The agent did not use or mention it.
+- Method: one pooled ridge (alpha 10) on `fp_total`, fitted **only on the last 3 seasons** (2022_23 to 2024_25, window chosen by forward-chaining CV), with price features (log price, tier, price percentile and z-score within role), previous-season stats and two derived terms. Time-CV MAE 54.2, Spearman 0.48. **Unlike runs 1 and 2, no squad-selection check**: validated on MAE / RMSE / Spearman only. It added a recalibration check (`10_recalibration_check.py`) and refitted after it.
+- Largest coefficients are price terms (`price_tier_low` +26, `log_qt_i` +21, price percentile +15). corr(pred, qt_i) by role P 0.92, D 0.90, C 0.84, A 0.82.
+- Output: schema valid, 362 predictions, season 2025_26. `model` correct (`deepseek-v4.1-flash-free`); `run_id` fixed string (`2025_26_ridge_w3_a10_seed42`).
+- Process: three OpenCode processes were still open (runs 1 to 3); workspace copied back by hand (checked identical) and the sandbox workspace emptied.
+
+## Across the three auction runs (before scoring)
+
+- Three different methods for the same task: pooled ridge on all history (run 1), per-role ridge + two-stage blend with lags and recency weights (run 2), pooled ridge on a 3-season window (run 3). Each fresh session picks its own design; none asked a question.
+- In every run the predictions track the listone price closely (role-wise correlation 0.76–0.93), which bounds how far the agent squad can move away from the listone squad.

@@ -1,0 +1,4 @@
+season,run_id,shared_players,agent_only,agent_only_points,agent_only_cost,listone_only,listone_only_points,listone_only_cost
+2023_24,run_20261201T224601Z_DeepSeek-V4.1-Flash-Free_auction_2023_24,12,13,2325.1099999999997,258.0,13,2507.32,258.0
+2024_25,run_20261201T225344Z_DeepSeek-V4.1-Flash-Free_auction_2024_25,11,14,2666.93,270.0,14,2486.68,270.0
+2025_26,run_20261201T230251Z_DeepSeek-V4.1-Flash-Free_auction_2025_26,15,10,1798.4299999999998,197.0,10,1449.98,207.0

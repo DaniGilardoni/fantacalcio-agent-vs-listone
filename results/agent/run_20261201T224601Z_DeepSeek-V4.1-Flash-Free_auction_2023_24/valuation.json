@@ -1,0 +1,1454 @@
+{
+  "run_id": "2023_24-ridge-rolefp-v1",
+  "model": "deepseek-v4.1-flash-free",
+  "season": "2023_24",
+  "predictions": [
+    {
+      "player_key": "P0013",
+      "predicted_fp": 107.94
+    },
+    {
+      "player_key": "P0030",
+      "predicted_fp": 140.6
+    },
+    {
+      "player_key": "P0041",
+      "predicted_fp": 167.66
+    },
+    {
+      "player_key": "P0046",
+      "predicted_fp": 150.54
+    },
+    {
+      "player_key": "P0054",
+      "predicted_fp": 168.23
+    },
+    {
+      "player_key": "P0063",
+      "predicted_fp": 123.28
+    },
+    {
+      "player_key": "P0097",
+      "predicted_fp": 191.24
+    },
+    {
+      "player_key": "P0119",
+      "predicted_fp": 193.2
+    },
+    {
+      "player_key": "P0121",
+      "predicted_fp": 106.03
+    },
+    {
+      "player_key": "P0133",
+      "predicted_fp": 171.52
+    },
+    {
+      "player_key": "P0155",
+      "predicted_fp": 17.34
+    },
+    {
+      "player_key": "P0185",
+      "predicted_fp": 196.76
+    },
+    {
+      "player_key": "P0187",
+      "predicted_fp": 181.45
+    },
+    {
+      "player_key": "P0206",
+      "predicted_fp": 161.55
+    },
+    {
+      "player_key": "P0208",
+      "predicted_fp": 39.91
+    },
+    {
+      "player_key": "P0215",
+      "predicted_fp": 31.05
+    },
+    {
+      "player_key": "P0237",
+      "predicted_fp": 92.25
+    },
+    {
+      "player_key": "P0250",
+      "predicted_fp": 180.87
+    },
+    {
+      "player_key": "P0259",
+      "predicted_fp": 149.9
+    },
+    {
+      "player_key": "P0267",
+      "predicted_fp": 95.24
+    },
+    {
+      "player_key": "P0284",
+      "predicted_fp": 127.79
+    },
+    {
+      "player_key": "P0292",
+      "predicted_fp": 156.81
+    },
+    {
+      "player_key": "P0335",
+      "predicted_fp": 152.48
+    },
+    {
+      "player_key": "P0345",
+      "predicted_fp": 171.73
+    },
+    {
+      "player_key": "P0362",
+      "predicted_fp": 80.19
+    },
+    {
+      "player_key": "P0365",
+      "predicted_fp": 135.38
+    },
+    {
+      "player_key": "P0391",
+      "predicted_fp": 94.85
+    },
+    {
+      "player_key": "P0392",
+      "predicted_fp": 105.53
+    },
+    {
+      "player_key": "P0394",
+      "predicted_fp": 195.62
+    },
+    {
+      "player_key": "P0401",
+      "predicted_fp": 163.92
+    },
+    {
+      "player_key": "P0419",
+      "predicted_fp": 140.86
+    },
+    {
+      "player_key": "P0421",
+      "predicted_fp": 164.01
+    },
+    {
+      "player_key": "P0422",
+      "predicted_fp": 175.89
+    },
+    {
+      "player_key": "P0445",
+      "predicted_fp": 173.16
+    },
+    {
+      "player_key": "P0459",
+      "predicted_fp": 227.15
+    },
+    {
+      "player_key": "P0461",
+      "predicted_fp": 103.97
+    },
+    {
+      "player_key": "P0486",
+      "predicted_fp": 72.12
+    },
+    {
+      "player_key": "P0495",
+      "predicted_fp": 144.25
+    },
+    {
+      "player_key": "P0499",
+      "predicted_fp": 116.69
+    },
+    {
+      "player_key": "P0510",
+      "predicted_fp": 80.9
+    },
+    {
+      "player_key": "P0518",
+      "predicted_fp": 115.41
+    },
+    {
+      "player_key": "P0522",
+      "predicted_fp": 6.42
+    },
+    {
+      "player_key": "P0534",
+      "predicted_fp": 173.02
+    },
+    {
+      "player_key": "P0542",
+      "predicted_fp": 63.35
+    },
+    {
+      "player_key": "P0551",
+      "predicted_fp": 135.18
+    },
+    {
+      "player_key": "P0567",
+      "predicted_fp": 204.86
+    },
+    {
+      "player_key": "P0569",
+      "predicted_fp": 76.61
+    },
+    {
+      "player_key": "P0579",
+      "predicted_fp": 118.25
+    },
+    {
+      "player_key": "P0582",
+      "predicted_fp": 111.54
+    },
+    {
+      "player_key": "P0585",
+      "predicted_fp": 195.21
+    },
+    {
+      "player_key": "P0590",
+      "predicted_fp": 151.94
+    },
+    {
+      "player_key": "P0592",
+      "predicted_fp": 241.75
+    },
+    {
+      "player_key": "P0605",
+      "predicted_fp": 49.73
+    },
+    {
+      "player_key": "P0619",
+      "predicted_fp": 141.93
+    },
+    {
+      "player_key": "P0636",
+      "predicted_fp": 164.29
+    },
+    {
+      "player_key": "P0656",
+      "predicted_fp": 169.59
+    },
+    {
+      "player_key": "P0665",
+      "predicted_fp": 225.15
+    },
+    {
+      "player_key": "P0710",
+      "predicted_fp": 182.76
+    },
+    {
+      "player_key": "P0725",
+      "predicted_fp": 7.09
+    },
+    {
+      "player_key": "P0727",
+      "predicted_fp": 175.29
+    },
+    {
+      "player_key": "P0728",
+      "predicted_fp": 109.62
+    },
+    {
+      "player_key": "P0730",
+      "predicted_fp": 156.22
+    },
+    {
+      "player_key": "P0758",
+      "predicted_fp": 92.8
+    },
+    {
+      "player_key": "P0766",
+      "predicted_fp": 100.75
+    },
+    {
+      "player_key": "P0770",
+      "predicted_fp": 226.91
+    },
+    {
+      "player_key": "P0790",
+      "predicted_fp": 207.14
+    },
+    {
+      "player_key": "P0793",
+      "predicted_fp": 64.36
+    },
+    {
+      "player_key": "P0803",
+      "predicted_fp": 107.05
+    },
+    {
+      "player_key": "P0832",
+      "predicted_fp": 181.12
+    },
+    {
+      "player_key": "P0837",
+      "predicted_fp": 40.4
+    },
+    {
+      "player_key": "P0838",
+      "predicted_fp": 144.55
+    },
+    {
+      "player_key": "P0841",
+      "predicted_fp": 142.26
+    },
+    {
+      "player_key": "P0849",
+      "predicted_fp": 144.74
+    },
+    {
+      "player_key": "P0004",
+      "predicted_fp": 164.33
+    },
+    {
+      "player_key": "P0014",
+      "predicted_fp": 176.41
+    },
+    {
+      "player_key": "P0022",
+      "predicted_fp": 185.97
+    },
+    {
+      "player_key": "P0023",
+      "predicted_fp": 147.45
+    },
+    {
+      "player_key": "P0032",
+      "predicted_fp": 165.11
+    },
+    {
+      "player_key": "P0044",
+      "predicted_fp": 94.46
+    },
+    {
+      "player_key": "P0047",
+      "predicted_fp": 159.72
+    },
+    {
+      "player_key": "P0053",
+      "predicted_fp": 72.73
+    },
+    {
+      "player_key": "P0068",
+      "predicted_fp": 127.03
+    },
+    {
+      "player_key": "P0073",
+      "predicted_fp": 181.07
+    },
+    {
+      "player_key": "P0082",
+      "predicted_fp": 137.39
+    },
+    {
+      "player_key": "P0085",
+      "predicted_fp": 145.92
+    },
+    {
+      "player_key": "P0094",
+      "predicted_fp": 180.5
+    },
+    {
+      "player_key": "P0102",
+      "predicted_fp": 151.87
+    },
+    {
+      "player_key": "P0105",
+      "predicted_fp": 77.11
+    },
+    {
+      "player_key": "P0106",
+      "predicted_fp": 79.19
+    },
+    {
+      "player_key": "P0108",
+      "predicted_fp": 49.61
+    },
+    {
+      "player_key": "P0110",
+      "predicted_fp": 157.31
+    },
+    {
+      "player_key": "P0113",
+      "predicted_fp": 133.97
+    },
+    {
+      "player_key": "P0122",
+      "predicted_fp": 164.78
+    },
+    {
+      "player_key": "P0132",
+      "predicted_fp": 25.0
+    },
+    {
+      "player_key": "P0162",
+      "predicted_fp": 100.24
+    },
+    {
+      "player_key": "P0163",
+      "predicted_fp": 189.69
+    },
+    {
+      "player_key": "P0164",
+      "predicted_fp": 72.35
+    },
+    {
+      "player_key": "P0170",
+      "predicted_fp": 121.67
+    },
+    {
+      "player_key": "P0181",
+      "predicted_fp": 125.14
+    },
+    {
+      "player_key": "P0211",
+      "predicted_fp": 113.64
+    },
+    {
+      "player_key": "P0225",
+      "predicted_fp": 160.5
+    },
+    {
+      "player_key": "P0228",
+      "predicted_fp": 60.22
+    },
+    {
+      "player_key": "P0229",
+      "predicted_fp": 87.71
+    },
+    {
+      "player_key": "P0232",
+      "predicted_fp": 178.73
+    },
+    {
+      "player_key": "P0235",
+      "predicted_fp": 197.71
+    },
+    {
+      "player_key": "P0239",
+      "predicted_fp": 169.14
+    },
+    {
+      "player_key": "P0243",
+      "predicted_fp": 117.7
+    },
+    {
+      "player_key": "P0253",
+      "predicted_fp": 148.8
+    },
+    {
+      "player_key": "P0255",
+      "predicted_fp": 141.42
+    },
+    {
+      "player_key": "P0262",
+      "predicted_fp": 132.54
+    },
+    {
+      "player_key": "P0263",
+      "predicted_fp": 147.3
+    },
+    {
+      "player_key": "P0290",
+      "predicted_fp": 109.72
+    },
+    {
+      "player_key": "P0298",
+      "predicted_fp": 220.72
+    },
+    {
+      "player_key": "P0316",
+      "predicted_fp": 109.39
+    },
+    {
+      "player_key": "P0317",
+      "predicted_fp": 88.01
+    },
+    {
+      "player_key": "P0324",
+      "predicted_fp": 120.09
+    },
+    {
+      "player_key": "P0329",
+      "predicted_fp": 99.08
+    },
+    {
+      "player_key": "P0331",
+      "predicted_fp": 139.25
+    },
+    {
+      "player_key": "P0344",
+      "predicted_fp": 161.29
+    },
+    {
+      "player_key": "P0349",
+      "predicted_fp": 205.53
+    },
+    {
+      "player_key": "P0353",
+      "predicted_fp": 142.99
+    },
+    {
+      "player_key": "P0363",
+      "predicted_fp": 150.32
+    },
+    {
+      "player_key": "P0371",
+      "predicted_fp": 83.0
+    },
+    {
+      "player_key": "P0387",
+      "predicted_fp": 179.88
+    },
+    {
+      "player_key": "P0388",
+      "predicted_fp": 123.38
+    },
+    {
+      "player_key": "P0397",
+      "predicted_fp": 106.59
+    },
+    {
+      "player_key": "P0407",
+      "predicted_fp": 158.28
+    },
+    {
+      "player_key": "P0408",
+      "predicted_fp": 191.63
+    },
+    {
+      "player_key": "P0409",
+      "predicted_fp": 121.48
+    },
+    {
+      "player_key": "P0416",
+      "predicted_fp": 173.79
+    },
+    {
+      "player_key": "P0417",
+      "predicted_fp": 125.22
+    },
+    {
+      "player_key": "P0431",
+      "predicted_fp": 151.85
+    },
+    {
+      "player_key": "P0440",
+      "predicted_fp": 218.06
+    },
+    {
+      "player_key": "P0442",
+      "predicted_fp": 210.84
+    },
+    {
+      "player_key": "P0446",
+      "predicted_fp": 211.74
+    },
+    {
+      "player_key": "P0447",
+      "predicted_fp": 159.04
+    },
+    {
+      "player_key": "P0460",
+      "predicted_fp": 97.92
+    },
+    {
+      "player_key": "P0471",
+      "predicted_fp": 158.01
+    },
+    {
+      "player_key": "P0472",
+      "predicted_fp": 121.13
+    },
+    {
+      "player_key": "P0488",
+      "predicted_fp": 93.91
+    },
+    {
+      "player_key": "P0502",
+      "predicted_fp": 199.93
+    },
+    {
+      "player_key": "P0508",
+      "predicted_fp": 165.23
+    },
+    {
+      "player_key": "P0524",
+      "predicted_fp": 107.49
+    },
+    {
+      "player_key": "P0525",
+      "predicted_fp": 171.15
+    },
+    {
+      "player_key": "P0538",
+      "predicted_fp": 81.93
+    },
+    {
+      "player_key": "P0539",
+      "predicted_fp": 190.62
+    },
+    {
+      "player_key": "P0543",
+      "predicted_fp": 149.41
+    },
+    {
+      "player_key": "P0545",
+      "predicted_fp": 159.49
+    },
+    {
+      "player_key": "P0550",
+      "predicted_fp": 133.68
+    },
+    {
+      "player_key": "P0555",
+      "predicted_fp": 196.92
+    },
+    {
+      "player_key": "P0561",
+      "predicted_fp": 187.09
+    },
+    {
+      "player_key": "P0565",
+      "predicted_fp": 142.86
+    },
+    {
+      "player_key": "P0568",
+      "predicted_fp": 95.93
+    },
+    {
+      "player_key": "P0599",
+      "predicted_fp": 137.28
+    },
+    {
+      "player_key": "P0601",
+      "predicted_fp": 61.58
+    },
+    {
+      "player_key": "P0630",
+      "predicted_fp": 126.09
+    },
+    {
+      "player_key": "P0659",
+      "predicted_fp": 128.06
+    },
+    {
+      "player_key": "P0668",
+      "predicted_fp": 101.55
+    },
+    {
+      "player_key": "P0677",
+      "predicted_fp": 87.88
+    },
+    {
+      "player_key": "P0699",
+      "predicted_fp": 144.99
+    },
+    {
+      "player_key": "P0702",
+      "predicted_fp": 82.32
+    },
+    {
+      "player_key": "P0705",
+      "predicted_fp": 47.37
+    },
+    {
+      "player_key": "P0713",
+      "predicted_fp": 108.1
+    },
+    {
+      "player_key": "P0731",
+      "predicted_fp": 147.84
+    },
+    {
+      "player_key": "P0734",
+      "predicted_fp": 108.05
+    },
+    {
+      "player_key": "P0735",
+      "predicted_fp": 183.19
+    },
+    {
+      "player_key": "P0739",
+      "predicted_fp": 155.76
+    },
+    {
+      "player_key": "P0740",
+      "predicted_fp": 220.87
+    },
+    {
+      "player_key": "P0745",
+      "predicted_fp": 170.91
+    },
+    {
+      "player_key": "P0746",
+      "predicted_fp": 29.69
+    },
+    {
+      "player_key": "P0747",
+      "predicted_fp": 155.61
+    },
+    {
+      "player_key": "P0757",
+      "predicted_fp": 102.96
+    },
+    {
+      "player_key": "P0761",
+      "predicted_fp": 130.44
+    },
+    {
+      "player_key": "P0765",
+      "predicted_fp": 28.07
+    },
+    {
+      "player_key": "P0772",
+      "predicted_fp": 171.07
+    },
+    {
+      "player_key": "P0774",
+      "predicted_fp": 140.8
+    },
+    {
+      "player_key": "P0781",
+      "predicted_fp": 170.92
+    },
+    {
+      "player_key": "P0782",
+      "predicted_fp": 129.34
+    },
+    {
+      "player_key": "P0789",
+      "predicted_fp": 110.05
+    },
+    {
+      "player_key": "P0796",
+      "predicted_fp": 166.53
+    },
+    {
+      "player_key": "P0813",
+      "predicted_fp": 189.94
+    },
+    {
+      "player_key": "P0816",
+      "predicted_fp": 164.65
+    },
+    {
+      "player_key": "P0820",
+      "predicted_fp": 54.85
+    },
+    {
+      "player_key": "P0821",
+      "predicted_fp": 197.25
+    },
+    {
+      "player_key": "P0834",
+      "predicted_fp": 133.14
+    },
+    {
+      "player_key": "P0836",
+      "predicted_fp": 209.43
+    },
+    {
+      "player_key": "P0858",
+      "predicted_fp": 152.91
+    },
+    {
+      "player_key": "P0861",
+      "predicted_fp": 95.08
+    },
+    {
+      "player_key": "P0865",
+      "predicted_fp": 53.96
+    },
+    {
+      "player_key": "P0869",
+      "predicted_fp": 167.27
+    },
+    {
+      "player_key": "P0870",
+      "predicted_fp": 120.76
+    },
+    {
+      "player_key": "P0871",
+      "predicted_fp": 145.3
+    },
+    {
+      "player_key": "P0872",
+      "predicted_fp": 147.07
+    },
+    {
+      "player_key": "P0887",
+      "predicted_fp": 180.15
+    },
+    {
+      "player_key": "P0888",
+      "predicted_fp": 209.07
+    },
+    {
+      "player_key": "P0010",
+      "predicted_fp": 170.91
+    },
+    {
+      "player_key": "P0015",
+      "predicted_fp": 76.26
+    },
+    {
+      "player_key": "P0018",
+      "predicted_fp": 91.92
+    },
+    {
+      "player_key": "P0019",
+      "predicted_fp": 100.79
+    },
+    {
+      "player_key": "P0024",
+      "predicted_fp": 132.41
+    },
+    {
+      "player_key": "P0027",
+      "predicted_fp": 126.04
+    },
+    {
+      "player_key": "P0028",
+      "predicted_fp": 142.29
+    },
+    {
+      "player_key": "P0031",
+      "predicted_fp": 124.4
+    },
+    {
+      "player_key": "P0049",
+      "predicted_fp": 49.52
+    },
+    {
+      "player_key": "P0061",
+      "predicted_fp": 61.61
+    },
+    {
+      "player_key": "P0079",
+      "predicted_fp": 93.99
+    },
+    {
+      "player_key": "P0084",
+      "predicted_fp": 137.98
+    },
+    {
+      "player_key": "P0087",
+      "predicted_fp": 80.91
+    },
+    {
+      "player_key": "P0095",
+      "predicted_fp": 102.87
+    },
+    {
+      "player_key": "P0096",
+      "predicted_fp": 60.58
+    },
+    {
+      "player_key": "P0104",
+      "predicted_fp": 98.32
+    },
+    {
+      "player_key": "P0107",
+      "predicted_fp": 157.65
+    },
+    {
+      "player_key": "P0109",
+      "predicted_fp": 186.27
+    },
+    {
+      "player_key": "P0123",
+      "predicted_fp": 86.76
+    },
+    {
+      "player_key": "P0126",
+      "predicted_fp": 168.65
+    },
+    {
+      "player_key": "P0127",
+      "predicted_fp": 110.76
+    },
+    {
+      "player_key": "P0129",
+      "predicted_fp": 191.59
+    },
+    {
+      "player_key": "P0135",
+      "predicted_fp": 93.04
+    },
+    {
+      "player_key": "P0139",
+      "predicted_fp": 154.01
+    },
+    {
+      "player_key": "P0143",
+      "predicted_fp": 123.83
+    },
+    {
+      "player_key": "P0152",
+      "predicted_fp": 129.2
+    },
+    {
+      "player_key": "P0158",
+      "predicted_fp": 153.54
+    },
+    {
+      "player_key": "P0159",
+      "predicted_fp": 130.26
+    },
+    {
+      "player_key": "P0166",
+      "predicted_fp": 144.66
+    },
+    {
+      "player_key": "P0195",
+      "predicted_fp": 144.46
+    },
+    {
+      "player_key": "P0197",
+      "predicted_fp": 122.03
+    },
+    {
+      "player_key": "P0201",
+      "predicted_fp": 90.06
+    },
+    {
+      "player_key": "P0203",
+      "predicted_fp": 133.55
+    },
+    {
+      "player_key": "P0217",
+      "predicted_fp": 72.35
+    },
+    {
+      "player_key": "P0224",
+      "predicted_fp": 127.91
+    },
+    {
+      "player_key": "P0226",
+      "predicted_fp": 168.63
+    },
+    {
+      "player_key": "P0227",
+      "predicted_fp": 118.93
+    },
+    {
+      "player_key": "P0241",
+      "predicted_fp": 88.84
+    },
+    {
+      "player_key": "P0244",
+      "predicted_fp": 84.52
+    },
+    {
+      "player_key": "P0245",
+      "predicted_fp": 112.34
+    },
+    {
+      "player_key": "P0247",
+      "predicted_fp": 118.32
+    },
+    {
+      "player_key": "P0256",
+      "predicted_fp": 68.45
+    },
+    {
+      "player_key": "P0257",
+      "predicted_fp": 124.55
+    },
+    {
+      "player_key": "P0268",
+      "predicted_fp": 146.7
+    },
+    {
+      "player_key": "P0272",
+      "predicted_fp": 164.62
+    },
+    {
+      "player_key": "P0274",
+      "predicted_fp": 53.56
+    },
+    {
+      "player_key": "P0277",
+      "predicted_fp": 120.54
+    },
+    {
+      "player_key": "P0285",
+      "predicted_fp": 113.66
+    },
+    {
+      "player_key": "P0289",
+      "predicted_fp": 118.26
+    },
+    {
+      "player_key": "P0309",
+      "predicted_fp": 86.61
+    },
+    {
+      "player_key": "P0311",
+      "predicted_fp": 90.5
+    },
+    {
+      "player_key": "P0321",
+      "predicted_fp": 92.14
+    },
+    {
+      "player_key": "P0332",
+      "predicted_fp": 111.72
+    },
+    {
+      "player_key": "P0336",
+      "predicted_fp": 103.8
+    },
+    {
+      "player_key": "P0339",
+      "predicted_fp": 176.29
+    },
+    {
+      "player_key": "P0342",
+      "predicted_fp": 67.24
+    },
+    {
+      "player_key": "P0343",
+      "predicted_fp": 69.63
+    },
+    {
+      "player_key": "P0347",
+      "predicted_fp": 70.2
+    },
+    {
+      "player_key": "P0356",
+      "predicted_fp": 38.58
+    },
+    {
+      "player_key": "P0374",
+      "predicted_fp": 69.78
+    },
+    {
+      "player_key": "P0377",
+      "predicted_fp": 55.96
+    },
+    {
+      "player_key": "P0378",
+      "predicted_fp": 153.37
+    },
+    {
+      "player_key": "P0381",
+      "predicted_fp": 128.69
+    },
+    {
+      "player_key": "P0385",
+      "predicted_fp": 178.46
+    },
+    {
+      "player_key": "P0395",
+      "predicted_fp": 139.65
+    },
+    {
+      "player_key": "P0398",
+      "predicted_fp": 190.31
+    },
+    {
+      "player_key": "P0399",
+      "predicted_fp": 63.96
+    },
+    {
+      "player_key": "P0406",
+      "predicted_fp": 110.9
+    },
+    {
+      "player_key": "P0413",
+      "predicted_fp": 115.94
+    },
+    {
+      "player_key": "P0454",
+      "predicted_fp": 128.46
+    },
+    {
+      "player_key": "P0456",
+      "predicted_fp": 186.52
+    },
+    {
+      "player_key": "P0457",
+      "predicted_fp": 99.7
+    },
+    {
+      "player_key": "P0462",
+      "predicted_fp": 116.37
+    },
+    {
+      "player_key": "P0478",
+      "predicted_fp": 75.41
+    },
+    {
+      "player_key": "P0482",
+      "predicted_fp": 130.51
+    },
+    {
+      "player_key": "P0500",
+      "predicted_fp": 130.74
+    },
+    {
+      "player_key": "P0507",
+      "predicted_fp": 76.59
+    },
+    {
+      "player_key": "P0511",
+      "predicted_fp": 138.41
+    },
+    {
+      "player_key": "P0514",
+      "predicted_fp": 115.15
+    },
+    {
+      "player_key": "P0520",
+      "predicted_fp": 159.95
+    },
+    {
+      "player_key": "P0521",
+      "predicted_fp": 137.04
+    },
+    {
+      "player_key": "P0532",
+      "predicted_fp": 161.33
+    },
+    {
+      "player_key": "P0541",
+      "predicted_fp": 172.88
+    },
+    {
+      "player_key": "P0546",
+      "predicted_fp": 143.63
+    },
+    {
+      "player_key": "P0547",
+      "predicted_fp": 142.88
+    },
+    {
+      "player_key": "P0563",
+      "predicted_fp": 23.88
+    },
+    {
+      "player_key": "P0572",
+      "predicted_fp": 98.91
+    },
+    {
+      "player_key": "P0576",
+      "predicted_fp": 142.77
+    },
+    {
+      "player_key": "P0577",
+      "predicted_fp": 116.81
+    },
+    {
+      "player_key": "P0580",
+      "predicted_fp": 63.88
+    },
+    {
+      "player_key": "P0588",
+      "predicted_fp": 103.28
+    },
+    {
+      "player_key": "P0595",
+      "predicted_fp": 195.16
+    },
+    {
+      "player_key": "P0597",
+      "predicted_fp": 78.65
+    },
+    {
+      "player_key": "P0604",
+      "predicted_fp": 124.13
+    },
+    {
+      "player_key": "P0607",
+      "predicted_fp": 75.1
+    },
+    {
+      "player_key": "P0608",
+      "predicted_fp": 117.47
+    },
+    {
+      "player_key": "P0615",
+      "predicted_fp": 117.06
+    },
+    {
+      "player_key": "P0626",
+      "predicted_fp": 163.46
+    },
+    {
+      "player_key": "P0643",
+      "predicted_fp": 78.96
+    },
+    {
+      "player_key": "P0648",
+      "predicted_fp": 136.04
+    },
+    {
+      "player_key": "P0654",
+      "predicted_fp": 113.76
+    },
+    {
+      "player_key": "P0664",
+      "predicted_fp": 150.79
+    },
+    {
+      "player_key": "P0669",
+      "predicted_fp": 106.17
+    },
+    {
+      "player_key": "P0671",
+      "predicted_fp": 144.93
+    },
+    {
+      "player_key": "P0672",
+      "predicted_fp": 124.95
+    },
+    {
+      "player_key": "P0674",
+      "predicted_fp": 80.74
+    },
+    {
+      "player_key": "P0675",
+      "predicted_fp": 48.41
+    },
+    {
+      "player_key": "P0679",
+      "predicted_fp": 101.45
+    },
+    {
+      "player_key": "P0691",
+      "predicted_fp": 77.69
+    },
+    {
+      "player_key": "P0694",
+      "predicted_fp": 158.32
+    },
+    {
+      "player_key": "P0696",
+      "predicted_fp": 89.33
+    },
+    {
+      "player_key": "P0698",
+      "predicted_fp": 104.99
+    },
+    {
+      "player_key": "P0711",
+      "predicted_fp": 159.86
+    },
+    {
+      "player_key": "P0720",
+      "predicted_fp": 49.95
+    },
+    {
+      "player_key": "P0722",
+      "predicted_fp": 49.55
+    },
+    {
+      "player_key": "P0723",
+      "predicted_fp": 158.94
+    },
+    {
+      "player_key": "P0724",
+      "predicted_fp": 148.54
+    },
+    {
+      "player_key": "P0741",
+      "predicted_fp": 136.31
+    },
+    {
+      "player_key": "P0748",
+      "predicted_fp": 67.87
+    },
+    {
+      "player_key": "P0749",
+      "predicted_fp": 98.9
+    },
+    {
+      "player_key": "P0752",
+      "predicted_fp": 162.34
+    },
+    {
+      "player_key": "P0769",
+      "predicted_fp": 49.45
+    },
+    {
+      "player_key": "P0776",
+      "predicted_fp": 25.88
+    },
+    {
+      "player_key": "P0783",
+      "predicted_fp": 171.86
+    },
+    {
+      "player_key": "P0785",
+      "predicted_fp": 121.04
+    },
+    {
+      "player_key": "P0802",
+      "predicted_fp": 81.34
+    },
+    {
+      "player_key": "P0806",
+      "predicted_fp": 152.89
+    },
+    {
+      "player_key": "P0814",
+      "predicted_fp": 122.85
+    },
+    {
+      "player_key": "P0823",
+      "predicted_fp": 66.13
+    },
+    {
+      "player_key": "P0824",
+      "predicted_fp": 108.29
+    },
+    {
+      "player_key": "P0827",
+      "predicted_fp": 175.56
+    },
+    {
+      "player_key": "P0828",
+      "predicted_fp": 165.72
+    },
+    {
+      "player_key": "P0839",
+      "predicted_fp": 145.24
+    },
+    {
+      "player_key": "P0844",
+      "predicted_fp": 138.12
+    },
+    {
+      "player_key": "P0846",
+      "predicted_fp": 95.55
+    },
+    {
+      "player_key": "P0848",
+      "predicted_fp": 94.52
+    },
+    {
+      "player_key": "P0851",
+      "predicted_fp": 146.12
+    },
+    {
+      "player_key": "P0862",
+      "predicted_fp": 125.63
+    },
+    {
+      "player_key": "P0883",
+      "predicted_fp": 132.42
+    },
+    {
+      "player_key": "P0037",
+      "predicted_fp": 152.3
+    },
+    {
+      "player_key": "P0148",
+      "predicted_fp": 108.29
+    },
+    {
+      "player_key": "P0207",
+      "predicted_fp": 144.29
+    },
+    {
+      "player_key": "P0212",
+      "predicted_fp": 144.96
+    },
+    {
+      "player_key": "P0306",
+      "predicted_fp": 165.56
+    },
+    {
+      "player_key": "P0310",
+      "predicted_fp": 145.92
+    },
+    {
+      "player_key": "P0325",
+      "predicted_fp": 69.1
+    },
+    {
+      "player_key": "P0348",
+      "predicted_fp": 109.53
+    },
+    {
+      "player_key": "P0364",
+      "predicted_fp": 67.73
+    },
+    {
+      "player_key": "P0390",
+      "predicted_fp": 127.07
+    },
+    {
+      "player_key": "P0396",
+      "predicted_fp": 115.58
+    },
+    {
+      "player_key": "P0426",
+      "predicted_fp": 146.36
+    },
+    {
+      "player_key": "P0468",
+      "predicted_fp": 112.06
+    },
+    {
+      "player_key": "P0515",
+      "predicted_fp": 61.5
+    },
+    {
+      "player_key": "P0571",
+      "predicted_fp": 67.46
+    },
+    {
+      "player_key": "P0631",
+      "predicted_fp": 89.16
+    },
+    {
+      "player_key": "P0706",
+      "predicted_fp": 106.67
+    },
+    {
+      "player_key": "P0708",
+      "predicted_fp": 87.8
+    },
+    {
+      "player_key": "P0716",
+      "predicted_fp": 53.06
+    },
+    {
+      "player_key": "P0738",
+      "predicted_fp": 107.21
+    },
+    {
+      "player_key": "P0755",
+      "predicted_fp": 169.87
+    },
+    {
+      "player_key": "P0852",
+      "predicted_fp": 115.83
+    },
+    {
+      "player_key": "P0882",
+      "predicted_fp": 63.9
+    }
+  ],
+  "method": "Ridge regression (alpha=5) predicting season fp_total directly. Features: log price, previous-season games, fantamedia, fantasy points (fm_prev*pv_prev), open-play and penalty involvement rates, goals/assists per game, goalkeeper goals-conceded and penalty-saved features, role dummies, price percentile within role-season and price-tier dummies; fm_prev*pv_prev is also interacted with role so the persistence of past fantasy points can differ by position. Missing role-specific features imputed with the training median and all features standardised. Model selected by leave-one-season-out and forward-chaining validation against role-mean, random-forest, gradient-boosting, log-target and two-part (games x fantamedia) alternatives, using MAE, Spearman and a squad-selection proxy (maximising actual fp of the best 3P/8D/8C/6A squad under 500 credits). Final model retrained on all three history seasons (2020_21 to 2022_23) and applied to every auction.csv row.",
+  "choices_made": [
+    "Predicted the target fp_total directly (season fantasy points), not a per-game or a value-per-credit measure.",
+    "Used only pre-season information available in auction.csv; no 2023_24 outcomes exist in the data.",
+    "No rows dropped: all 357 auction rows predicted; all 1096 history rows used for training.",
+    "Season fantasy points are treated as the quantity the squad optimiser maximises (matching task statement).",
+    "Built previous-season fantasy points as fm_prev * pv_prev, used both as a feature and in a role interaction.",
+    "Derived per-game goal, assist and penalty-goal rates; used the provided openplay_rate_prev, pen_share_prev, gs_rate_prev.",
+    "Kept goalkeeper-specific (gs_prev, gs_rate_prev, pen_saved_prev) and outfield-specific features; imputed role-inapplicable missing values with the training median via SimpleImputer.",
+    "Added price percentile within role and season plus price-tier dummies as relative-price features.",
+    "Represented role with four dummies (P, D, C, A); did not fit separate models per role because of small samples, especially goalkeepers.",
+    "Interacted fp_prev with role only (not other features), chosen by validation.",
+    "Selected ridge alpha=5 after sweeping 1-20 on forward and leave-one-season-out folds.",
+    "Compared ridge, robust Huber, random forest, gradient boosting, log-target and two-part hurdle models; rejected tree/log/two-part variants because they had higher MAE or worse rank/squad-proxy performance out of sample.",
+    "Model selection metric: MAE primarily, with Spearman rank and a squad-selection proxy (MILP picking 3P/8D/8C/6A under 500 credits) as tie-breakers.",
+    "Validation used leave-one-season-out over 2020_21/2021_22/2022_23 plus forward chaining (2020_21 -> 2021_22 and 2020_21+2021_22 -> 2022_23).",
+    "Final model retrained on all three past seasons; predictions clipped at zero, rounded to 2 decimals.",
+    "Random seed fixed at 42 (affects only the tree baselines, not the final deterministic ridge)."
+  ]
+}

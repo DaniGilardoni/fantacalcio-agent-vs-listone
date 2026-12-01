@@ -1,0 +1,24 @@
+Leave-one-season-out validation of final pipeline:
+season_held_out  n_test   MAE  RMSE  spearman  squad_fp_predicted  squad_fp_oracle  squad_ratio
+        2020_21     378 49.71 61.61     0.624              4873.0           6193.2        0.787
+        2021_22     364 52.12 64.98     0.554              4888.3           5969.1        0.819
+        2022_23     354 48.72 60.91     0.550              4919.6           5949.9        0.827
+
+predictions: n = 357
+summary by role (n, mean, min, max):
+      count    mean    min     max
+role                              
+A        73  135.30   6.42  241.75
+C       122  137.90  25.00  220.87
+D       139  115.76  23.88  195.16
+P        23  110.05  53.06  169.87
+
+corr(pred, qt_i) by role:
+  P 0.931
+  D 0.89
+  C 0.873
+  A 0.813
+
+total predicted fp: 45322.4  vs mean history season total: 46726.9
+
+wrote valuation.json with 357 predictions

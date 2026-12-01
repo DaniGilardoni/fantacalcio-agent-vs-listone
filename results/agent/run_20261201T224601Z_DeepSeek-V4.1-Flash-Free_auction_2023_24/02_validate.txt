@@ -1,0 +1,42 @@
+/private/tmp/opencode_sandbox/agent/workspace/02_validate.py:50: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  out[r] = round(spearmanr(y[m], p[m]).correlation, 3)
+/private/tmp/opencode_sandbox/agent/workspace/02_validate.py:50: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  out[r] = round(spearmanr(y[m], p[m]).correlation, 3)
+/private/tmp/opencode_sandbox/agent/workspace/02_validate.py:50: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  out[r] = round(spearmanr(y[m], p[m]).correlation, 3)
+/private/tmp/opencode_sandbox/agent/workspace/02_validate.py:50: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  out[r] = round(spearmanr(y[m], p[m]).correlation, 3)
+/private/tmp/opencode_sandbox/agent/workspace/02_validate.py:50: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  out[r] = round(spearmanr(y[m], p[m]).correlation, 3)
+/private/tmp/opencode_sandbox/agent/workspace/02_validate.py:50: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  out[r] = round(spearmanr(y[m], p[m]).correlation, 3)
+/private/tmp/opencode_sandbox/agent/workspace/02_validate.py:50: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  out[r] = round(spearmanr(y[m], p[m]).correlation, 3)
+/private/tmp/opencode_sandbox/agent/workspace/02_validate.py:50: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  out[r] = round(spearmanr(y[m], p[m]).correlation, 3)
+    model                     fold   MAE  RMSE  spearman                                          by_role
+role_mean         2020_21->2021_22 65.31 76.96     0.129         {'P': nan, 'D': nan, 'C': nan, 'A': nan}
+role_mean 2020_21+2021_22->2022_23 62.42 72.68     0.159         {'P': nan, 'D': nan, 'C': nan, 'A': nan}
+ ridge_a3         2020_21->2021_22 52.64 66.26     0.543 {'P': 0.627, 'D': 0.457, 'C': 0.552, 'A': 0.564}
+ ridge_a3 2020_21+2021_22->2022_23 50.05 62.40     0.514   {'P': 0.212, 'D': 0.53, 'C': 0.478, 'A': 0.59}
+ridge_log         2020_21->2021_22 61.22 77.44     0.531  {'P': 0.634, 'D': 0.448, 'C': 0.556, 'A': 0.55}
+ridge_log 2020_21+2021_22->2022_23 62.73 77.30     0.501 {'P': 0.238, 'D': 0.529, 'C': 0.485, 'A': 0.599}
+       rf         2020_21->2021_22 55.71 69.90     0.479   {'P': 0.527, 'D': 0.4, 'C': 0.491, 'A': 0.504}
+       rf 2020_21+2021_22->2022_23 52.55 64.94     0.473 {'P': 0.156, 'D': 0.491, 'C': 0.426, 'A': 0.533}
+      hgb         2020_21->2021_22 61.45 78.28     0.388 {'P': 0.558, 'D': 0.301, 'C': 0.399, 'A': 0.399}
+      hgb 2020_21+2021_22->2022_23 54.82 68.17     0.427  {'P': 0.04, 'D': 0.457, 'C': 0.382, 'A': 0.501}
+  gbr_log         2020_21->2021_22 63.15 80.15     0.446 {'P': 0.577, 'D': 0.395, 'C': 0.426, 'A': 0.448}
+  gbr_log 2020_21+2021_22->2022_23 59.64 74.42     0.471 {'P': 0.095, 'D': 0.474, 'C': 0.472, 'A': 0.488}
+  twopart         2020_21->2021_22 52.90 66.14     0.545 {'P': 0.593, 'D': 0.459, 'C': 0.554, 'A': 0.562}
+  twopart 2020_21+2021_22->2022_23 49.96 62.22     0.518   {'P': 0.17, 'D': 0.529, 'C': 0.479, 'A': 0.59}
+
+Mean over folds (MAE / spearman):
+              MAE    RMSE  spearman
+model                              
+ridge_a3   51.345  64.330     0.528
+twopart    51.430  64.180     0.532
+rf         54.130  67.420     0.476
+hgb        58.135  73.225     0.408
+gbr_log    61.395  77.285     0.458
+ridge_log  61.975  77.370     0.516
+role_mean  63.865  74.820     0.144
