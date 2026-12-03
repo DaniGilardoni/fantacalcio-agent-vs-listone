@@ -114,6 +114,96 @@ export interface Summary {
   share_zero_apps: number;
 }
 
+// ---------- auction test (results/auction/, analysis/40_auction.py) ----------
+
+export type Strategy = 'agent' | 'listone' | 'hindsight';
+
+export interface AuctionSquad {
+  season: string;
+  strategy: Strategy;
+  run_id: string | null;
+  model: string;
+  not_valued: number;
+  cost: number;
+  predicted_points: number;
+  real_points: number;
+  random_percentile: number;
+  pct_of_hindsight: number;
+}
+
+export interface AuctionRandom {
+  season: string;
+  n: number;
+  mean: number;
+  sd: number;
+  p5: number;
+  p50: number;
+  p95: number;
+  max: number;
+}
+
+export interface AuctionResult {
+  verdict: {
+    seasons: { season: string; agent: number; listone: number; gap: number }[];
+    agent_wins: number;
+    seasons_compared: number;
+    total_gap: number;
+    typical_random_diff_total: number;
+    typical_random_diff_season: Record<string, number>;
+    result: 'agent wins' | 'listone wins' | 'draw';
+  } | null;
+  summary: AuctionSquad[];
+  random: AuctionRandom[];
+}
+
+export interface AuctionAccuracy {
+  season: string;
+  strategy: 'agent' | 'listone';
+  run_id: string | null;
+  players: number;
+  mae: number;
+  corr: number;
+}
+
+export interface AuctionBet {
+  season: string;
+  run_id: string;
+  shared_players: number;
+  agent_only: number;
+  agent_only_points: number;
+  agent_only_cost: number;
+  listone_only: number;
+  listone_only_points: number;
+  listone_only_cost: number;
+}
+
+export interface AuctionByRole {
+  season: string;
+  strategy: Strategy;
+  role: Role;
+  players: number;
+  cost: number;
+  real_points: number;
+}
+
+export interface AuctionRun {
+  run_id: string;
+  model: string;
+  season: string;
+  schema_valid: boolean | null;
+  coverage: { auction_players: number; predicted: number; missing: number; unknown: number; duplicates: number } | null;
+  method: string | null;
+  choices_made: string[];
+}
+
+export interface Auction {
+  result: AuctionResult;
+  accuracy: AuctionAccuracy[];
+  bets: AuctionBet[];
+  byRole: AuctionByRole[];
+  runs: AuctionRun[];
+}
+
 export interface ManifestRun {
   run_id: string;
   model: string | null;
@@ -127,13 +217,15 @@ export interface Manifest {
   summary: string | null;
   forecasts: (ManifestRun & { season: string; notes: string | null })[];
   analyses: (ManifestRun & { mode: string | null })[];
+  auction: { result: string | null; accuracy: string | null; bets: string | null; by_role: string | null; runs: AuctionRun[] } | null;
   comparison: Record<'forecast_scores' | 'forecast_detail' | 'recall_check' | 'run_variation' | 'summary' | 'claims', string | null>;
-  reports: Record<'presentation' | 'why_different' | 'mistakes' | 'observations' | 'plan' | 'task' | 'rules', string | null>;
+  reports: Record<'presentation' | 'why_different' | 'mistakes' | 'observations' | 'plan' | 'task' | 'rules' | 'task_round1' | 'plan_round1', string | null>;
 }
 
 /** Everything the page shows, loaded once. */
 export interface ReportData {
   manifest: Manifest;
+  auction: Auction | null;
   real: Findings | null;
   summary: Summary | null;
   forecasts: Forecast[];

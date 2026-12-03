@@ -1,0 +1,131 @@
+{
+ "reps": 10000,
+ "squad_total": {
+  "contested_players": 74,
+  "gap": 346.4899999999998,
+  "perm_p_one_sided": 0.2524,
+  "perm_p_two_sided": 0.5132,
+  "perm_null_sd": 527.8690125261829,
+  "perm_null_mean_abs": 421.85560599999997,
+  "boot_ci95": [
+   -580.34775,
+   1228.28875
+  ]
+ },
+ "squad_per_season": {
+  "2023_24": {
+   "contested_players": 26,
+   "gap": -182.21000000000004,
+   "perm_p_one_sided": 0.726,
+   "perm_p_two_sided": 0.5324,
+   "perm_null_sd": 272.55172425324065,
+   "perm_null_mean_abs": 223.41202199999998,
+   "boot_ci95": [
+    -665.753,
+    291.5477499999996
+   ]
+  },
+  "2024_25": {
+   "contested_players": 28,
+   "gap": 180.25,
+   "perm_p_one_sided": 0.2841,
+   "perm_p_two_sided": 0.583,
+   "perm_null_sd": 316.0659580362119,
+   "perm_null_mean_abs": 256.25412600000004,
+   "boot_ci95": [
+    -364.3814999999998,
+    697.7922499999995
+   ]
+  },
+  "2025_26": {
+   "contested_players": 20,
+   "gap": 348.45000000000005,
+   "perm_p_one_sided": 0.1549,
+   "perm_p_two_sided": 0.3095,
+   "perm_null_sd": 323.67208329354946,
+   "perm_null_mean_abs": 262.90672600000005,
+   "boot_ci95": [
+    -184.05975000000004,
+    888.2672499999996
+   ]
+  }
+ },
+ "squad_per_role_exploratory": {
+  "P": {
+   "contested_players": 14,
+   "gap": -10.559999999999945,
+   "perm_p_one_sided": 0.5511,
+   "perm_p_two_sided": 0.8961,
+   "perm_null_sd": 80.55522202346575,
+   "perm_null_mean_abs": 66.05273600000001,
+   "boot_ci95": [
+    -139.99999999999994,
+    128.97125000000008
+   ]
+  },
+  "D": {
+   "contested_players": 14,
+   "gap": -110.52999999999997,
+   "perm_p_one_sided": 0.6797,
+   "perm_p_two_sided": 0.6324,
+   "perm_null_sd": 211.44993781880333,
+   "perm_null_mean_abs": 177.48366799999997,
+   "boot_ci95": [
+    -493.71000000000004,
+    234.1599999999999
+   ]
+  },
+  "C": {
+   "contested_players": 26,
+   "gap": 615.1499999999996,
+   "perm_p_one_sided": 0.0168,
+   "perm_p_two_sided": 0.0366,
+   "perm_null_sd": 306.32592954510136,
+   "perm_null_mean_abs": 250.032288,
+   "boot_ci95": [
+    130.1325,
+    1131.9569999999997
+   ]
+  },
+  "A": {
+   "contested_players": 20,
+   "gap": -147.57000000000016,
+   "perm_p_one_sided": 0.648,
+   "perm_p_two_sided": 0.6971,
+   "perm_null_sd": 362.7008635632394,
+   "perm_null_mean_abs": 292.965298,
+   "boot_ci95": [
+    -805.4657499999998,
+    458.37274999999994
+   ]
+  }
+ },
+ "player_pooled": {
+  "players": 1068,
+  "mean_d": -2.0776270978914444,
+  "t_p": 0.000171987061865641,
+  "wilcoxon_p": 0.00012483891675866779,
+  "share_agent_closer": 0.5430711610486891,
+  "cluster_boot_ci95_mean_d": [
+   -3.2068953092577233,
+   -0.9789637909125809
+  ],
+  "distinct_players": 594
+ },
+ "power": {
+  "z_alpha_power": 2.8015852181129683,
+  "luck_sd_total": 527.8690125261829,
+  "luck_sd_per_season_mean": 304.09658852766734,
+  "mde_total": 1478.8700225932434,
+  "mde_total_pct_of_listone": 11.108173544549219,
+  "mde_per_season": 851.9525072976945,
+  "observed_gap_per_season": 115.4966666666666,
+  "seasons_needed_for_observed": 54.41164678730019,
+  "plan_threshold": 713.1068276476474,
+  "plan_rule_win_prob": {
+   "observed (+346)": 0.24367734443090305,
+   "plan threshold (+713)": 0.5,
+   "smallest detectable (+1479)": 0.9265639695634718
+  }
+ }
+}

@@ -22,7 +22,14 @@
   ],
   "agent_wins": 2,
   "seasons_compared": 3,
-  "total_gap": 346.4899999999989
+  "total_gap": 346.4899999999989,
+  "typical_random_diff_total": 713.1068276476474,
+  "typical_random_diff_season": {
+   "2023_24": 432.84053505505506,
+   "2024_25": 408.30700008008,
+   "2025_26": 411.85980942942956
+  },
+  "result": "draw"
  },
  "summary": [
   {

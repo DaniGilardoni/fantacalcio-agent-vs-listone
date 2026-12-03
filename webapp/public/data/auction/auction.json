@@ -1,0 +1,176 @@
+{
+ "verdict": {
+  "seasons": [
+   {
+    "season": "2023_24",
+    "agent": 4724.209999999999,
+    "listone": 4906.42,
+    "gap": -182.21000000000095
+   },
+   {
+    "season": "2024_25",
+    "agent": 4243.099999999999,
+    "listone": 4062.8500000000004,
+    "gap": 180.2499999999991
+   },
+   {
+    "season": "2025_26",
+    "agent": 4692.530000000001,
+    "listone": 4344.08,
+    "gap": 348.4500000000007
+   }
+  ],
+  "agent_wins": 2,
+  "seasons_compared": 3,
+  "total_gap": 346.4899999999989,
+  "typical_random_diff_total": 713.1068276476474,
+  "typical_random_diff_season": {
+   "2023_24": 432.84053505505506,
+   "2024_25": 408.30700008008,
+   "2025_26": 411.85980942942956
+  },
+  "result": "draw"
+ },
+ "summary": [
+  {
+   "season": "2023_24",
+   "strategy": "listone",
+   "run_id": null,
+   "model": "price only",
+   "not_valued": 0,
+   "cost": 500.0,
+   "predicted_points": 4467.165895575631,
+   "real_points": 4906.42,
+   "random_percentile": 100.0,
+   "pct_of_hindsight": 82.79647917271359
+  },
+  {
+   "season": "2023_24",
+   "strategy": "agent",
+   "run_id": "run_20261201T224601Z_DeepSeek-V4.1-Flash-Free_auction_2023_24",
+   "model": "DeepSeek V4.1 Flash Free",
+   "not_valued": 0,
+   "cost": 500.0,
+   "predicted_points": 4947.69,
+   "real_points": 4724.209999999999,
+   "random_percentile": 100.0,
+   "pct_of_hindsight": 79.72166159287733
+  },
+  {
+   "season": "2023_24",
+   "strategy": "hindsight",
+   "run_id": null,
+   "model": "real points",
+   "not_valued": 0,
+   "cost": 352.0,
+   "predicted_points": 5925.88,
+   "real_points": 5925.88,
+   "random_percentile": 100.0,
+   "pct_of_hindsight": 100.0
+  },
+  {
+   "season": "2024_25",
+   "strategy": "listone",
+   "run_id": null,
+   "model": "price only",
+   "not_valued": 0,
+   "cost": 500.0,
+   "predicted_points": 4460.603902498853,
+   "real_points": 4062.8500000000004,
+   "random_percentile": 99.3,
+   "pct_of_hindsight": 67.51151958870126
+  },
+  {
+   "season": "2024_25",
+   "strategy": "agent",
+   "run_id": "run_20261201T225344Z_DeepSeek-V4.1-Flash-Free_auction_2024_25",
+   "model": "DeepSeek V4.1 Flash Free",
+   "not_valued": 0,
+   "cost": 500.0,
+   "predicted_points": 4599.07,
+   "real_points": 4243.099999999999,
+   "random_percentile": 99.8,
+   "pct_of_hindsight": 70.50669573496887
+  },
+  {
+   "season": "2024_25",
+   "strategy": "hindsight",
+   "run_id": null,
+   "model": "real points",
+   "not_valued": 0,
+   "cost": 394.0,
+   "predicted_points": 6018.009999999999,
+   "real_points": 6018.009999999999,
+   "random_percentile": 100.0,
+   "pct_of_hindsight": 100.0
+  },
+  {
+   "season": "2025_26",
+   "strategy": "listone",
+   "run_id": null,
+   "model": "price only",
+   "not_valued": 0,
+   "cost": 500.0,
+   "predicted_points": 4443.674514860268,
+   "real_points": 4344.08,
+   "random_percentile": 100.0,
+   "pct_of_hindsight": 74.07859621599039
+  },
+  {
+   "season": "2025_26",
+   "strategy": "agent",
+   "run_id": "run_20261201T230251Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
+   "model": "DeepSeek V4.1 Flash Free",
+   "not_valued": 0,
+   "cost": 490.0,
+   "predicted_points": 4776.816100000001,
+   "real_points": 4692.530000000001,
+   "random_percentile": 100.0,
+   "pct_of_hindsight": 80.02063385145334
+  },
+  {
+   "season": "2025_26",
+   "strategy": "hindsight",
+   "run_id": null,
+   "model": "real points",
+   "not_valued": 0,
+   "cost": 355.0,
+   "predicted_points": 5864.15,
+   "real_points": 5864.15,
+   "random_percentile": 100.0,
+   "pct_of_hindsight": 100.0
+  }
+ ],
+ "random": [
+  {
+   "season": "2023_24",
+   "n": 1000,
+   "mean": 3102.23234,
+   "sd": 384.23504512462733,
+   "p5": 2471.9015,
+   "p50": 3118.3199999999997,
+   "p95": 3736.2805,
+   "max": 4467.54
+  },
+  {
+   "season": "2024_25",
+   "n": 1000,
+   "mean": 3193.94242,
+   "sd": 361.86504440266623,
+   "p5": 2591.1070000000004,
+   "p50": 3214.465,
+   "p95": 3792.23,
+   "max": 4409.98
+  },
+  {
+   "season": "2025_26",
+   "n": 1000,
+   "mean": 3147.73545,
+   "sd": 363.5186396112275,
+   "p5": 2518.6045000000004,
+   "p50": 3158.485,
+   "p95": 3718.1185,
+   "max": 4191.580000000001
+  }
+ ]
+}

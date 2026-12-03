@@ -112,3 +112,20 @@ Run: `results/agent/run_20261201T214848Z_DeepSeek-V4.1-Flash-Free`
 
 - Three different methods for the same task: pooled ridge on all history (run 1), per-role ridge + two-stage blend with lags and recency weights (run 2), pooled ridge on a 3-season window (run 3). Each fresh session picks its own design; none asked a question.
 - In every run the predictions track the listone price closely (role-wise correlation 0.76–0.93), which bounds how far the agent squad can move away from the listone squad.
+
+## Scoring the auction test (2026-12-02)
+
+- `analysis/40_auction.py` on the three collected runs. Listone and hindsight baselines identical to the disclosed pipeline test (listone 4,906 / 4,063 / 4,344; hindsight 5,926 / 6,018 / 5,864).
+- Agent squad 4,724 / 4,243 / 4,693 real points: **−182 / +180 / +348**, 2 of 3 seasons, total **+346**.
+- **I first read this as an agent win** (and wrote "wins" in commit `ab9d1f9`). That ignored the plan's draw clause: a draw if the total gap is smaller than the typical difference between two random squads. The script did not implement that clause; I added it (logged in the plan's change log). Typical difference between two random squads' three-season totals: **713 points** (per season 408–433). +346 is below it under every reading, so **the result is a draw**.
+- Player level: agent MAE 55.0 / 55.5 / 53.5 vs listone model 55.4 / 57.8 / 57.0; correlation with real points 0.48 / 0.47 / 0.50 vs 0.50 / 0.44 / 0.44. Squads share 12 / 11 / 15 of 25 players.
+- Agent's own expected squad points vs real: 4,948 → 4,724, 4,599 → 4,243, 4,777 → 4,693 (too optimistic every season, by 84–356 points).
+- **Agent predictions recomputed from its own code** (plan, Verification): for each season, the agent's workspace was copied (without its `valuation.json`) next to a freshly prepared copy of that season's `data/`, in a scratch folder, and its final script(s) run again (`08_final.py`; `08_final_model.py` + `09_make_valuation.py`; `08_final_model.py`). The regenerated `valuation.json` matches the collected one on every player (357 / 349 / 362; largest difference 0.0 points). So the delivered predictions are exactly what its code produces from the data it was given.
+
+## Auction replication A4 — set-up (2026-12-02, before the run)
+
+- Decided and logged in the plan's change log before the run: season 2025_26 again, fresh session, **workflow mode**, GLM-5.3-Flash Free if available. Not scored in the verdict (`analysis/40_auction.py` now scores only the first collected run of each season and reports later runs as `agent_rerun`; re-run confirmed the verdict unchanged: DRAW, +346).
+- `agent/opencode.json`: shell commands switched from `allow` to `ask` for this run only (deny rules unchanged); to be switched back after collect.
+- Instructions for me during the run: approve each command I can explain; refuse raw-row prints citing rule 9 and record every refusal here; the standard reply to any question.
+- 2026-12-02: GLM-5.3-Flash Free not available in OpenCode `/models`. Fallback as the plan's change log allows: **DeepSeek V4.1 Flash Free**. A4 therefore varies the session and the mode (workflow vs agent), not the model.
+- 2026-12-03: **replication cancelled, never run** (my decision; plan change log). `agent/opencode.json` shell permission set back to `allow`.

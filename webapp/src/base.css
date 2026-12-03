@@ -5,7 +5,7 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); fon
 ::selection { background: color-mix(in oklab, var(--color-gold) 55%, transparent); color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-h1, h2, h3, h4 { margin: 0; color: var(--color-ink); font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 0.98; text-transform: uppercase; overflow-wrap: break-word; text-wrap: balance; }
+h1, h2, h3, h4 { margin: 0; color: var(--color-ink); font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.02; text-transform: uppercase; overflow-wrap: break-word; text-wrap: balance; }
 h1 { max-width: 14ch; font-size: var(--text-display); }
 h2 { max-width: 22ch; font-size: var(--text-section); }
 h3 { font-size: var(--text-title); line-height: 1.1; }

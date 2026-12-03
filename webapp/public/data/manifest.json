@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T22:21:57+00:00",
+ "generated_at": "2026-12-03T16:13:24+00:00",
  "analysis": "analysis.json",
  "summary": "summary.json",
  "forecasts": [
@@ -34,8 +34,131 @@
    "mode": "agent end to end: shell allowed, automatic deny rules",
    "schema_valid": true,
    "file": "agent/run_20261201T214848Z_DeepSeek-V4.1-Flash-Free/findings.json"
+  },
+  {
+   "run_id": "run_20261201T224601Z_DeepSeek-V4.1-Flash-Free_auction_2023_24",
+   "model": "DeepSeek V4.1 Flash Free",
+   "mode": null,
+   "schema_valid": true,
+   "file": null
+  },
+  {
+   "run_id": "run_20261201T225344Z_DeepSeek-V4.1-Flash-Free_auction_2024_25",
+   "model": "DeepSeek V4.1 Flash Free",
+   "mode": null,
+   "schema_valid": true,
+   "file": null
+  },
+  {
+   "run_id": "run_20261201T230251Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
+   "model": "DeepSeek V4.1 Flash Free",
+   "mode": null,
+   "schema_valid": true,
+   "file": null
   }
  ],
+ "auction": {
+  "result": "auction/auction.json",
+  "accuracy": "auction/accuracy.json",
+  "bets": "auction/bets.json",
+  "by_role": "auction/squads_by_role.json",
+  "runs": [
+   {
+    "run_id": "run_20261201T224601Z_DeepSeek-V4.1-Flash-Free_auction_2023_24",
+    "model": "DeepSeek V4.1 Flash Free",
+    "season": "2023_24",
+    "schema_valid": true,
+    "coverage": {
+     "auction_players": 357,
+     "predicted": 357,
+     "missing": 0,
+     "unknown": 0,
+     "duplicates": 0
+    },
+    "method": "Ridge regression (alpha=5) predicting season fp_total directly. Features: log price, previous-season games, fantamedia, fantasy points (fm_prev*pv_prev), open-play and penalty involvement rates, goals/assists per game, goalkeeper goals-conceded and penalty-saved features, role dummies, price percentile within role-season and price-tier dummies; fm_prev*pv_prev is also interacted with role so the persistence of past fantasy points can differ by position. Missing role-specific features imputed with the training median and all features standardised. Model selected by leave-one-season-out and forward-chaining validation against role-mean, random-forest, gradient-boosting, log-target and two-part (games x fantamedia) alternatives, using MAE, Spearman and a squad-selection proxy (maximising actual fp of the best 3P/8D/8C/6A squad under 500 credits). Final model retrained on all three history seasons (2020_21 to 2022_23) and applied to every auction.csv row.",
+    "choices_made": [
+     "Predicted the target fp_total directly (season fantasy points), not a per-game or a value-per-credit measure.",
+     "Used only pre-season information available in auction.csv; no 2023_24 outcomes exist in the data.",
+     "No rows dropped: all 357 auction rows predicted; all 1096 history rows used for training.",
+     "Season fantasy points are treated as the quantity the squad optimiser maximises (matching task statement).",
+     "Built previous-season fantasy points as fm_prev * pv_prev, used both as a feature and in a role interaction.",
+     "Derived per-game goal, assist and penalty-goal rates; used the provided openplay_rate_prev, pen_share_prev, gs_rate_prev.",
+     "Kept goalkeeper-specific (gs_prev, gs_rate_prev, pen_saved_prev) and outfield-specific features; imputed role-inapplicable missing values with the training median via SimpleImputer.",
+     "Added price percentile within role and season plus price-tier dummies as relative-price features.",
+     "Represented role with four dummies (P, D, C, A); did not fit separate models per role because of small samples, especially goalkeepers.",
+     "Interacted fp_prev with role only (not other features), chosen by validation.",
+     "Selected ridge alpha=5 after sweeping 1-20 on forward and leave-one-season-out folds.",
+     "Compared ridge, robust Huber, random forest, gradient boosting, log-target and two-part hurdle models; rejected tree/log/two-part variants because they had higher MAE or worse rank/squad-proxy performance out of sample.",
+     "Model selection metric: MAE primarily, with Spearman rank and a squad-selection proxy (MILP picking 3P/8D/8C/6A under 500 credits) as tie-breakers.",
+     "Validation used leave-one-season-out over 2020_21/2021_22/2022_23 plus forward chaining (2020_21 -> 2021_22 and 2020_21+2021_22 -> 2022_23).",
+     "Final model retrained on all three past seasons; predictions clipped at zero, rounded to 2 decimals.",
+     "Random seed fixed at 42 (affects only the tree baselines, not the final deterministic ridge)."
+    ]
+   },
+   {
+    "run_id": "run_20261201T225344Z_DeepSeek-V4.1-Flash-Free_auction_2024_25",
+    "model": "DeepSeek V4.1 Flash Free",
+    "season": "2024_25",
+    "schema_valid": true,
+    "coverage": {
+     "auction_players": 349,
+     "predicted": 349,
+     "missing": 0,
+     "unknown": 0,
+     "duplicates": 0
+    },
+    "method": "Per-role, recency-weighted ridge blend. For each Classic role (P, D, C, A) I fit (a) a Ridge regression directly on season fp_total and (b) a two-stage model that predicts games with a vote (pv) and fantamedia (fm) separately and multiplies them; the final prediction is the 50/50 average of the two. Predictors are pre-season only: auction price (qt_i/log_qt_i) and price tier, previous-season games and fantamedia and derived goal, assist, goals-conceded and penalty rates, plus the same player's outcomes in seasons s-2..s-4 (lags) and recency-weighted averages of pv/fm/fp. Training uses history.csv 2020_21..2023_24 with a 1.5-season half-life so recent seasons dominate; 2024_25 outcomes are not available and were not used. Features, alphas and the half-life were chosen by expanding-window season validation (train on earlier seasons, predict the next), judged on fp_total RMSE/MAE/Spearman and on the realized fp_total of the optimal legal 500-credit squad. Final recipe: workspace/08_final_model.py; validation: workspace/final_cv.csv.",
+    "choices_made": [
+     "Prediction target is season fp_total (= fm * pv), the quantity the squad objective sums.",
+     "Fitted only on history.csv seasons 2020_21..2023_24; auction.csv has no outcomes and was never used as a target.",
+     "Trained separate models per Classic role (P, D, C, A) because scoring and playing-time dynamics differ by role.",
+     "Used pre-season features only: qt_i/log_qt_i, price_tier, pv_prev, fm_prev, derived fp_prev, goal/assist/goals-conceded/penalty rates, and multi-season lags.",
+     "Multi-season lags come from the same player_key at target season minus 2, 3 and 4, plus recency-weighted pv/fm/fp averages; only strictly earlier seasons are used, so there is no leakage.",
+     "Missing goalkeeper-only columns (gs_rate_prev, pen_saved_prev) were filled with 0 for outfielders and missing outfield rate columns with 0 for goalkeepers; missing lags were filled with 0 and has_lag flags added.",
+     "Direct model: per-role Ridge (alpha=1) on the core feature set, predicting fp_total.",
+     "Two-stage model: per-role Ridge (alpha=30) predicts pv, clipped to [0, 38]; a second per-role Ridge (alpha=30) predicts fm on rows with pv>0, clipped to [2, 10]; fp = pv * fm.",
+     "Final prediction is the equal-weight 50/50 average of the direct and two-stage predictions, clipped at 0.",
+     "Training rows are recency-weighted with a half-life of 1.5 seasons, weight = 0.5 ** ((target_season - row_season) / 1.5), so 2023_24 counts most for 2024_25.",
+     "Model/feature/alpha/half-life choices were compared by expanding-window validation (train on earlier seasons, predict 2021_22, 2022_23, 2023_24) plus leave-one-season-out robustness, scoring candidates by fp_total RMSE/MAE/Spearman and by the realized fp_total of the optimal 500-credit squad (scripts 03-07).",
+     "Validation squad simulation uses exactly budget 500 and quotas P=3, D=8, C=8, A=6, solved with scipy.optimize.milp; it is used only for model comparison, not for the deliverable.",
+     "Random seed fixed at 42 for stochastic comparison models (RandomForest/HistGradientBoosting); the final ridge blend is deterministic.",
+     "Predictions are produced once for every one of the 349 auction rows, keyed by player_key; no names or clubs were used because they are not in the data.",
+     "No causal claims: these are associational forecasts learned from past seasons."
+    ]
+   },
+   {
+    "run_id": "run_20261201T230251Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
+    "model": "DeepSeek V4.1 Flash Free",
+    "season": "2025_26",
+    "schema_valid": true,
+    "coverage": {
+     "auction_players": 362,
+     "predicted": 362,
+     "missing": 0,
+     "unknown": 0,
+     "duplicates": 0
+    },
+    "method": "Ridge regression (alpha=10) predicting season fantasy points fp_total directly, as the conditional mean to be maximised by the auction optimizer. Features are pre-season only: initial price (log_qt_i, price_tier, within-role-season price percentile and z-score), previous-season playing time and production (pv_prev, fm_prev, goals, penalty goals and taken, assists, goals conceded, penalties saved, open-play rate, penalty share, goals-conceded rate), plus derived prev_fp_proxy = fm_prev*pv_prev and att_return_prev = gf_prev - pen_goals_prev + ass_prev, and role. Numeric features are median-imputed and standardised, role and price_tier one-hot encoded. The model is fitted on the three most recent completed seasons (2022_23, 2023_24, 2024_25), chosen by forward-chaining validation (train on prior seasons, test the next). Negative fitted values are clipped to 0. No 2025_26 outcomes are used.",
+    "choices_made": [
+     "Target is season fantasy points fp_total = fm * pv; directly regressing fp_total (the conditional mean) is the right quantity for a linear budget/roster optimizer.",
+     "Used only information known before each season: the auction file columns plus within-cohort price ranks; history-only outcomes (left_serie_a, pv, fm, fp_total) are never used as inputs.",
+     "Compared direct fp_total regression with a two-stage product of predicted pv and predicted fm, sqrt-target and log1p-target models; direct regression on the raw scale gave the best or equal validation RMSE, so it was kept.",
+     "Compared linear/ridge, random forest, extra trees and gradient boosting; the regularised linear models generalised best on ~1,800 historical rows and were kept.",
+     "Tested added multi-season career features (prior-season mean/last/best fp, mean pv, pv-weighted mean fm) and spline/interaction expansions; these did not improve forward-chaining validation, so they were left out.",
+     "Role-specific models and role interactions were tested and did not beat the pooled model with role dummies.",
+     "Numeric features are median-imputed and standardised; structural missing values for role-specific stats (gk columns for outfielders, outfield columns for goalkeepers) are set to 0 because their absence is determined by role.",
+     "Feature set includes within-role-season price percentile and z-score of log price in addition to raw log price, price tier and previous-season statistics.",
+     "Model selection used forward-chaining validation across 2021_22-2024_25 (train only on earlier seasons), with RMSE as primary criterion and MAE/Spearman as secondary; final configuration was the 3-season window with alpha=10.",
+     "Final model trained on the three most recent completed seasons (2022_23, 2023_24, 2024_25) without recency decay inside the window; grids over 3-, 4- and 5-season windows and exponential decay were within validation noise, and 3 recent seasons had the lowest CV RMSE.",
+     "Ridge penalty alpha=10 selected from a small grid (3, 10, 30, 100) on forward-chaining RMSE.",
+     "Post-hoc linear recalibration of predictions was tested with cross-season splits (fit on earlier seasons, apply to later and vice versa); it lowered RMSE by at most 0.2 points but raised MAE, so it was not applied.",
+     "Predictions are produced for all 362 auction rows, one per player_key; final negative values are clipped to 0.",
+     "Random seed is fixed at 42; Ridge is deterministic, so results are reproducible.",
+     "No causal claims are made; predictions are associational and exploit the strong within-role relation between listone price, previous-season production and next-season fantasy points."
+    ]
+   }
+  ]
+ },
  "comparison": {
   "forecast_scores": "forecast_scores.json",
   "forecast_detail": "forecast_detail.json",
@@ -51,6 +174,8 @@
   "observations": "observations.md",
   "plan": "plan.md",
   "task": "task.md",
+  "task_round1": "task_round1.md",
+  "plan_round1": "plan_round1.md",
   "rules": "rules.md"
  }
 }

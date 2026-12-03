@@ -30,6 +30,20 @@
   --color-yellow-card: oklch(86% 0.17 95);
   --color-red-card: oklch(55% 0.21 25);
   --color-ok: oklch(52% 0.15 150);
+  --color-verdict-ok: oklch(78% 0.15 150);
+  --color-verdict-miss: oklch(72% 0.17 25);
+  --color-label-up: oklch(45% 0.14 150);
+  --color-on-warm: oklch(20% 0.05 55);
+  --color-coin-hi: oklch(92% 0.12 92);
+  --color-coin-ring: oklch(70% 0.14 80 / 0.55);
+  --color-coin-ring-2: oklch(95% 0.08 95 / 0.6);
+  --color-board-line: oklch(40% 0.03 160);
+  --color-board-line-2: oklch(38% 0.03 160);
+  --color-shade: oklch(10% 0.02 160 / 0.8);
+  --color-shade-tip: oklch(10% 0.02 160 / 0.7);
+  --color-shade-deep: oklch(5% 0.02 160);
+  --color-shade-card: oklch(10% 0.01 160 / 0.8);
+  --color-title-shadow: oklch(20% 0.05 150 / 0.6);
   --color-miss: oklch(55% 0.2 25);
 
   /* roles (validated categorical set; the letter is always shown, so colour is never the only cue) */

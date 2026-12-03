@@ -1,0 +1,35 @@
+[
+ {
+  "season": "2023_24",
+  "run_id": "run_20261201T224601Z_DeepSeek-V4.1-Flash-Free_auction_2023_24",
+  "shared_players": 12,
+  "agent_only": 13,
+  "agent_only_points": 2325.11,
+  "agent_only_cost": 258.0,
+  "listone_only": 13,
+  "listone_only_points": 2507.32,
+  "listone_only_cost": 258.0
+ },
+ {
+  "season": "2024_25",
+  "run_id": "run_20261201T225344Z_DeepSeek-V4.1-Flash-Free_auction_2024_25",
+  "shared_players": 11,
+  "agent_only": 14,
+  "agent_only_points": 2666.93,
+  "agent_only_cost": 270.0,
+  "listone_only": 14,
+  "listone_only_points": 2486.68,
+  "listone_only_cost": 270.0
+ },
+ {
+  "season": "2025_26",
+  "run_id": "run_20261201T230251Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
+  "shared_players": 15,
+  "agent_only": 10,
+  "agent_only_points": 1798.43,
+  "agent_only_cost": 197.0,
+  "listone_only": 10,
+  "listone_only_points": 1449.98,
+  "listone_only_cost": 207.0
+ }
+]

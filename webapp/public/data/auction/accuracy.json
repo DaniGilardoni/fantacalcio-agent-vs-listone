@@ -1,0 +1,50 @@
+[
+ {
+  "season": "2023_24",
+  "strategy": "listone",
+  "run_id": null,
+  "players": 357,
+  "mae": 55.3944105307,
+  "corr": 0.4976373455
+ },
+ {
+  "season": "2023_24",
+  "strategy": "agent",
+  "run_id": "run_20261201T224601Z_DeepSeek-V4.1-Flash-Free_auction_2023_24",
+  "players": 357,
+  "mae": 54.9794117647,
+  "corr": 0.4779065763
+ },
+ {
+  "season": "2024_25",
+  "strategy": "listone",
+  "run_id": null,
+  "players": 349,
+  "mae": 57.777284399,
+  "corr": 0.4430677971
+ },
+ {
+  "season": "2024_25",
+  "strategy": "agent",
+  "run_id": "run_20261201T225344Z_DeepSeek-V4.1-Flash-Free_auction_2024_25",
+  "players": 349,
+  "mae": 55.4555587393,
+  "corr": 0.4710851302
+ },
+ {
+  "season": "2025_26",
+  "strategy": "listone",
+  "run_id": null,
+  "players": 362,
+  "mae": 57.0276199609,
+  "corr": 0.4372694642
+ },
+ {
+  "season": "2025_26",
+  "strategy": "agent",
+  "run_id": "run_20261201T230251Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
+  "players": 362,
+  "mae": 53.5456616022,
+  "corr": 0.4968797726
+ }
+]

@@ -35,7 +35,7 @@ export function SignsGrid({ forecasts, coefs }: { forecasts: Forecast[]; coefs: 
         <table className="signs__table">
           <thead>
             <tr>
-              <th scope="col">Last season's…</th>
+              <th scope="col">Last season’s…</th>
               {ROLES.map((r) => <th key={r} scope="col"><RoleBadge role={r} size="sm" /></th>)}
             </tr>
           </thead>

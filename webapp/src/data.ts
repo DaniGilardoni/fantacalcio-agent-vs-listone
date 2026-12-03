@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { ClaimCheck, ComparisonSummary, Findings, Forecast, ForecastItem, ForecastScore, Manifest, ReportData, Summary } from './types';
+import type { Auction, AuctionAccuracy, AuctionBet, AuctionByRole, AuctionResult, ClaimCheck, ComparisonSummary, Findings, Forecast, ForecastItem, ForecastScore, Manifest, ReportData, Summary } from './types';
 
 const BASE = `${import.meta.env.BASE_URL}data/`;
 
@@ -29,11 +29,24 @@ async function getText(path: string | null): Promise<string | null> {
   return r ? r.text() : null;
 }
 
+async function loadAuction(m: Manifest['auction']): Promise<Auction | null> {
+  if (!m) return null;
+  const [result, accuracy, bets, byRole] = await Promise.all([
+    getJSON<AuctionResult>(m.result),
+    getJSON<AuctionAccuracy[]>(m.accuracy),
+    getJSON<AuctionBet[]>(m.bets),
+    getJSON<AuctionByRole[]>(m.by_role),
+  ]);
+  if (!result) return null;
+  return { result, accuracy: accuracy ?? [], bets: bets ?? [], byRole: byRole ?? [], runs: m.runs ?? [] };
+}
+
 async function loadReport(): Promise<ReportData | null> {
   const manifest = await getJSON<Manifest>('manifest.json');
   if (!manifest) return null;
   const c = manifest.comparison;
-  const [real, summary, forecasts, agentFindings, scores, detail, compSummary, claims] = await Promise.all([
+  const [auction, real, summary, forecasts, agentFindings, scores, detail, compSummary, claims] = await Promise.all([
+    loadAuction(manifest.auction ?? null),
     getJSON<Findings>(manifest.analysis),
     getJSON<Summary>(manifest.summary),
     Promise.all(manifest.forecasts.map((r) => getJSON<Forecast>(r.file))),
@@ -52,6 +65,7 @@ async function loadReport(): Promise<ReportData | null> {
   });
   return {
     manifest,
+    auction,
     real,
     summary,
     forecasts: forecasts.filter((f): f is Forecast => !!f).sort((a, b) => b.season.localeCompare(a.season)),
@@ -86,7 +100,9 @@ export const fmt = (v: number | null | undefined, digits = 2) =>
 
 export const signed = (v: number, digits = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(digits)}`;
 
-export const seasonLabel = (s: string) => s.replace('_', '–');
+export const int = (v: number) => Math.round(v).toLocaleString('en-GB');
+
+export const seasonLabel = (s: string) => s.replace('_', '/');
 
 // ---------- Markdown reports ----------
 

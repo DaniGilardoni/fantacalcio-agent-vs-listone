@@ -29,7 +29,7 @@ export function CellsChart({ cells }: { cells: Cell[] }) {
               <text className="axis" x={x(t)} y={H - M.b + 22} textAnchor="middle">{t > 0 ? `+${t}` : t}</text>
             </g>
           ))}
-          <text className="axis axis--title" x={x(0)} y={H - 6} textAnchor="middle">fantasy points per season vs the price's prediction</text>
+          <text className="axis axis--title" x={x(0)} y={H - 6} textAnchor="middle">fantasy points per season vs the price’s prediction</text>
           {ordered.map((c, i) => {
             const cy = yOf(i);
             const label = `${ROLE_NAME[c.role]}, ${TIER_NAME[c.price_tier]}`;
@@ -56,7 +56,7 @@ export function CellsChart({ cells }: { cells: Cell[] }) {
                     <>
                       <strong>{label}</strong>
                       <span>{signed(c.mean_residual)} points (95% CI {signed(c.ci_low ?? NaN)} to {signed(c.ci_high ?? NaN)})</span>
-                      <span>q = {fmt(c.q_value, 2)} · {c.n} player-seasons</span>
+                      <span>q = {fmt(c.q_value, 2)}, {c.n} player-seasons</span>
                       {c.points_per_credit !== null && <span>{fmt(c.points_per_credit, 1)} points per credit</span>}
                     </>,
                     `${label}: ${signed(c.mean_residual)} points, q ${fmt(c.q_value, 2)}, ${c.n} player-seasons`,

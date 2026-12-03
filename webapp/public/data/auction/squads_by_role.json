@@ -1,0 +1,290 @@
+[
+ {
+  "season": "2023_24",
+  "strategy": "agent",
+  "role": "A",
+  "players": 6,
+  "cost": 163,
+  "real_points": 1181.77
+ },
+ {
+  "season": "2023_24",
+  "strategy": "agent",
+  "role": "C",
+  "players": 8,
+  "cost": 167,
+  "real_points": 1654.2
+ },
+ {
+  "season": "2023_24",
+  "strategy": "agent",
+  "role": "D",
+  "players": 8,
+  "cost": 126,
+  "real_points": 1422.67
+ },
+ {
+  "season": "2023_24",
+  "strategy": "agent",
+  "role": "P",
+  "players": 3,
+  "cost": 44,
+  "real_points": 465.57
+ },
+ {
+  "season": "2023_24",
+  "strategy": "hindsight",
+  "role": "A",
+  "players": 6,
+  "cost": 108,
+  "real_points": 1576.57
+ },
+ {
+  "season": "2023_24",
+  "strategy": "hindsight",
+  "role": "C",
+  "players": 8,
+  "cost": 126,
+  "real_points": 1996.69
+ },
+ {
+  "season": "2023_24",
+  "strategy": "hindsight",
+  "role": "D",
+  "players": 8,
+  "cost": 85,
+  "real_points": 1787.35
+ },
+ {
+  "season": "2023_24",
+  "strategy": "hindsight",
+  "role": "P",
+  "players": 3,
+  "cost": 33,
+  "real_points": 565.27
+ },
+ {
+  "season": "2023_24",
+  "strategy": "listone",
+  "role": "A",
+  "players": 6,
+  "cost": 183,
+  "real_points": 1372.21
+ },
+ {
+  "season": "2023_24",
+  "strategy": "listone",
+  "role": "C",
+  "players": 8,
+  "cost": 152,
+  "real_points": 1580.83
+ },
+ {
+  "season": "2023_24",
+  "strategy": "listone",
+  "role": "D",
+  "players": 8,
+  "cost": 132,
+  "real_points": 1441.13
+ },
+ {
+  "season": "2023_24",
+  "strategy": "listone",
+  "role": "P",
+  "players": 3,
+  "cost": 33,
+  "real_points": 512.25
+ },
+ {
+  "season": "2024_25",
+  "strategy": "agent",
+  "role": "A",
+  "players": 6,
+  "cost": 166,
+  "real_points": 834.67
+ },
+ {
+  "season": "2024_25",
+  "strategy": "agent",
+  "role": "C",
+  "players": 8,
+  "cost": 179,
+  "real_points": 1599.53
+ },
+ {
+  "season": "2024_25",
+  "strategy": "agent",
+  "role": "D",
+  "players": 8,
+  "cost": 118,
+  "real_points": 1250.33
+ },
+ {
+  "season": "2024_25",
+  "strategy": "agent",
+  "role": "P",
+  "players": 3,
+  "cost": 37,
+  "real_points": 558.57
+ },
+ {
+  "season": "2024_25",
+  "strategy": "hindsight",
+  "role": "A",
+  "players": 6,
+  "cost": 135,
+  "real_points": 1597.36
+ },
+ {
+  "season": "2024_25",
+  "strategy": "hindsight",
+  "role": "C",
+  "players": 8,
+  "cost": 144,
+  "real_points": 1964.34
+ },
+ {
+  "season": "2024_25",
+  "strategy": "hindsight",
+  "role": "D",
+  "players": 8,
+  "cost": 77,
+  "real_points": 1856.08
+ },
+ {
+  "season": "2024_25",
+  "strategy": "hindsight",
+  "role": "P",
+  "players": 3,
+  "cost": 38,
+  "real_points": 600.23
+ },
+ {
+  "season": "2024_25",
+  "strategy": "listone",
+  "role": "A",
+  "players": 6,
+  "cost": 158,
+  "real_points": 833.8
+ },
+ {
+  "season": "2024_25",
+  "strategy": "listone",
+  "role": "C",
+  "players": 8,
+  "cost": 164,
+  "real_points": 1354.96
+ },
+ {
+  "season": "2024_25",
+  "strategy": "listone",
+  "role": "D",
+  "players": 8,
+  "cost": 140,
+  "real_points": 1357.4
+ },
+ {
+  "season": "2024_25",
+  "strategy": "listone",
+  "role": "P",
+  "players": 3,
+  "cost": 38,
+  "real_points": 516.69
+ },
+ {
+  "season": "2025_26",
+  "strategy": "agent",
+  "role": "A",
+  "players": 6,
+  "cost": 155,
+  "real_points": 1139.26
+ },
+ {
+  "season": "2025_26",
+  "strategy": "agent",
+  "role": "C",
+  "players": 8,
+  "cost": 168,
+  "real_points": 1664.63
+ },
+ {
+  "season": "2025_26",
+  "strategy": "agent",
+  "role": "D",
+  "players": 8,
+  "cost": 120,
+  "real_points": 1321.1
+ },
+ {
+  "season": "2025_26",
+  "strategy": "agent",
+  "role": "P",
+  "players": 3,
+  "cost": 47,
+  "real_points": 567.54
+ },
+ {
+  "season": "2025_26",
+  "strategy": "hindsight",
+  "role": "A",
+  "players": 6,
+  "cost": 98,
+  "real_points": 1499.58
+ },
+ {
+  "season": "2025_26",
+  "strategy": "hindsight",
+  "role": "C",
+  "players": 8,
+  "cost": 134,
+  "real_points": 1904.39
+ },
+ {
+  "season": "2025_26",
+  "strategy": "hindsight",
+  "role": "D",
+  "players": 8,
+  "cost": 84,
+  "real_points": 1842.56
+ },
+ {
+  "season": "2025_26",
+  "strategy": "hindsight",
+  "role": "P",
+  "players": 3,
+  "cost": 39,
+  "real_points": 617.62
+ },
+ {
+  "season": "2025_26",
+  "strategy": "listone",
+  "role": "A",
+  "players": 6,
+  "cost": 148,
+  "real_points": 1097.26
+ },
+ {
+  "season": "2025_26",
+  "strategy": "listone",
+  "role": "C",
+  "players": 8,
+  "cost": 172,
+  "real_points": 1367.42
+ },
+ {
+  "season": "2025_26",
+  "strategy": "listone",
+  "role": "D",
+  "players": 8,
+  "cost": 133,
+  "real_points": 1306.1
+ },
+ {
+  "season": "2025_26",
+  "strategy": "listone",
+  "role": "P",
+  "players": 3,
+  "cost": 47,
+  "real_points": 573.3
+ }
+]

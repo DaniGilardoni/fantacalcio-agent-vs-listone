@@ -10,6 +10,12 @@ For each season S in config [auction] seasons:
      A player the agent did not value cannot be bought (counted and reported).
   3. Referee: the squad's real fantasy points in S (sum of fp_total of its 25 players).
   4. Luck baseline: random legal squads (config random_squads, seed from config).
+     The first collected run of a season is scored ("agent"); later runs are replications ("agent_rerun").
+  5. Verdict (common/plan.md, "What would answer the question"): agent wins if it beats the listone squad in
+     >= 2 of 3 seasons AND in total; listone wins in the reverse case; draw if the two criteria disagree, or if
+     the total gap is smaller than the typical difference between two random squads. "Typical difference" is
+     read as the mean absolute difference between the three-season totals of two random squads (all pairs of
+     the random draws, draw i of every season summed into one total); the per-season version is reported too.
 
 Outputs (results/auction/): squads.csv, summary.csv, accuracy.csv, bets.csv, random.csv, auction.json.
 Run from the project root:  uv run python analysis/40_auction.py [--runs-dir results/agent]
@@ -57,6 +63,13 @@ def random_squads(auc: pd.DataFrame, budget: float, squad: dict[str, int], n: in
     return np.array(pts)
 
 
+def mean_abs_pair_diff(x: np.ndarray) -> float:
+    """Mean |x_i - x_j| over all pairs i < j (exact, via the sorted-values formula)."""
+    x = np.sort(np.asarray(x, float))
+    n = len(x)
+    return float(2 * np.sum((2 * np.arange(1, n + 1) - n - 1) * x) / (n * (n - 1)))
+
+
 def agent_valuations(runs_dir: Path, season: str) -> list[tuple[str, str, pd.Series]]:
     out = []
     for meta_path in sorted(runs_dir.glob(f"run_*_auction_{season}/run_meta.json")):
@@ -87,18 +100,22 @@ def main() -> None:
 
     df = pd.read_csv(CLEAN_CSV).fillna({"openplay_rate_prev": 0, "pen_share_prev": 0, "gs_rate_prev": 0, "pen_saved_prev": 0})
     squads, summary, accuracy, bets, rand = [], [], [], [], []
+    rand_pts: dict[str, np.ndarray] = {}
     for s in seasons:
         hist, auc = df[df.season < s], df[df.season == s].reset_index(drop=True)
         print(f"\n=== {s}: history {len(hist)} rows ({hist.season.min()}–{hist.season.max()}), auction list {len(auc)} players")
 
         lis = fit(hist["fp_total"], design(hist, prior=False, season_fe=False)).predict(design(auc, prior=False, season_fe=False))
         vals = [("listone", "price only", None, pd.Series(lis.to_numpy(), index=auc.index))]
-        for run_id, model, sv in agent_valuations(Path(args.runs_dir), s):
+        # The first collected run of a season is the scored one; later runs are replications
+        # (plan change log 2026-12-02), reported but never part of the verdict.
+        for k, (run_id, model, sv) in enumerate(agent_valuations(Path(args.runs_dir), s)):
             v = auc["player_key"].map(sv)
-            vals.append(("agent", model, run_id, v))
+            vals.append(("agent" if k == 0 else "agent_rerun", model, run_id, v))
         vals.append(("hindsight", "real points", None, auc["fp_total"].astype(float)))
 
         r_pts = random_squads(auc, budget, squad, n_random, rng)
+        rand_pts[s] = r_pts
         rand.append({"season": s, "n": n_random, "mean": r_pts.mean(), "sd": r_pts.std(), "p5": np.percentile(r_pts, 5),
                      "p50": np.percentile(r_pts, 50), "p95": np.percentile(r_pts, 95), "max": r_pts.max()})
         hind_pts = None
@@ -127,7 +144,7 @@ def main() -> None:
             if row["season"] == s:
                 row["pct_of_hindsight"] = row["real_points"] / hind_pts * 100
         for strategy, _, run_id, _ in vals:
-            if strategy != "agent":
+            if strategy not in ("agent", "agent_rerun"):
                 continue
             only_a, only_l = picked[run_id] - picked["listone"], picked["listone"] - picked[run_id]
             pts = auc.set_index("player_key")["fp_total"]
@@ -155,8 +172,22 @@ def main() -> None:
                             "gap": float(a.real_points.mean() - l.real_points.iloc[0])})
         wins = sum(p["gap"] > 0 for p in per)
         total_gap = sum(p["gap"] for p in per)
-        verdict = {"seasons": per, "agent_wins": wins, "seasons_compared": len(per), "total_gap": total_gap}
-        print(f"\nAgent vs listone: wins {wins}/{len(per)} seasons, total gap {total_gap:+.0f} points")
+        typical_season = {s: mean_abs_pair_diff(rand_pts[s]) for s in seasons}
+        typical_total = mean_abs_pair_diff(sum(rand_pts[s] for s in seasons))
+        n = len(per)
+        if wins * 2 > n and total_gap > 0 and abs(total_gap) >= typical_total:
+            result = "agent wins"
+        elif wins * 2 < n and total_gap < 0 and abs(total_gap) >= typical_total:
+            result = "listone wins"
+        else:
+            result = "draw"
+        verdict = {"seasons": per, "agent_wins": wins, "seasons_compared": n, "total_gap": total_gap,
+                   "typical_random_diff_total": typical_total, "typical_random_diff_season": typical_season,
+                   "result": result}
+        print(f"\nAgent vs listone: wins {wins}/{n} seasons, total gap {total_gap:+.0f} points")
+        print(f"Typical difference between two random squads: {typical_total:.0f} points over three seasons; "
+              + ", ".join(f"{s} {v:.0f}" for s, v in typical_season.items()) + " per season")
+        print(f"Result under the plan's rule: {result.upper()}")
     (out / "auction.json").write_text(json.dumps({"verdict": verdict, "summary": summary, "random": rand}, indent=1, default=float) + "\n", encoding="utf-8")
     print(f"Saved to {out}")
 

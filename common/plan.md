@@ -1,7 +1,5 @@
 # Plan — the auction test
 
-> DRAFT 2026-12-01, written with Claude's help. Replaces the first question of this project (kept in `common/plan_round1.md`; its runs and reports become the appendix). **Disclosure:** written after the first study, so I already know that, on these data, last season adds little beyond the listone price and that games played last season is the one thing the price under-weights. This plan is fixed before any agent session of the auction test and before any auction-test team is built or scored.
-
 ## Product X for customer Y with features Z
 
 - **X — product:** an auction squad: 25 players bought with 500 credits.
@@ -51,7 +49,7 @@ For each test season **S ∈ {2023-24, 2024-25, 2025-26}**, as if it were August
 - **Listone wins:** the reverse.
 - **Draw:** mixed seasons, or a total gap smaller than the spread between two random squads' typical difference (judged against the luck baseline).
 
-## Expectation (stated before running, with the disclosure above)
+## Expectation (stated before running, knowing the result of the first study)
 
 From the first study: the listone price already contains most of last season; games played last season adds a little. So I expect the agent squad to be **close to the listone squad**: a small win at best, if the agent uses games played, a loss if it chases last season's fantamedia and goals (as its round-1 forecasts suggested it would).
 
@@ -73,5 +71,9 @@ From the first study: the listone price already contains most of last season; ga
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-03 | **Added paired checks after scoring** (`analysis/41_paired.py`), reported next to the verdict, never changing it: (A) a permutation test and bootstrap interval on the gap, using only the players one squad bought and the other did not, within season × role; (B) a paired test of the agent's and the price-only model's absolute errors on every auction-list player, pooled with a bootstrap clustered by player. Per-role squad gaps are exploratory (compared with 0.05 / 4). (C) a power calculation: the smallest true gap the design could detect; (D) the correlation of the agent's predictions with the price, recomputing the figures it reported; (E) predicted vs real totals over every auction-list player (calibration) | The draw rule's noise yardstick (two random squads) is wider than the noise between two squads that share 11–15 of 25 players; and the player-level measure had no test. Added after seeing the results, so it is a check, not part of the pre-registered test |
+| 2026-12-03 | **Replication run cancelled, never run.** My decision: the test is the agent against the real results, and the three scored runs answer it. The stability of the agent's squad within one season stays untested and is reported as a limitation | Scope: the replication was an extra check, not part of the design or the verdict |
+| 2026-12-02 | **Added one replication run, decided before it is run:** season 2025_26 again, in a fresh session, in **workflow mode** (every shell command approved by me), model GLM-5.3-Flash Free if available, otherwise DeepSeek V4.1 Flash Free. It is not scored in the verdict: the verdict stays the three original runs. It is reported beside them (its squad, its real points, its differences from the original 2025_26 run) | The brief asks for the main analysis run both step by step and by the agent alone, and for the same question re-run in a fresh session or with the other free model; the three original runs were all agent-alone, one per season |
+| 2026-12-02 | No design change. The draw rule above was missing from `analysis/40_auction.py`, which printed only seasons won and total gap; added after the three agent runs had been scored. Reading of "typical difference between two random squads": the mean absolute difference between the three-season totals of two random squads (713 points); per season 408–433. The total gap (+346) is below every reading, so the result is a **draw** under any of them | The first scoring printout (2 of 3 seasons, +346) looked like a win; the plan's own draw clause had not been applied |
 | 2026-12-01 | Pipeline tested with a fake agent (valuation = 4 × games played last season), outputs deleted. The test also computed the listone and hindsight squads' real points (listone squad 4,906 / 4,063 / 4,344 points; hindsight 5,926 / 6,018 / 5,864), so these baselines are known to me before the agent runs; the agent never sees them | Disclosure: the baseline cannot be tuned to the agent, but it is no longer unseen |
-| 2026-12-01 | Question replaced by the auction test; round-1 plan kept as `common/plan_round1.md` | My decision: a concrete, personal test with the real season as referee. Written after round 1 (disclosed above), before any auction-test run |
+| 2026-12-01 | Question replaced by the auction test; round-1 plan kept as `common/plan_round1.md` | My decision: a concrete, personal test with the real season as referee. Written after round 1 (see Expectation), before any auction-test run |

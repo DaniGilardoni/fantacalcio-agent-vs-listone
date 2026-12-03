@@ -1,6 +1,6 @@
 # Plan
 
-> DRAFT 2026-12-01, written with Claude's help, before looking at any player statistic, price or score. At this point only file names, sheet sizes and column headers had been printed (`common/scripts/00_download.py`). Changes after this point are dated and explained in the change log at the bottom.
+> Fixed 2026-12-01, written with Claude's help, before looking at any player statistic, price or score. At this point only file names, sheet sizes and column headers had been printed (`common/scripts/00_download.py`). Changes after this point are dated and explained in the change log at the bottom.
 
 ## Product X for customer Y with features Z
 

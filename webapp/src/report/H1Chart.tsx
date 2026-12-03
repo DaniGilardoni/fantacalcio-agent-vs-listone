@@ -18,8 +18,8 @@ export function H1Chart({ rows, main }: { rows: OosRow[]; main: string }) {
   return (
     <figure className="chart">
       <div className="legend" aria-hidden="true">
-        <span className="legend__item"><i className="dot dot--a" />A · price only</span>
-        <span className="legend__item"><i className="dot dot--b" />B · price + last season</span>
+        <span className="legend__item"><i className="dot dot--a" />A: price only</span>
+        <span className="legend__item"><i className="dot dot--b" />B: price + last season</span>
       </div>
       <div className="chart__scroll" role="region" aria-label="Chart, scrolls sideways on small screens" tabIndex={0}>
       <div className="chart__box">

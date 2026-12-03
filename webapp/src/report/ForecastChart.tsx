@@ -27,7 +27,7 @@ export function ForecastChart({ forecasts, real }: { forecasts: Forecast[]; real
     <figure className="chart">
       <div className="legend" aria-hidden="true">
         <span className="legend__item"><i className="dot dot--a" />Real result</span>
-        <span className="legend__item"><i className="dot dot--fc" />Agent's forecast, before seeing data</span>
+        <span className="legend__item"><i className="dot dot--fc" />Agent’s forecast, before seeing data</span>
       </div>
       <div className="chart__scroll" role="region" aria-label="Chart, scrolls sideways on small screens" tabIndex={0}>
       <div className="chart__box">
@@ -57,8 +57,8 @@ export function ForecastChart({ forecasts, real }: { forecasts: Forecast[]; real
                   (x(Math.max(r.fc, r.re)) / W) * 100,
                   (y(r.i) / H) * 100,
                   <>
-                    <strong>{seasonLabel(r.season)} · {r.name}</strong>
-                    <span>Forecast {fmt(r.fc, 2)} · real {fmt(r.re, 3)}</span>
+                    <strong>{seasonLabel(r.season)}: {r.name}</strong>
+                    <span>Forecast {fmt(r.fc, 2)}, real {fmt(r.re, 3)}</span>
                     <span>{r.fc > r.re ? `${fmt(r.fc / Math.max(r.re, 1e-9), 1)}× too high` : 'at or below the real value'}</span>
                   </>,
                   `${seasonLabel(r.season)} ${r.name}: forecast ${fmt(r.fc, 2)}, real ${fmt(r.re, 3)}`,
