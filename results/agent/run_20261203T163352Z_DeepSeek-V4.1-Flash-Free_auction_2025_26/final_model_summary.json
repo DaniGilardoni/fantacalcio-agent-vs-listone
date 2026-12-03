@@ -1,0 +1,55 @@
+{
+  "run_id": "fanta-2025_26-huber-f5-a1e-3-e1.2",
+  "model_name": "DeepSeek V4.1 Flash Free",
+  "n_history_rows": 1802,
+  "n_auction_rows": 362,
+  "n_predictions": 362,
+  "features": [
+    "qt_i",
+    "log_qt_i",
+    "pv_prev",
+    "fm_prev",
+    "gf_prev",
+    "pen_goals_prev",
+    "pen_taken_prev",
+    "ass_prev",
+    "gs_prev",
+    "pen_saved_prev",
+    "openplay_rate_prev",
+    "pen_share_prev",
+    "gs_rate_prev",
+    "prev_fp",
+    "prev_fp_sqrt"
+  ],
+  "categorical": [
+    "role",
+    "price_tier"
+  ],
+  "huber_alpha": 0.001,
+  "huber_epsilon": 1.2,
+  "clip": [
+    0.0,
+    330.0
+  ],
+  "cv_selected_config": "C_F5_a1e-3_e1.2",
+  "cv_loso_metrics": {
+    "mae": 51.597438519388376,
+    "rmse": 65.30222021361628,
+    "r2": 0.2689579312291319,
+    "spearman": 0.5342014473470498,
+    "actual_total": 4886.928,
+    "regret": 1124.29
+  },
+  "prediction_summary": {
+    "min": 0.0,
+    "max": 245.46207056597405,
+    "mean": 126.80213746483827,
+    "median": 127.95763935482009,
+    "by_role_mean": {
+      "A": 119.68,
+      "C": 137.89,
+      "D": 123.84,
+      "P": 106.0
+    }
+  }
+}

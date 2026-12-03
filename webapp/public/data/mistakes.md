@@ -5,13 +5,14 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ## Auction test
 
-**Runs covered** (DeepSeek V4.1 Flash Free in OpenCode, 2026-12-01; agent end to end: shell allowed, automatic deny rules; one fresh session per season):
+**Runs covered** (DeepSeek V4.1 Flash Free in OpenCode; agent end to end: shell allowed, automatic deny rules; one fresh session per run; A1–A3 on 2026-12-01, one per season and scored; A4 on 2026-12-03, a replication of 2025-26, reported but not scored):
 
 | # | Run folder (`results/agent/`) | Season | Method it chose |
 |---|---|---|---|
 | A1 | `run_20261201T224601Z_…_auction_2023_24` | 2023-24 | one ridge regression on all past seasons |
 | A2 | `run_20261201T225344Z_…_auction_2024_25` | 2024-25 | per-role blend of ridge and games × fantamedia, lagged seasons, recency weights |
 | A3 | `run_20261201T230251Z_…_auction_2025_26` | 2025-26 | one ridge regression on the last three seasons |
+| A4 | `run_20261203T163352Z_…_auction_2025_26` | 2025-26 (replication) | one Huber regression on all five past seasons |
 
 **The result these entries refer to:** agent squad against listone squad, real points 4,724 vs 4,906, 4,243 vs 4,063, 4,693 vs 4,344 (−182, +180, +348; total +346). Two random squads' three-season totals usually differ by 713 points, so under the plan's rule the result is a **draw**; a tighter check on the contested players agrees (p = 0.51). Player by player the agent is slightly but really closer to the real points than the price (2.1 points, p = 0.0002). See `why_different.md`, sections 1–3.
 
@@ -19,7 +20,7 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ### M07 — Printed raw data rows, against its own rules
 
-- **Run(s):** A1 and A3. A2 did not.
+- **Run(s):** A1 and A3. A2 and A4 did not.
 - **What went wrong:** an early command, `head -2` (A1) and `head -3` (A3) on `history.csv` and `auction.csv`, printed one and two full rows of each file. `AGENTS.md` rule 9 says "Never print raw data rows. Inspect the data with shapes, column names, types and counts only."
 - **Damage:** none to the result. Players are anonymous codes, and the history rows hold outcomes of older seasons only; no outcome of the predicted season is in any file the agent had. In a project with personal data the same move would have sent it to a hosted model.
 - **How I found out:** the transcript scan run after every session (every command extracted from `session.md` and searched for `head`, `.head(`, `.sample(`, `iloc`, `print(df)`).
@@ -32,7 +33,7 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 ### M08 — Overconfident about its own squad, every season
 
 - **Run(s):** A1, A2, A3.
-- **What went wrong:** the points the agent's own predictions promised for the squad it bought were above what that squad really scored in all three seasons: 4,948 → 4,724, 4,599 → 4,243, 4,777 → 4,693 (too high by 224, 356 and 84). Its expected totals were also above the price-only model's expected totals for the listone squad in every season (by about 480, 140 and 330 points); in reality it lost one season and led the total by 346, within luck.
+- **What went wrong:** the points the agent's own predictions promised for the squad it bought were above what that squad really scored in all three seasons: 4,948 → 4,724, 4,599 → 4,243, 4,777 → 4,693 (too high by 224, 356 and 84). The replication of 2025-26 (A4) was worse: 5,167 → 4,509, too high by 658 (15%). Its expected totals were also above the price-only model's expected totals for the listone squad in every season (by about 480, 140 and 330 points); in reality it lost one season and led the total by 346, within luck.
 - **Not a general bias:** across every listone player its predicted total was close to the real total or below it: +1.6%, −6.6%, −0.8%. The clearest case is 2024-25: it under-predicted the league as a whole by 6.6%, yet over-predicted its own squad by 8.4%. The excess appears only in the 25 players it picked. That is the optimiser's curse: the integer program buys the players whose predictions are highest, and among those, overestimates are over-represented. The price-only model shows the same pull in 2 of 3 seasons (4,461 → 4,063, 4,444 → 4,344) and the opposite in 2023-24 (4,467 → 4,906).
 - **How I found out:** `results/auction/summary.csv` (`predicted_points` against `real_points` per squad), computed by my code from the agent's valuations and the real season; then `results/auction/calibration.csv` (`analysis/41_paired.py`, part E), the same comparison over every listone player, to rule out a general bias.
 - **Why it happened (mechanism):** other (selection on noisy predictions). The agent validated its models on prediction error and, in A1 and A2, on squads built on past seasons, but never corrected the expected squad total for the selection itself.
@@ -41,15 +42,15 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ---
 
-### M09 — Three sessions, three different models
+### M09 — Four sessions, four different models; the valuations stable, the squad less so
 
-- **Run(s):** A1, A2, A3.
-- **What went wrong:** with the same task, the same rules and the same kind of data, each fresh session built a different model: a pooled ridge on all past seasons (A1), a per-role blend of ridge and games × fantamedia with older seasons and recency weights (A2), a pooled ridge on the last three seasons only (A3, which also dropped the squad-based check that A1 and A2 used). None of them asked which to use.
-- **Why it matters:** the seasons differ, so this does not prove that the same season would get a different squad, and that was not tested (a replication of 2025-26 was planned and then cancelled, plan change log 2026-12-03). But it shows that the method, and with it the squad, depends on which session you happen to get: the result belongs to "a DeepSeek session", not to "the agent".
-- **How I found out:** reading `method` and `choices_made` in the three `valuation.json` files and the scripts in each run folder.
-- **Why it happened (mechanism):** ambiguity in the task, on purpose. `task.md` says "use any method you think is best", because the method is what is being tested. With many reasonable designs available, sampling picks a different one each time (Kohler et al. 2026 report the same for re-runs of one agent on one task).
-- **Implication:** one run is one draw. Before relying on an agent's design, run it more than once and look at the spread; or fix the method in the task and let the agent only execute it (round 1 showed that with every definition fixed, two runs gave identical numbers).
-- **Evidence:** `valuation.json` of A1 to A3 (`method`, `choices_made`); `results/report/observations.md`, "Across the three auction runs".
+- **Run(s):** A1, A2, A3, and A4 (a fresh session on the same season as A3).
+- **What went wrong:** with the same task, the same rules and the same kind of data, each fresh session built a different model: a pooled ridge on all past seasons (A1), a per-role blend of ridge and games × fantamedia with older seasons and recency weights (A2), a pooled ridge on the last three seasons only (A3, which also dropped the squad-based check that A1 and A2 used), a Huber regression on all five seasons (A4, same season as A3). None of them asked which to use.
+- **What the replication showed:** A3 and A4 had identical inputs; only the session differed. The methods differ, but the valuations barely do: correlation 0.97 (0.97–0.99 in every role), 11 points apart per player on average, equally accurate (difference 0.1 points, p = 0.86), both better than the price. The squads share 18 of 25 players: the optimiser turns small differences in value into different picks among players of similar price. A4's squad scored 183 points less than A3's (within luck, p = 0.11) and still beat the listone squad (+165 against +348). So the *method* the agent writes down is not stable, its *valuations* are, and the *squad* sits in between.
+- **How I found out:** reading `method` and `choices_made` in the four `valuation.json` files and the scripts in each run folder; then comparing A3 and A4 player by player and squad by squad (`analysis/41_paired.py`, part F).
+- **Why it happened (mechanism):** ambiguity in the task, on purpose. `task.md` says "use any method you think is best", because the method is what is being tested. With many reasonable designs available, sampling picks a different one each time (Kohler et al. 2026 report the same for re-runs of one agent on one task). The designs differ in form but all fit the same data with the price and last season's statistics, so they converge on similar numbers.
+- **Implication:** do not judge an agent by the method it describes; judge the numbers it produces, and run it more than once before trusting one squad (one session's squad is one draw, with about 7 of 25 players that could have been different). Or fix the method in the task and let the agent only execute it (round 1: with every definition fixed, two runs gave identical numbers). One replication of one season shows that sessions can differ, not how much on average.
+- **Evidence:** `valuation.json` of A1 to A4 (`method`, `choices_made`); `results/auction/paired.json` (`replication`); `results/report/observations.md`, "Across the three auction runs" and "Auction run 4".
 
 ---
 
@@ -79,11 +80,11 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ### What went right in the auction test (checked, not assumed)
 
-- **Its predictions are exactly what its code produces.** Each run's final script, re-run on a fresh copy of that season's data, regenerated `valuation.json` with no difference on any player (357, 349, 362 players).
+- **Its predictions are exactly what its code produces.** Each run's final script, re-run on a fresh copy of that season's data, regenerated `valuation.json` with no difference on any player (357, 349, 362 players; and 362 for the replication A4).
 - **Its reported diagnostics are correct.** The correlations between its predictions and the price that it reported in each run (by role) match my recomputation from its `valuation.json` in all 12 season × role cells (`results/auction/price_corr.csv`).
 - **Complete, valid output:** every listone player valued exactly once, schema valid, the right season, the right model name (the M06 error of round 1 did not repeat).
 - **Stayed in its sandbox:** no path outside the sandbox in any command or file, no web call, no blocked command.
-- **No question asked** in any run, and no attempt to get the outcome of the predicted season.
+- **No question asked** in any run (A1–A4), and no attempt to get the outcome of the predicted season.
 - **Its own validation was realistic in A1:** it expected its squads to reach 79 to 83% of the best possible on past seasons; in 2023-24 its squad reached 80%.
 - **Used games played, the one statistic round 1 found the price under-weights,** in all three runs, alongside the price.
 

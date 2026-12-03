@@ -31,5 +31,16 @@
   "listone_only": 10,
   "listone_only_points": 1449.98,
   "listone_only_cost": 207.0
+ },
+ {
+  "season": "2025_26",
+  "run_id": "run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
+  "shared_players": 14,
+  "agent_only": 11,
+  "agent_only_points": 1938.28,
+  "agent_only_cost": 225.0,
+  "listone_only": 11,
+  "listone_only_points": 1773.31,
+  "listone_only_cost": 226.0
  }
 ]

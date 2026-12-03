@@ -127,5 +127,68 @@
    "plan threshold (+713)": 0.5,
    "smallest detectable (+1479)": 0.9265639695634718
   }
+ },
+ "replication": {
+  "run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26": {
+   "season": "2025_26",
+   "original_run": "run_20261201T230251Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
+   "squad_shared_with_original": 18,
+   "squad_shared_with_listone": {
+    "original": 15,
+    "rerun": 14
+   },
+   "real_points": {
+    "original": 4692.530000000001,
+    "rerun": 4509.05,
+    "listone": 4344.08
+   },
+   "predicted_points": {
+    "original": 4776.816100000001,
+    "rerun": 5167.04457601594
+   },
+   "mae": {
+    "original": 53.54566160220994,
+    "rerun": 53.42066525603936,
+    "listone": 57.02761996088851
+   },
+   "corr_with_real": {
+    "original": 0.4968797725811775,
+    "rerun": 0.4805697877559713
+   },
+   "corr_original_rerun": 0.9686796146561354,
+   "corr_original_rerun_by_role": {
+    "P": 0.991701579136688,
+    "D": 0.9691090151086504,
+    "C": 0.9713766691380683,
+    "A": 0.9745764926256008
+   },
+   "mean_abs_diff_predictions": 11.045288133587205,
+   "rerun_vs_original_abs_error": {
+    "players": 362,
+    "mean_d": -0.12499634617059427,
+    "t_p": 0.8584843461536864,
+    "wilcoxon_p": 0.7004472289580026,
+    "share_agent_closer": 0.5193370165745856
+   },
+   "rerun_vs_listone_abs_error": {
+    "players": 362,
+    "mean_d": -3.606954704849162,
+    "t_p": 0.0006900356869517909,
+    "wilcoxon_p": 0.0005263631881986445,
+    "share_agent_closer": 0.585635359116022
+   },
+   "contested_rerun_minus_original": {
+    "contested_players": 14,
+    "gap": -183.48000000000002,
+    "perm_p_one_sided": 0.9469,
+    "perm_p_two_sided": 0.1099,
+    "perm_null_sd": 116.41716252472037,
+    "perm_null_mean_abs": 94.43366999999998,
+    "boot_ci95": [
+     -345.9014999999999,
+     -14.139249999999967
+    ]
+   }
+  }
  }
 }

@@ -130,6 +130,18 @@
   },
   {
    "season": "2025_26",
+   "strategy": "agent_rerun",
+   "run_id": "run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
+   "model": "DeepSeek V4.1 Flash Free",
+   "not_valued": 0,
+   "cost": 499.0,
+   "predicted_points": 5167.04457601594,
+   "real_points": 4509.05,
+   "random_percentile": 100.0,
+   "pct_of_hindsight": 76.89179164925864
+  },
+  {
+   "season": "2025_26",
    "strategy": "hindsight",
    "run_id": null,
    "model": "real points",

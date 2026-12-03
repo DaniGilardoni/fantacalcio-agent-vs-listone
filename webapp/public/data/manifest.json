@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T16:13:24+00:00",
+ "generated_at": "2026-12-03T16:36:17+00:00",
  "analysis": "analysis.json",
  "summary": "summary.json",
  "forecasts": [
@@ -51,6 +51,13 @@
   },
   {
    "run_id": "run_20261201T230251Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
+   "model": "DeepSeek V4.1 Flash Free",
+   "mode": null,
+   "schema_valid": true,
+   "file": null
+  },
+  {
+   "run_id": "run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
    "model": "DeepSeek V4.1 Flash Free",
    "mode": null,
    "schema_valid": true,
@@ -155,6 +162,38 @@
      "Predictions are produced for all 362 auction rows, one per player_key; final negative values are clipped to 0.",
      "Random seed is fixed at 42; Ridge is deterministic, so results are reproducible.",
      "No causal claims are made; predictions are associational and exploit the strong within-role relation between listone price, previous-season production and next-season fantasy points."
+    ]
+   },
+   {
+    "run_id": "run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
+    "model": "DeepSeek V4.1 Flash Free",
+    "season": "2025_26",
+    "schema_valid": true,
+    "coverage": {
+     "auction_players": 362,
+     "predicted": 362,
+     "missing": 0,
+     "unknown": 0,
+     "duplicates": 0
+    },
+    "method": "I predict each player's 2025_26 season fantasy points (fp_total) directly, using only information known before the season. The final estimator is a Huber-loss linear regression trained on all five past seasons (2020_21 to 2024_25; 1,802 player-season rows). The inputs are the 2025_26 initial price and price tier, role, and the player's previous-season (2024_25) games with a vote, fantamedia, goals, penalty goals/taken, assists, goals conceded, penalties saved, open-play involvement rate, penalty share, goals-conceded rate, plus previous-season fantasy points (fm_prev x pv_prev) and its square root. Role and price tier are one-hot encoded; numeric inputs are median-imputed and standardized. I selected the estimator, features and regularization by leave-one-season-out cross-validation on the history, comparing carry-forward, Ridge, ElasticNet, Huber, random-forest, ExtraTrees, gradient-boosting, two-part (games x fantamedia), spline, quantile, Tweedie and log-target models; the chosen Huber model had the best out-of-sample mean absolute error (see workspace/final_model_summary.json and workspace/final_shortlist_cv.csv). Predictions are clipped to [0, 330], the range of the observed historical season totals, and are provided for all 362 auction players once each.",
+    "choices_made": [
+     "Predicted the season total fp_total directly (not fantamedia, not games played); the squad is left to the manager's code as instructed.",
+     "Used all 1,802 history rows from seasons 2020_21 to 2024_25 for training; no rows were filtered, merged or dropped (the data provider already applied the listone and pv_prev >= 5 selection).",
+     "Used only pre-season information available in auction.csv as inputs; excluded left_serie_a, pv, fm and fp_total because they are outcomes of the season being predicted.",
+     "Engineered previous-season fantasy points as fm_prev * pv_prev and added its square root; the final model uses raw previous-season statistics rather than per-game derived rates.",
+     "Treated missing pen_saved_prev and gs_rate_prev as zero for outfield players, and missing openplay_rate_prev and pen_share_prev as zero for goalkeepers, because these fields are role-specific.",
+     "Median-imputed any remaining numeric missing values and standardized all numeric features before fitting.",
+     "One-hot encoded role and price_tier; kept log_qt_i and prev_fp as continuous features.",
+     "Compared carry-forward, Ridge, ElasticNet, Huber, random forest, ExtraTrees, gradient boosting, histogram gradient boosting, two-part pv x fm Ridge, spline Ridge/Huber, quantile median, Tweedie, log-target Ridge and absolute-loss tree models under leave-one-season-out cross-validation.",
+     "Selected a Huber regression with alpha=1e-3 and epsilon=1.2 on the feature set without per-game derived rates; it had the best or near-best out-of-sample MAE and a competitive within-season Spearman rank correlation (workspace/final_shortlist_cv.csv).",
+     "Refit the selected model on all five history seasons after model selection, then predicted the 2025_26 auction rows.",
+     "Clipped predictions to [0, 330], the historical range of season fantasy points, to avoid implausible extrapolations.",
+     "Tested multi-season career aggregates (prior-season means/maxima of fm, pv and fp) but did not select them because they did not improve expanding-window cross-validation.",
+     "Fixed random seeds at 42 for all stochastic estimators; Huber regression is deterministic.",
+     "Made no use of the web, external data, player names, clubs, or any 2025_26 outcome.",
+     "Predicted every one of the 362 auction rows once, keyed by player_key, and sorted the output by player_key.",
+     "Did not modify anything in data/; all scripts and tables were written to workspace/."
     ]
    }
   ]

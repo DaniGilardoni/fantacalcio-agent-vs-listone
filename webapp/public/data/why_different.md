@@ -4,7 +4,7 @@ The auction test (`common/plan.md`): for each of three seasons the agent valued 
 1. **Squads built and scored without the agent** (`analysis/40_auction.py`): one integer program builds every squad (500 credits, 3/8/8/6, listone prices); the score is the squad's real fantasy points. The same code builds the listone squad (price-only model fitted on past seasons), the hindsight squad (the best possible) and 1,000 random legal squads.
 2. **The agent's predictions recomputed from its own code** (each run's final script re-run on a fresh copy of its data: identical on every player).
 3. **The plan's rule applied as written,** including its draw clause (`mistakes.md`, R01).
-4. **Checks added after scoring** (`analysis/41_paired.py`, plan change log 2026-12-03): sections 2, 3 (the test), 5 (the test), 6 (all-player totals) and 7. They test the verdict; they never change it.
+4. **Checks added after scoring** (`analysis/41_paired.py`, plan change log 2026-12-03): sections 2, 3 (the test), 5 (the test), 6 (all-player totals), 7 and the replication in 8. They test the verdict; they never change it.
 
 Sections 1–9 cover the auction test; round 1's comparison (D01 to D06) is kept below as the appendix.
 
@@ -212,19 +212,56 @@ upper bounds.)
 
 Source: `results/auction/paired.json` (`power`, `squad_total`, `squad_per_season`).
 
-## 8. What was not tested
+## 8. The same season run twice, and what was not tested
 
-- **The same season run twice.** Each season was valued by one session. A replication of 2025-26
-  in a fresh session, step by step, was planned and then cancelled (plan change log, 2026-12-03).
-  So I cannot say whether a second session would have bought the same squad. Given that the three
-  sessions chose three different methods (section 4, `mistakes.md` M09), each squad should be read
-  as one draw from "a DeepSeek session", not as the agent's fixed answer.
-- **What round 1 shows instead.** The brief's re-run requirement was met in round 1 (appendix):
-  - two analysis sessions, one step by step and one by the agent alone, gave **identical numbers**
-    on every coefficient, R² and residual, because every definition was fixed in the task;
-  - two forecast sessions agreed on 15 of 16 coefficient signs.
-  The contrast is the lesson: with the method fixed, re-runs agree; with "use any method" (the
-  auction task), each session designs its own.
+*The replication was decided after the verdict and the checks above were known (plan change log,
+2026-12-03). It is reported, never scored: the verdict stays on the first run of each season.*
+
+**2025-26 again, in a fresh session,** with the same task, rules, data, model and mode (agent on
+its own) as the original 2025-26 run, so the session is the only difference:
+
+| | Original run | Rerun | Listone |
+|---|---|---|---|
+| Method it chose | ridge, last 3 seasons | Huber regression, all 5 seasons | price only |
+| Players shared with the original squad | 25 | **18** | 15 |
+| Real points | 4,693 | 4,509 | 4,344 |
+| Gap against the listone | +348 | +165 | |
+| Its own predicted points for its squad | 4,777 | 5,167 | 4,444 |
+| Mean absolute error per player | 53.5 | 53.4 | 57.0 |
+
+- **Different method, almost the same valuations.** It built a different model, but its predictions
+  correlate 0.97 with the original run's (0.97–0.99 in every role) and differ by 11 points per
+  player on average. Per player it is exactly as accurate as the original (difference 0.1 points,
+  p = 0.86), and it again beats the price (3.6 points closer, p = 0.0007).
+- **Small differences in valuation, a different squad.** The optimiser turns those 11 points into
+  7 different players out of 25, because it only needs a small change in value to swap two players
+  of similar price. The rerun's squad scored 183 points less; with the section 2 check on those
+  14 contested players that is not more than luck (p = 0.11).
+- **The season's answer holds.** The rerun's squad also beat the listone squad (+165, against
+  +348). With it in place of the original run, the three-season total would have been +163, still a
+  draw.
+- **The overconfidence is worse.** It promised 5,167 points and its squad scored 4,509: too high by
+  658 (15%), against 84 for the original run (section 6).
+- **Its code reproduces its predictions exactly** (re-run on a fresh copy of the data, 362 players).
+
+**What this means:** the agent's *valuations* are stable across sessions even when the method it
+writes down is not (`mistakes.md`, M09). The *squad* is less stable, because picking the best squad
+amplifies small differences near the margin. One session's squad is one draw; its valuations are
+close to the agent's typical answer.
+
+Source: `results/auction/paired.json` (`replication`), `summary.csv` (`agent_rerun`),
+`results/report/observations.md` (auction run 4).
+
+**What was not tested:**
+
+- **Step by step against agent alone, in the auction test.** All four auction runs were by the agent
+  on its own. The brief's comparison was met in round 1 (appendix): two analysis sessions, one step
+  by step and one by the agent alone, gave **identical numbers** on every coefficient, R² and
+  residual, because every definition was fixed in the task; two forecast sessions agreed on 15 of
+  16 coefficient signs. The contrast is the lesson: with the method fixed, re-runs give the same
+  numbers; with "use any method", they give a different model but close valuations.
+- **Only one season replicated, once.** Two runs of one season show that sessions can differ; they do
+  not measure how much they differ on average.
 - **The other free model.** GLM-5.3-Flash Free was not available in OpenCode when I ran the
   sessions; all runs use DeepSeek V4.1 Flash Free. The result is about one model.
 - **Players new to Serie A** are not on the auction list (no previous season), although a real
@@ -247,8 +284,10 @@ about 11% (section 7).
   its files were complete and valid, and it stayed in its sandbox.
 - **Its own judgement of its picks cannot.** It overrated its squad every season (section 6);
   judge it only against an outside referee.
-- **One run is one draw.** Run it more than once, or fix the method in the task, before trusting
-  a design (section 8).
+- **Its valuations are stable, its squad and method less so.** A fresh session on the same season
+  wrote a different model but gave valuations correlated 0.97 with the first, equally accurate; the
+  squad it implied shared 18 of 25 players (section 8). Run it more than once before trusting one
+  squad.
 - **Size the test before running it.** Three seasons could not settle the squad-level question;
   the useful evidence came from the player-level comparison I added afterwards (section 7).
 

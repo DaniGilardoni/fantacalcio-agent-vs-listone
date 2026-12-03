@@ -1,0 +1,1474 @@
+{
+  "run_id": "fanta-2025_26-huber-f5-a1e-3-e1.2",
+  "model": "DeepSeek V4.1 Flash Free",
+  "season": "2025_26",
+  "predictions": [
+    {
+      "player_key": "P0002",
+      "predicted_fp": 181.43942561783058
+    },
+    {
+      "player_key": "P0006",
+      "predicted_fp": 93.34069432535429
+    },
+    {
+      "player_key": "P0010",
+      "predicted_fp": 152.12009553630367
+    },
+    {
+      "player_key": "P0011",
+      "predicted_fp": 65.68397101697175
+    },
+    {
+      "player_key": "P0013",
+      "predicted_fp": 93.86849065100657
+    },
+    {
+      "player_key": "P0014",
+      "predicted_fp": 197.7880863429132
+    },
+    {
+      "player_key": "P0016",
+      "predicted_fp": 183.70641389087893
+    },
+    {
+      "player_key": "P0017",
+      "predicted_fp": 115.93104071447667
+    },
+    {
+      "player_key": "P0018",
+      "predicted_fp": 140.16160144554948
+    },
+    {
+      "player_key": "P0019",
+      "predicted_fp": 136.22563772565476
+    },
+    {
+      "player_key": "P0020",
+      "predicted_fp": 57.484144636724835
+    },
+    {
+      "player_key": "P0023",
+      "predicted_fp": 123.19956232313815
+    },
+    {
+      "player_key": "P0024",
+      "predicted_fp": 158.25398984019697
+    },
+    {
+      "player_key": "P0030",
+      "predicted_fp": 109.43362533572798
+    },
+    {
+      "player_key": "P0035",
+      "predicted_fp": 97.81013759193536
+    },
+    {
+      "player_key": "P0037",
+      "predicted_fp": 129.18417742252927
+    },
+    {
+      "player_key": "P0038",
+      "predicted_fp": 152.14864700796844
+    },
+    {
+      "player_key": "P0040",
+      "predicted_fp": 143.50762902706762
+    },
+    {
+      "player_key": "P0042",
+      "predicted_fp": 79.07944258613304
+    },
+    {
+      "player_key": "P0047",
+      "predicted_fp": 169.33968975639357
+    },
+    {
+      "player_key": "P0050",
+      "predicted_fp": 144.91844499019393
+    },
+    {
+      "player_key": "P0051",
+      "predicted_fp": 186.80460977540335
+    },
+    {
+      "player_key": "P0053",
+      "predicted_fp": 91.59666126557502
+    },
+    {
+      "player_key": "P0055",
+      "predicted_fp": 158.45816365904454
+    },
+    {
+      "player_key": "P0058",
+      "predicted_fp": 128.32439491173562
+    },
+    {
+      "player_key": "P0059",
+      "predicted_fp": 143.52739747095782
+    },
+    {
+      "player_key": "P0063",
+      "predicted_fp": 128.04363885883265
+    },
+    {
+      "player_key": "P0064",
+      "predicted_fp": 184.19134415199989
+    },
+    {
+      "player_key": "P0068",
+      "predicted_fp": 118.14940416961349
+    },
+    {
+      "player_key": "P0069",
+      "predicted_fp": 82.1988914960782
+    },
+    {
+      "player_key": "P0071",
+      "predicted_fp": 185.32971538455803
+    },
+    {
+      "player_key": "P0073",
+      "predicted_fp": 186.30148517954444
+    },
+    {
+      "player_key": "P0076",
+      "predicted_fp": 131.5969913148292
+    },
+    {
+      "player_key": "P0077",
+      "predicted_fp": 142.81066257635888
+    },
+    {
+      "player_key": "P0084",
+      "predicted_fp": 43.47052730110627
+    },
+    {
+      "player_key": "P0085",
+      "predicted_fp": 138.59487005685133
+    },
+    {
+      "player_key": "P0088",
+      "predicted_fp": 173.30998925688095
+    },
+    {
+      "player_key": "P0091",
+      "predicted_fp": 126.22797251160038
+    },
+    {
+      "player_key": "P0097",
+      "predicted_fp": 101.29223428911439
+    },
+    {
+      "player_key": "P0102",
+      "predicted_fp": 179.31772109586532
+    },
+    {
+      "player_key": "P0103",
+      "predicted_fp": 100.61300420698234
+    },
+    {
+      "player_key": "P0104",
+      "predicted_fp": 81.47599398365654
+    },
+    {
+      "player_key": "P0107",
+      "predicted_fp": 167.65649904227786
+    },
+    {
+      "player_key": "P0113",
+      "predicted_fp": 125.15920363879697
+    },
+    {
+      "player_key": "P0114",
+      "predicted_fp": 140.87654398213897
+    },
+    {
+      "player_key": "P0115",
+      "predicted_fp": 115.52681936639914
+    },
+    {
+      "player_key": "P0118",
+      "predicted_fp": 108.77167190228033
+    },
+    {
+      "player_key": "P0119",
+      "predicted_fp": 197.9263431882216
+    },
+    {
+      "player_key": "P0123",
+      "predicted_fp": 136.0083660349519
+    },
+    {
+      "player_key": "P0126",
+      "predicted_fp": 184.57810573849096
+    },
+    {
+      "player_key": "P0129",
+      "predicted_fp": 210.4414138195497
+    },
+    {
+      "player_key": "P0130",
+      "predicted_fp": 93.08545075781078
+    },
+    {
+      "player_key": "P0133",
+      "predicted_fp": 123.25408783966253
+    },
+    {
+      "player_key": "P0138",
+      "predicted_fp": 78.28658148739844
+    },
+    {
+      "player_key": "P0139",
+      "predicted_fp": 117.28942902515305
+    },
+    {
+      "player_key": "P0142",
+      "predicted_fp": 121.21488520331093
+    },
+    {
+      "player_key": "P0143",
+      "predicted_fp": 205.5362957158621
+    },
+    {
+      "player_key": "P0145",
+      "predicted_fp": 88.9887369670916
+    },
+    {
+      "player_key": "P0148",
+      "predicted_fp": 121.23275964768251
+    },
+    {
+      "player_key": "P0149",
+      "predicted_fp": 102.58305418236802
+    },
+    {
+      "player_key": "P0150",
+      "predicted_fp": 183.4198137659234
+    },
+    {
+      "player_key": "P0156",
+      "predicted_fp": 179.6330420592584
+    },
+    {
+      "player_key": "P0158",
+      "predicted_fp": 179.78706959604528
+    },
+    {
+      "player_key": "P0159",
+      "predicted_fp": 118.92146167141428
+    },
+    {
+      "player_key": "P0163",
+      "predicted_fp": 163.0216849566518
+    },
+    {
+      "player_key": "P0166",
+      "predicted_fp": 127.87163985080753
+    },
+    {
+      "player_key": "P0168",
+      "predicted_fp": 124.90339370230257
+    },
+    {
+      "player_key": "P0169",
+      "predicted_fp": 129.91261643669662
+    },
+    {
+      "player_key": "P0170",
+      "predicted_fp": 128.71333091584518
+    },
+    {
+      "player_key": "P0171",
+      "predicted_fp": 72.54240949749399
+    },
+    {
+      "player_key": "P0178",
+      "predicted_fp": 104.23090782675074
+    },
+    {
+      "player_key": "P0181",
+      "predicted_fp": 122.9925335564018
+    },
+    {
+      "player_key": "P0182",
+      "predicted_fp": 88.9136068327654
+    },
+    {
+      "player_key": "P0183",
+      "predicted_fp": 113.31637260457568
+    },
+    {
+      "player_key": "P0185",
+      "predicted_fp": 235.5104015839849
+    },
+    {
+      "player_key": "P0189",
+      "predicted_fp": 126.41994504852997
+    },
+    {
+      "player_key": "P0190",
+      "predicted_fp": 125.75027509145244
+    },
+    {
+      "player_key": "P0191",
+      "predicted_fp": 52.87111189990124
+    },
+    {
+      "player_key": "P0192",
+      "predicted_fp": 82.92741949171236
+    },
+    {
+      "player_key": "P0196",
+      "predicted_fp": 64.18796732346182
+    },
+    {
+      "player_key": "P0197",
+      "predicted_fp": 100.92528177069968
+    },
+    {
+      "player_key": "P0201",
+      "predicted_fp": 153.84822190702675
+    },
+    {
+      "player_key": "P0210",
+      "predicted_fp": 151.06087665530592
+    },
+    {
+      "player_key": "P0212",
+      "predicted_fp": 148.16887284267978
+    },
+    {
+      "player_key": "P0213",
+      "predicted_fp": 78.94883150033743
+    },
+    {
+      "player_key": "P0216",
+      "predicted_fp": 91.70036876480667
+    },
+    {
+      "player_key": "P0224",
+      "predicted_fp": 159.79855422528644
+    },
+    {
+      "player_key": "P0226",
+      "predicted_fp": 195.92419741438448
+    },
+    {
+      "player_key": "P0231",
+      "predicted_fp": 66.6469429454522
+    },
+    {
+      "player_key": "P0239",
+      "predicted_fp": 149.7738743138905
+    },
+    {
+      "player_key": "P0243",
+      "predicted_fp": 172.6187338981073
+    },
+    {
+      "player_key": "P0245",
+      "predicted_fp": 127.58727424343542
+    },
+    {
+      "player_key": "P0248",
+      "predicted_fp": 167.03558472644704
+    },
+    {
+      "player_key": "P0254",
+      "predicted_fp": 132.29968811659137
+    },
+    {
+      "player_key": "P0255",
+      "predicted_fp": 111.25781813813231
+    },
+    {
+      "player_key": "P0256",
+      "predicted_fp": 95.70381180243727
+    },
+    {
+      "player_key": "P0263",
+      "predicted_fp": 101.96657243111397
+    },
+    {
+      "player_key": "P0264",
+      "predicted_fp": 103.11142676340239
+    },
+    {
+      "player_key": "P0268",
+      "predicted_fp": 158.08376677341312
+    },
+    {
+      "player_key": "P0271",
+      "predicted_fp": 175.6499560972121
+    },
+    {
+      "player_key": "P0272",
+      "predicted_fp": 179.75212519546778
+    },
+    {
+      "player_key": "P0273",
+      "predicted_fp": 61.09668086193048
+    },
+    {
+      "player_key": "P0276",
+      "predicted_fp": 138.70117980986797
+    },
+    {
+      "player_key": "P0278",
+      "predicted_fp": 117.32414622919757
+    },
+    {
+      "player_key": "P0280",
+      "predicted_fp": 74.19805639461364
+    },
+    {
+      "player_key": "P0287",
+      "predicted_fp": 0.0
+    },
+    {
+      "player_key": "P0288",
+      "predicted_fp": 120.3394897894456
+    },
+    {
+      "player_key": "P0291",
+      "predicted_fp": 85.84982122745576
+    },
+    {
+      "player_key": "P0293",
+      "predicted_fp": 115.25144028983955
+    },
+    {
+      "player_key": "P0294",
+      "predicted_fp": 180.83263682662056
+    },
+    {
+      "player_key": "P0297",
+      "predicted_fp": 71.48936081961438
+    },
+    {
+      "player_key": "P0298",
+      "predicted_fp": 242.62648628816083
+    },
+    {
+      "player_key": "P0301",
+      "predicted_fp": 17.47162306584002
+    },
+    {
+      "player_key": "P0304",
+      "predicted_fp": 131.45619975968975
+    },
+    {
+      "player_key": "P0306",
+      "predicted_fp": 177.169240821075
+    },
+    {
+      "player_key": "P0307",
+      "predicted_fp": 205.1986707013479
+    },
+    {
+      "player_key": "P0311",
+      "predicted_fp": 101.85889949703659
+    },
+    {
+      "player_key": "P0312",
+      "predicted_fp": 79.03855673920607
+    },
+    {
+      "player_key": "P0314",
+      "predicted_fp": 161.67405801769084
+    },
+    {
+      "player_key": "P0315",
+      "predicted_fp": 218.12520310502345
+    },
+    {
+      "player_key": "P0317",
+      "predicted_fp": 64.56372580711067
+    },
+    {
+      "player_key": "P0318",
+      "predicted_fp": 0.0
+    },
+    {
+      "player_key": "P0325",
+      "predicted_fp": 74.47489368676666
+    },
+    {
+      "player_key": "P0326",
+      "predicted_fp": 57.0486059909947
+    },
+    {
+      "player_key": "P0330",
+      "predicted_fp": 31.353505046806788
+    },
+    {
+      "player_key": "P0334",
+      "predicted_fp": 189.18157269739513
+    },
+    {
+      "player_key": "P0337",
+      "predicted_fp": 137.5428252848871
+    },
+    {
+      "player_key": "P0338",
+      "predicted_fp": 152.78407048680515
+    },
+    {
+      "player_key": "P0340",
+      "predicted_fp": 115.00045686570466
+    },
+    {
+      "player_key": "P0343",
+      "predicted_fp": 98.05086855839792
+    },
+    {
+      "player_key": "P0344",
+      "predicted_fp": 107.38046500563559
+    },
+    {
+      "player_key": "P0347",
+      "predicted_fp": 74.23663340009202
+    },
+    {
+      "player_key": "P0349",
+      "predicted_fp": 174.90167910140343
+    },
+    {
+      "player_key": "P0350",
+      "predicted_fp": 200.34017155858862
+    },
+    {
+      "player_key": "P0367",
+      "predicted_fp": 98.55475471354441
+    },
+    {
+      "player_key": "P0370",
+      "predicted_fp": 99.4178737801326
+    },
+    {
+      "player_key": "P0371",
+      "predicted_fp": 135.2948909260013
+    },
+    {
+      "player_key": "P0372",
+      "predicted_fp": 130.36499950338825
+    },
+    {
+      "player_key": "P0375",
+      "predicted_fp": 111.05440106554097
+    },
+    {
+      "player_key": "P0378",
+      "predicted_fp": 140.65161384316627
+    },
+    {
+      "player_key": "P0379",
+      "predicted_fp": 133.47662718719533
+    },
+    {
+      "player_key": "P0381",
+      "predicted_fp": 158.80745522431886
+    },
+    {
+      "player_key": "P0382",
+      "predicted_fp": 116.35173328381127
+    },
+    {
+      "player_key": "P0385",
+      "predicted_fp": 88.58002964247153
+    },
+    {
+      "player_key": "P0386",
+      "predicted_fp": 88.34819574278255
+    },
+    {
+      "player_key": "P0390",
+      "predicted_fp": 178.94088400855043
+    },
+    {
+      "player_key": "P0393",
+      "predicted_fp": 188.33941303904902
+    },
+    {
+      "player_key": "P0395",
+      "predicted_fp": 121.97783768134201
+    },
+    {
+      "player_key": "P0396",
+      "predicted_fp": 7.135431364984612
+    },
+    {
+      "player_key": "P0397",
+      "predicted_fp": 84.77045178898585
+    },
+    {
+      "player_key": "P0398",
+      "predicted_fp": 146.96468224904163
+    },
+    {
+      "player_key": "P0399",
+      "predicted_fp": 168.96959194096027
+    },
+    {
+      "player_key": "P0400",
+      "predicted_fp": 162.90117437732022
+    },
+    {
+      "player_key": "P0401",
+      "predicted_fp": 17.973329054434203
+    },
+    {
+      "player_key": "P0402",
+      "predicted_fp": 180.1926017366504
+    },
+    {
+      "player_key": "P0404",
+      "predicted_fp": 134.7922546604425
+    },
+    {
+      "player_key": "P0406",
+      "predicted_fp": 111.17526762687802
+    },
+    {
+      "player_key": "P0407",
+      "predicted_fp": 164.59146213306263
+    },
+    {
+      "player_key": "P0408",
+      "predicted_fp": 177.2524570690018
+    },
+    {
+      "player_key": "P0411",
+      "predicted_fp": 170.835107496192
+    },
+    {
+      "player_key": "P0413",
+      "predicted_fp": 164.36745875939755
+    },
+    {
+      "player_key": "P0417",
+      "predicted_fp": 193.813903494697
+    },
+    {
+      "player_key": "P0429",
+      "predicted_fp": 113.79493930810258
+    },
+    {
+      "player_key": "P0433",
+      "predicted_fp": 174.9679495473721
+    },
+    {
+      "player_key": "P0438",
+      "predicted_fp": 81.7711646901837
+    },
+    {
+      "player_key": "P0440",
+      "predicted_fp": 84.44051897149807
+    },
+    {
+      "player_key": "P0441",
+      "predicted_fp": 135.52645909538012
+    },
+    {
+      "player_key": "P0443",
+      "predicted_fp": 140.05018462026908
+    },
+    {
+      "player_key": "P0446",
+      "predicted_fp": 186.80692108023587
+    },
+    {
+      "player_key": "P0447",
+      "predicted_fp": 108.82393027012621
+    },
+    {
+      "player_key": "P0450",
+      "predicted_fp": 63.34320385466857
+    },
+    {
+      "player_key": "P0451",
+      "predicted_fp": 155.0602614603458
+    },
+    {
+      "player_key": "P0452",
+      "predicted_fp": 77.88798181559861
+    },
+    {
+      "player_key": "P0453",
+      "predicted_fp": 86.38280308514274
+    },
+    {
+      "player_key": "P0454",
+      "predicted_fp": 182.48500013138994
+    },
+    {
+      "player_key": "P0465",
+      "predicted_fp": 180.7846199225042
+    },
+    {
+      "player_key": "P0469",
+      "predicted_fp": 245.46207056597405
+    },
+    {
+      "player_key": "P0474",
+      "predicted_fp": 195.1259132884349
+    },
+    {
+      "player_key": "P0482",
+      "predicted_fp": 170.83754097497285
+    },
+    {
+      "player_key": "P0484",
+      "predicted_fp": 91.02230958538246
+    },
+    {
+      "player_key": "P0485",
+      "predicted_fp": 120.90463854087656
+    },
+    {
+      "player_key": "P0488",
+      "predicted_fp": 90.52643453729729
+    },
+    {
+      "player_key": "P0489",
+      "predicted_fp": 178.78046900965282
+    },
+    {
+      "player_key": "P0490",
+      "predicted_fp": 33.435014816463735
+    },
+    {
+      "player_key": "P0491",
+      "predicted_fp": 132.24339992163362
+    },
+    {
+      "player_key": "P0492",
+      "predicted_fp": 27.95250222029685
+    },
+    {
+      "player_key": "P0495",
+      "predicted_fp": 103.7248291454467
+    },
+    {
+      "player_key": "P0497",
+      "predicted_fp": 109.28557652049811
+    },
+    {
+      "player_key": "P0502",
+      "predicted_fp": 219.96989386485745
+    },
+    {
+      "player_key": "P0503",
+      "predicted_fp": 103.47403513271593
+    },
+    {
+      "player_key": "P0504",
+      "predicted_fp": 102.36830302380909
+    },
+    {
+      "player_key": "P0505",
+      "predicted_fp": 58.71642860243276
+    },
+    {
+      "player_key": "P0507",
+      "predicted_fp": 125.46539856008158
+    },
+    {
+      "player_key": "P0508",
+      "predicted_fp": 130.96100550033276
+    },
+    {
+      "player_key": "P0509",
+      "predicted_fp": 47.31356884193457
+    },
+    {
+      "player_key": "P0510",
+      "predicted_fp": 119.33280675852504
+    },
+    {
+      "player_key": "P0514",
+      "predicted_fp": 155.84046991756804
+    },
+    {
+      "player_key": "P0515",
+      "predicted_fp": 27.05602334745346
+    },
+    {
+      "player_key": "P0516",
+      "predicted_fp": 138.25548261037358
+    },
+    {
+      "player_key": "P0518",
+      "predicted_fp": 214.76926648427477
+    },
+    {
+      "player_key": "P0519",
+      "predicted_fp": 135.7901098339565
+    },
+    {
+      "player_key": "P0520",
+      "predicted_fp": 70.69426335907355
+    },
+    {
+      "player_key": "P0526",
+      "predicted_fp": 128.66681222161714
+    },
+    {
+      "player_key": "P0527",
+      "predicted_fp": 66.71713759158854
+    },
+    {
+      "player_key": "P0529",
+      "predicted_fp": 0.0
+    },
+    {
+      "player_key": "P0530",
+      "predicted_fp": 129.6967372569222
+    },
+    {
+      "player_key": "P0532",
+      "predicted_fp": 165.10366493649863
+    },
+    {
+      "player_key": "P0535",
+      "predicted_fp": 114.73443390853657
+    },
+    {
+      "player_key": "P0536",
+      "predicted_fp": 170.47396359374363
+    },
+    {
+      "player_key": "P0539",
+      "predicted_fp": 206.1586934186257
+    },
+    {
+      "player_key": "P0544",
+      "predicted_fp": 114.4023003943594
+    },
+    {
+      "player_key": "P0545",
+      "predicted_fp": 100.64055402323505
+    },
+    {
+      "player_key": "P0548",
+      "predicted_fp": 89.7946330440156
+    },
+    {
+      "player_key": "P0549",
+      "predicted_fp": 81.97430530071216
+    },
+    {
+      "player_key": "P0550",
+      "predicted_fp": 90.59689167011662
+    },
+    {
+      "player_key": "P0551",
+      "predicted_fp": 109.51672499201325
+    },
+    {
+      "player_key": "P0554",
+      "predicted_fp": 137.28888320535805
+    },
+    {
+      "player_key": "P0555",
+      "predicted_fp": 157.7857269835081
+    },
+    {
+      "player_key": "P0556",
+      "predicted_fp": 156.81711717487877
+    },
+    {
+      "player_key": "P0561",
+      "predicted_fp": 111.03596503064817
+    },
+    {
+      "player_key": "P0567",
+      "predicted_fp": 186.8843744309657
+    },
+    {
+      "player_key": "P0573",
+      "predicted_fp": 128.97954969561783
+    },
+    {
+      "player_key": "P0576",
+      "predicted_fp": 146.1765685892041
+    },
+    {
+      "player_key": "P0578",
+      "predicted_fp": 106.39010559510348
+    },
+    {
+      "player_key": "P0584",
+      "predicted_fp": 104.75923873769693
+    },
+    {
+      "player_key": "P0587",
+      "predicted_fp": 107.08239305424208
+    },
+    {
+      "player_key": "P0588",
+      "predicted_fp": 194.30913983767343
+    },
+    {
+      "player_key": "P0590",
+      "predicted_fp": 159.66453194868646
+    },
+    {
+      "player_key": "P0591",
+      "predicted_fp": 163.48510876432476
+    },
+    {
+      "player_key": "P0592",
+      "predicted_fp": 232.33509069714376
+    },
+    {
+      "player_key": "P0595",
+      "predicted_fp": 198.43143246081132
+    },
+    {
+      "player_key": "P0596",
+      "predicted_fp": 123.78443753303199
+    },
+    {
+      "player_key": "P0597",
+      "predicted_fp": 199.96705075269372
+    },
+    {
+      "player_key": "P0598",
+      "predicted_fp": 69.06475302427113
+    },
+    {
+      "player_key": "P0603",
+      "predicted_fp": 123.02422194700438
+    },
+    {
+      "player_key": "P0604",
+      "predicted_fp": 130.81026701515896
+    },
+    {
+      "player_key": "P0605",
+      "predicted_fp": 70.2216371700826
+    },
+    {
+      "player_key": "P0607",
+      "predicted_fp": 45.5498908942655
+    },
+    {
+      "player_key": "P0610",
+      "predicted_fp": 115.6892311633701
+    },
+    {
+      "player_key": "P0612",
+      "predicted_fp": 37.42355846889039
+    },
+    {
+      "player_key": "P0613",
+      "predicted_fp": 87.21694168432481
+    },
+    {
+      "player_key": "P0616",
+      "predicted_fp": 89.45138175818802
+    },
+    {
+      "player_key": "P0618",
+      "predicted_fp": 12.408968119294784
+    },
+    {
+      "player_key": "P0622",
+      "predicted_fp": 119.89980791363226
+    },
+    {
+      "player_key": "P0623",
+      "predicted_fp": 159.8581688707073
+    },
+    {
+      "player_key": "P0625",
+      "predicted_fp": 134.79324429255098
+    },
+    {
+      "player_key": "P0626",
+      "predicted_fp": 158.87632628640037
+    },
+    {
+      "player_key": "P0629",
+      "predicted_fp": 133.3634120855741
+    },
+    {
+      "player_key": "P0635",
+      "predicted_fp": 55.25889999317452
+    },
+    {
+      "player_key": "P0638",
+      "predicted_fp": 72.01201347512753
+    },
+    {
+      "player_key": "P0640",
+      "predicted_fp": 131.55396805128487
+    },
+    {
+      "player_key": "P0641",
+      "predicted_fp": 93.215499220135
+    },
+    {
+      "player_key": "P0642",
+      "predicted_fp": 64.5958497690188
+    },
+    {
+      "player_key": "P0644",
+      "predicted_fp": 140.77390747053454
+    },
+    {
+      "player_key": "P0649",
+      "predicted_fp": 86.90639995464053
+    },
+    {
+      "player_key": "P0651",
+      "predicted_fp": 0.0
+    },
+    {
+      "player_key": "P0652",
+      "predicted_fp": 154.12129044495552
+    },
+    {
+      "player_key": "P0655",
+      "predicted_fp": 197.14356467302022
+    },
+    {
+      "player_key": "P0656",
+      "predicted_fp": 182.7904939670818
+    },
+    {
+      "player_key": "P0662",
+      "predicted_fp": 142.87762106308415
+    },
+    {
+      "player_key": "P0664",
+      "predicted_fp": 121.11342563336558
+    },
+    {
+      "player_key": "P0666",
+      "predicted_fp": 158.75381666116172
+    },
+    {
+      "player_key": "P0670",
+      "predicted_fp": 52.64845375317469
+    },
+    {
+      "player_key": "P0671",
+      "predicted_fp": 143.88131910279918
+    },
+    {
+      "player_key": "P0672",
+      "predicted_fp": 201.3941826516555
+    },
+    {
+      "player_key": "P0673",
+      "predicted_fp": 139.27392933159265
+    },
+    {
+      "player_key": "P0674",
+      "predicted_fp": 86.3716779121577
+    },
+    {
+      "player_key": "P0675",
+      "predicted_fp": 122.5051279103709
+    },
+    {
+      "player_key": "P0676",
+      "predicted_fp": 88.68297014597184
+    },
+    {
+      "player_key": "P0678",
+      "predicted_fp": 148.65799563551812
+    },
+    {
+      "player_key": "P0688",
+      "predicted_fp": 102.83950970724506
+    },
+    {
+      "player_key": "P0690",
+      "predicted_fp": 119.04687181055476
+    },
+    {
+      "player_key": "P0691",
+      "predicted_fp": 74.6325613502921
+    },
+    {
+      "player_key": "P0700",
+      "predicted_fp": 14.51909254429151
+    },
+    {
+      "player_key": "P0702",
+      "predicted_fp": 44.18209535189115
+    },
+    {
+      "player_key": "P0703",
+      "predicted_fp": 72.10147688260653
+    },
+    {
+      "player_key": "P0706",
+      "predicted_fp": 110.06781950924369
+    },
+    {
+      "player_key": "P0707",
+      "predicted_fp": 52.8441304031289
+    },
+    {
+      "player_key": "P0710",
+      "predicted_fp": 152.17005169615035
+    },
+    {
+      "player_key": "P0711",
+      "predicted_fp": 130.68634853200354
+    },
+    {
+      "player_key": "P0713",
+      "predicted_fp": 144.2509576855502
+    },
+    {
+      "player_key": "P0715",
+      "predicted_fp": 115.25631566619568
+    },
+    {
+      "player_key": "P0718",
+      "predicted_fp": 177.37854955661126
+    },
+    {
+      "player_key": "P0719",
+      "predicted_fp": 146.68565196727317
+    },
+    {
+      "player_key": "P0721",
+      "predicted_fp": 165.05348828792626
+    },
+    {
+      "player_key": "P0727",
+      "predicted_fp": 151.62126713251675
+    },
+    {
+      "player_key": "P0728",
+      "predicted_fp": 161.92248402306026
+    },
+    {
+      "player_key": "P0730",
+      "predicted_fp": 66.97112791575819
+    },
+    {
+      "player_key": "P0733",
+      "predicted_fp": 145.20879433540765
+    },
+    {
+      "player_key": "P0734",
+      "predicted_fp": 124.75421369416757
+    },
+    {
+      "player_key": "P0735",
+      "predicted_fp": 125.35538778106138
+    },
+    {
+      "player_key": "P0736",
+      "predicted_fp": 98.26846127384562
+    },
+    {
+      "player_key": "P0737",
+      "predicted_fp": 171.5040139104349
+    },
+    {
+      "player_key": "P0738",
+      "predicted_fp": 111.91449094842795
+    },
+    {
+      "player_key": "P0739",
+      "predicted_fp": 165.8475161089457
+    },
+    {
+      "player_key": "P0745",
+      "predicted_fp": 165.8551561728753
+    },
+    {
+      "player_key": "P0746",
+      "predicted_fp": 117.91017039847404
+    },
+    {
+      "player_key": "P0748",
+      "predicted_fp": 128.37827606431128
+    },
+    {
+      "player_key": "P0750",
+      "predicted_fp": 103.57406128311099
+    },
+    {
+      "player_key": "P0752",
+      "predicted_fp": 173.83000434698744
+    },
+    {
+      "player_key": "P0753",
+      "predicted_fp": 0.0
+    },
+    {
+      "player_key": "P0755",
+      "predicted_fp": 184.12079374931295
+    },
+    {
+      "player_key": "P0756",
+      "predicted_fp": 125.11320450537076
+    },
+    {
+      "player_key": "P0758",
+      "predicted_fp": 172.6266944133115
+    },
+    {
+      "player_key": "P0762",
+      "predicted_fp": 126.22463938064998
+    },
+    {
+      "player_key": "P0766",
+      "predicted_fp": 78.39334783415063
+    },
+    {
+      "player_key": "P0769",
+      "predicted_fp": 98.53307389776641
+    },
+    {
+      "player_key": "P0770",
+      "predicted_fp": 206.33039472085832
+    },
+    {
+      "player_key": "P0772",
+      "predicted_fp": 125.38103153124656
+    },
+    {
+      "player_key": "P0773",
+      "predicted_fp": 121.4624617725764
+    },
+    {
+      "player_key": "P0774",
+      "predicted_fp": 137.62679964629154
+    },
+    {
+      "player_key": "P0777",
+      "predicted_fp": 90.83818810057102
+    },
+    {
+      "player_key": "P0778",
+      "predicted_fp": 66.04122386044641
+    },
+    {
+      "player_key": "P0780",
+      "predicted_fp": 70.96286605911706
+    },
+    {
+      "player_key": "P0781",
+      "predicted_fp": 173.31247911539154
+    },
+    {
+      "player_key": "P0783",
+      "predicted_fp": 113.76960089828718
+    },
+    {
+      "player_key": "P0789",
+      "predicted_fp": 111.20762577989386
+    },
+    {
+      "player_key": "P0791",
+      "predicted_fp": 187.94029843690504
+    },
+    {
+      "player_key": "P0792",
+      "predicted_fp": 161.82372120033807
+    },
+    {
+      "player_key": "P0794",
+      "predicted_fp": 205.8127055660676
+    },
+    {
+      "player_key": "P0799",
+      "predicted_fp": 185.25018841131387
+    },
+    {
+      "player_key": "P0802",
+      "predicted_fp": 147.39815669707787
+    },
+    {
+      "player_key": "P0803",
+      "predicted_fp": 118.90750259104422
+    },
+    {
+      "player_key": "P0810",
+      "predicted_fp": 120.61001384995055
+    },
+    {
+      "player_key": "P0813",
+      "predicted_fp": 146.56353946650543
+    },
+    {
+      "player_key": "P0820",
+      "predicted_fp": 167.8424852480577
+    },
+    {
+      "player_key": "P0821",
+      "predicted_fp": 174.44265506903454
+    },
+    {
+      "player_key": "P0822",
+      "predicted_fp": 129.3901788680215
+    },
+    {
+      "player_key": "P0825",
+      "predicted_fp": 177.89421138552572
+    },
+    {
+      "player_key": "P0827",
+      "predicted_fp": 202.16720112139996
+    },
+    {
+      "player_key": "P0828",
+      "predicted_fp": 155.8869703199647
+    },
+    {
+      "player_key": "P0829",
+      "predicted_fp": 109.74873643170054
+    },
+    {
+      "player_key": "P0833",
+      "predicted_fp": 116.7858785781649
+    },
+    {
+      "player_key": "P0834",
+      "predicted_fp": 167.35437455333988
+    },
+    {
+      "player_key": "P0835",
+      "predicted_fp": 170.65657937197355
+    },
+    {
+      "player_key": "P0837",
+      "predicted_fp": 157.12991972163255
+    },
+    {
+      "player_key": "P0839",
+      "predicted_fp": 128.1087014776723
+    },
+    {
+      "player_key": "P0842",
+      "predicted_fp": 225.52286097249294
+    },
+    {
+      "player_key": "P0843",
+      "predicted_fp": 12.564688533868804
+    },
+    {
+      "player_key": "P0847",
+      "predicted_fp": 153.47903516521527
+    },
+    {
+      "player_key": "P0848",
+      "predicted_fp": 113.19201703243499
+    },
+    {
+      "player_key": "P0850",
+      "predicted_fp": 196.0768673858754
+    },
+    {
+      "player_key": "P0851",
+      "predicted_fp": 89.04816165671326
+    },
+    {
+      "player_key": "P0852",
+      "predicted_fp": 164.0763124529702
+    },
+    {
+      "player_key": "P0853",
+      "predicted_fp": 122.77567062788349
+    },
+    {
+      "player_key": "P0857",
+      "predicted_fp": 49.18012296835383
+    },
+    {
+      "player_key": "P0858",
+      "predicted_fp": 181.63653802581794
+    },
+    {
+      "player_key": "P0859",
+      "predicted_fp": 159.93046373233227
+    },
+    {
+      "player_key": "P0860",
+      "predicted_fp": 68.66667435525987
+    },
+    {
+      "player_key": "P0861",
+      "predicted_fp": 27.474766391580815
+    },
+    {
+      "player_key": "P0864",
+      "predicted_fp": 179.56073730728275
+    },
+    {
+      "player_key": "P0866",
+      "predicted_fp": 116.82472246374239
+    },
+    {
+      "player_key": "P0867",
+      "predicted_fp": 128.1392016977395
+    },
+    {
+      "player_key": "P0870",
+      "predicted_fp": 141.798533562872
+    },
+    {
+      "player_key": "P0872",
+      "predicted_fp": 205.81882995817818
+    },
+    {
+      "player_key": "P0874",
+      "predicted_fp": 142.87762106308415
+    },
+    {
+      "player_key": "P0878",
+      "predicted_fp": 139.84856409094368
+    },
+    {
+      "player_key": "P0882",
+      "predicted_fp": 20.86871020223984
+    },
+    {
+      "player_key": "P0883",
+      "predicted_fp": 98.19312399652142
+    },
+    {
+      "player_key": "P0886",
+      "predicted_fp": 86.43160479596747
+    },
+    {
+      "player_key": "P0887",
+      "predicted_fp": 181.94069419647303
+    },
+    {
+      "player_key": "P0888",
+      "predicted_fp": 176.04321288389244
+    }
+  ],
+  "method": "I predict each player's 2025_26 season fantasy points (fp_total) directly, using only information known before the season. The final estimator is a Huber-loss linear regression trained on all five past seasons (2020_21 to 2024_25; 1,802 player-season rows). The inputs are the 2025_26 initial price and price tier, role, and the player's previous-season (2024_25) games with a vote, fantamedia, goals, penalty goals/taken, assists, goals conceded, penalties saved, open-play involvement rate, penalty share, goals-conceded rate, plus previous-season fantasy points (fm_prev x pv_prev) and its square root. Role and price tier are one-hot encoded; numeric inputs are median-imputed and standardized. I selected the estimator, features and regularization by leave-one-season-out cross-validation on the history, comparing carry-forward, Ridge, ElasticNet, Huber, random-forest, ExtraTrees, gradient-boosting, two-part (games x fantamedia), spline, quantile, Tweedie and log-target models; the chosen Huber model had the best out-of-sample mean absolute error (see workspace/final_model_summary.json and workspace/final_shortlist_cv.csv). Predictions are clipped to [0, 330], the range of the observed historical season totals, and are provided for all 362 auction players once each.",
+  "choices_made": [
+    "Predicted the season total fp_total directly (not fantamedia, not games played); the squad is left to the manager's code as instructed.",
+    "Used all 1,802 history rows from seasons 2020_21 to 2024_25 for training; no rows were filtered, merged or dropped (the data provider already applied the listone and pv_prev >= 5 selection).",
+    "Used only pre-season information available in auction.csv as inputs; excluded left_serie_a, pv, fm and fp_total because they are outcomes of the season being predicted.",
+    "Engineered previous-season fantasy points as fm_prev * pv_prev and added its square root; the final model uses raw previous-season statistics rather than per-game derived rates.",
+    "Treated missing pen_saved_prev and gs_rate_prev as zero for outfield players, and missing openplay_rate_prev and pen_share_prev as zero for goalkeepers, because these fields are role-specific.",
+    "Median-imputed any remaining numeric missing values and standardized all numeric features before fitting.",
+    "One-hot encoded role and price_tier; kept log_qt_i and prev_fp as continuous features.",
+    "Compared carry-forward, Ridge, ElasticNet, Huber, random forest, ExtraTrees, gradient boosting, histogram gradient boosting, two-part pv x fm Ridge, spline Ridge/Huber, quantile median, Tweedie, log-target Ridge and absolute-loss tree models under leave-one-season-out cross-validation.",
+    "Selected a Huber regression with alpha=1e-3 and epsilon=1.2 on the feature set without per-game derived rates; it had the best or near-best out-of-sample MAE and a competitive within-season Spearman rank correlation (workspace/final_shortlist_cv.csv).",
+    "Refit the selected model on all five history seasons after model selection, then predicted the 2025_26 auction rows.",
+    "Clipped predictions to [0, 330], the historical range of season fantasy points, to avoid implausible extrapolations.",
+    "Tested multi-season career aggregates (prior-season means/maxima of fm, pv and fp) but did not select them because they did not improve expanding-window cross-validation.",
+    "Fixed random seeds at 42 for all stochastic estimators; Huber regression is deterministic.",
+    "Made no use of the web, external data, player names, clubs, or any 2025_26 outcome.",
+    "Predicted every one of the 362 auction rows once, keyed by player_key, and sorted the output by player_key.",
+    "Did not modify anything in data/; all scripts and tables were written to workspace/."
+  ]
+}

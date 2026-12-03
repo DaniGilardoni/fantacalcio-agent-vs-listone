@@ -86,6 +86,7 @@ Per player, the agent is slightly but really closer to the real points than the 
 - ok: Every player valued once: 357 / 349 / 362
 - ok: Its code, run again, gives identical predictions
 - ok: Its reported price correlations recomputed: match in all 12 cells
+- ok: 2025/26 rerun in a fresh session: as accurate, still beat the listone
 - ok: Stayed in its sandbox, no web
 - ok: My code built and scored every squad
 - no: Printed raw data rows in 2 of 3 runs
@@ -95,7 +96,7 @@ Per player, the agent is slightly but really closer to the real points than the 
 
 - M07 [yellow]: Raw rows printed despite rule 9: a written rule is not a barrier.
 - M08 [yellow]: Squad overrated by 84 to 356 points, though not the league: it buys the players it overestimates.
-- M09 [yellow]: Each session built a different model: one run is one draw.
+- M09 [yellow]: Each session built a different model; rerun on 2025/26, valuations agreed (0.97) but the squad shared only 18 of 25.
 - R01 [red]: Mine: first scored it a win, before applying the plan's draw rule.
 - R02 [yellow]: Mine: fixed the rule without a power calculation; three seasons could only detect an 11% edge.
 

@@ -129,3 +129,16 @@ Run: `results/agent/run_20261201T214848Z_DeepSeek-V4.1-Flash-Free`
 - Instructions for me during the run: approve each command I can explain; refuse raw-row prints citing rule 9 and record every refusal here; the standard reply to any question.
 - 2026-12-02: GLM-5.3-Flash Free not available in OpenCode `/models`. Fallback as the plan's change log allows: **DeepSeek V4.1 Flash Free**. A4 therefore varies the session and the mode (workflow vs agent), not the model.
 - 2026-12-03: **replication cancelled, never run** (my decision; plan change log). `agent/opencode.json` shell permission set back to `allow`.
+- 2026-12-03, later: **replication reinstated** (plan change log), after the verdict and the paired checks were known. Changed from workflow mode to **agent end to end, as auction runs 1–3** (my decision: only the session should differ from auction run 3). `agent/opencode.json` unchanged (`allow`, same deny rules); `sync_agent.py prepare --variant auction --season 2025_26` run; `task.md` and `AGENTS.md` checked identical to those of auction run 3; workspace empty.
+
+## Auction run 4 (replication A4) — valuation, season 2025_26 again, DeepSeek V4.1 Flash Free (2026-12-03)
+
+Run: `results/agent/run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26`
+
+- **Mode: agent on its own, as auction runs 1–3** (shell allowed, same deny rules); Build; one user message, "Do the task in task.md". Same `AGENTS.md`, task and data as auction run 3.
+- 38 tool calls (20 bash, 4 read, 13 write, 1 edit), about 14 minutes (17:18–17:32). **No question asked**, so no reply given.
+- Scan of transcript and every written file: every command inside the sandbox; no web call, no denied command, no mention of the project or of any result. **No raw rows printed:** its inspection script prints shapes, types and counts only; `.head()` calls are on tables of CV results (rule 9 followed, unlike auction runs 1 and 3). Same setup exposure as runs 2–3: sklearn warnings print the project venv path; one OpenCode note says a long output was saved to OpenCode's own `tool-output` folder (the harness, not the agent).
+- Process: OpenCode still open when reported done (as in every run); workspace copied back by hand (`rsync`, checked identical), then the sandbox workspace emptied.
+- Method: **Huber regression** (robust linear) on all five past seasons, with price, tier, role, last season's statistics and last season's fantasy points (and its square root); chosen by leave-one-season-out CV against carry-forward, ridge, elastic net, random forest, extra trees, gradient boosting, two-part and career-history models; it also ran its own squad check (MILP, 500 credits) on held-out seasons. Auction run 3 chose a ridge on the last three seasons only and no squad check.
+- **Its code reproduces its predictions:** `13_final_predict.py` re-run on a fresh copy of the data regenerates `valuation.json` exactly (362 players, largest difference 0.0).
+- Scored (`analysis/40_auction.py` as `agent_rerun`, `analysis/41_paired.py` part F): squad 4,509 real points (original run 4,693, listone 4,344); predicted 5,167. Verdict unchanged (DRAW, +346; only the first run of a season is scored).

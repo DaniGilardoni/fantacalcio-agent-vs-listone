@@ -225,6 +225,38 @@
  },
  {
   "season": "2025_26",
+  "strategy": "agent_rerun",
+  "role": "A",
+  "players": 6,
+  "cost": 171,
+  "real_points": 1085.73
+ },
+ {
+  "season": "2025_26",
+  "strategy": "agent_rerun",
+  "role": "C",
+  "players": 8,
+  "cost": 150,
+  "real_points": 1637.28
+ },
+ {
+  "season": "2025_26",
+  "strategy": "agent_rerun",
+  "role": "D",
+  "players": 8,
+  "cost": 131,
+  "real_points": 1218.5
+ },
+ {
+  "season": "2025_26",
+  "strategy": "agent_rerun",
+  "role": "P",
+  "players": 3,
+  "cost": 47,
+  "real_points": 567.54
+ },
+ {
+  "season": "2025_26",
   "strategy": "hindsight",
   "role": "A",
   "players": 6,

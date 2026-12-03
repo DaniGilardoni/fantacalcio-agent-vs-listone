@@ -26,6 +26,9 @@ D. Correlation of the agent's predictions (and of the price-only model) with the
    role: recomputes the figures the agent reported in its own output. Output: price_corr.csv.
 E. Calibration: predicted vs real total over every auction-list player, per season, for the agent and the
    price-only model (is a squad's excess over its real points a general bias, or selection?). Output: calibration.csv.
+F. Replication (plan change log 2026-12-03): for a season with more than one collected run, the scored run against
+   each rerun: squad overlap, real and predicted points, agreement between the two runs' predictions, per-player
+   accuracy (paired), and the part-A contested-player test between the two agent squads. Output: paired.json.
 
 Inputs: results/auction/squads.csv (from 40), the agent's valuation.json files, clean.csv.
 Outputs (results/auction/): paired.json, paired_players.csv.
@@ -134,6 +137,48 @@ def cluster_boot(p: pd.DataFrame, rng: np.random.Generator) -> list[float]:
     return [float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))]
 
 
+def replication(df: pd.DataFrame, squads: pd.DataFrame, seasons: list[str], runs_dir: Path, rng: np.random.Generator) -> dict:
+    """F. For every season with more than one collected run: the scored run against each rerun (same season, fresh session).
+    Squad overlap, real and predicted points, how far apart the two runs' predictions are, per-player accuracy, and the
+    contested-player test (part A) between the two agent squads."""
+    out = {}
+    for s in seasons:
+        runs = auction40.agent_valuations(runs_dir, s)
+        if len(runs) < 2:
+            continue
+        hist, auc = df[df.season < s], df[df.season == s].reset_index(drop=True)
+        lis = np.asarray(fit(hist["fp_total"], design(hist, prior=False, season_fe=False)).predict(design(auc, prior=False, season_fe=False)))
+        y = auc.fp_total.to_numpy(float)
+        sq = squads[squads.season == s]
+        orig_id, orig = runs[0][0], auc.player_key.map(runs[0][2]).to_numpy(float)
+        set_l = set(sq[sq.strategy == "listone"].player_key)
+        set_o = set(sq[sq.run_id == orig_id].player_key)
+        for run_id, _, sv in runs[1:]:
+            rr = auc.player_key.map(sv).to_numpy(float)
+            set_r = set(sq[sq.run_id == run_id].player_key)
+            c = pd.concat([sq[(sq.run_id == run_id) & sq.player_key.isin(set_r - set_o)].assign(side="agent"),
+                           sq[(sq.run_id == orig_id) & sq.player_key.isin(set_o - set_r)].assign(side="listone")])
+            d = np.abs(rr - y) - np.abs(orig - y)
+            by_role = {r: float(np.corrcoef(orig[auc.role == r], rr[auc.role == r])[0, 1]) for r in auction40.ROLES}
+            rows = {k: sq[sq.run_id == k] for k in (orig_id, run_id)}
+            out[run_id] = {
+                "season": s, "original_run": orig_id,
+                "squad_shared_with_original": len(set_r & set_o),
+                "squad_shared_with_listone": {"original": len(set_o & set_l), "rerun": len(set_r & set_l)},
+                "real_points": {"original": float(rows[orig_id].real_fp.sum()), "rerun": float(rows[run_id].real_fp.sum()),
+                                "listone": float(sq[sq.strategy == "listone"].real_fp.sum())},
+                "predicted_points": {"original": float(rows[orig_id].valuation.sum()), "rerun": float(rows[run_id].valuation.sum())},
+                "mae": {"original": float(np.abs(orig - y).mean()), "rerun": float(np.abs(rr - y).mean()), "listone": float(np.abs(lis - y).mean())},
+                "corr_with_real": {"original": float(np.corrcoef(orig, y)[0, 1]), "rerun": float(np.corrcoef(rr, y)[0, 1])},
+                "corr_original_rerun": float(np.corrcoef(orig, rr)[0, 1]), "corr_original_rerun_by_role": by_role,
+                "mean_abs_diff_predictions": float(np.abs(orig - rr).mean()),
+                "rerun_vs_original_abs_error": paired_stats(d),
+                "rerun_vs_listone_abs_error": paired_stats(np.abs(rr - y) - np.abs(lis - y)),
+                "contested_rerun_minus_original": squad_level(c, rng),
+            }
+    return out
+
+
 def typical_random_total() -> float:
     """The plan's draw threshold, as computed and saved by 40_auction.py."""
     return float(json.loads((OUT / "auction.json").read_text(encoding="utf-8"))["verdict"]["typical_random_diff_total"])
@@ -206,6 +251,11 @@ def main() -> None:
     print("E. Predicted vs real total, every auction-list player:")
     print(cal.round(1).to_string(index=False))
 
+    # F. replication: scored run vs reruns of the same season
+    rep = replication(df, pd.read_csv(OUT / "squads.csv"), seasons, ROOT / "results" / "agent", rng)
+    for run_id, r in rep.items():
+        print(f"F. Replication {r['season']} ({run_id}):\n   {json.dumps(r, indent=1)}")
+
     # C. power
     pw = power(total, per_season, typical_random_total())
     print(f"C. Power (normal approximation, luck sd from the permutation null):\n"
@@ -217,7 +267,7 @@ def main() -> None:
 
     (OUT / "paired.json").write_text(json.dumps({"reps": REPS, "squad_total": total, "squad_per_season": per_season,
                                                   "squad_per_role_exploratory": per_role, "player_pooled": pooled,
-                                                  "power": pw},
+                                                  "power": pw, "replication": rep},
                                                  indent=1) + "\n", encoding="utf-8")
     print(f"Saved to {OUT}")
 
