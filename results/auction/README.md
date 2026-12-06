@@ -13,6 +13,8 @@ Read the [main report](../report/why_different.md) for interpretation and [the p
 - Rounded prose and charts may not subtract exactly. Compute differences from full-precision values; round only at display time.
 - `player_key` is an anonymised stable key. These files contain player-level evidence as well as aggregates; they are not all aggregate-only.
 
+**Timing limits:** the final forecasts never see the predicted season. Two caveats: the player list is not a list dated in August, and A4's own model selection validated older seasons on models trained with later ones (main report, sections 8–9).
+
 ## Files and producers
 
 | File | Row/object meaning | Important fields | Producer |

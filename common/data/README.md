@@ -9,6 +9,10 @@
 - Players new to Serie A are therefore **not** in the data.
 - Players are anonymous: `player_key` is a random code, the same for a player in every season. Names and clubs are not included.
 
+## Point-in-time availability
+
+Players and roles come from each season's export (sheets `Tutti` and `Ceduti`), with `Qt.I` as the initial price. This is not a list dated at the August auction, so it may include a few players who were not available then. It does not put any outcome of the predicted season into the inputs.
+
 ## Fantacalcio scoring, briefly
 
 Each match a player gets a vote (voto) from 1 to 10, usually 5 to 7, if he plays enough. The fantavoto adds bonuses and maluses to it: +3 per goal (penalty goals included), +1 per assist, −0.5 per yellow card, −1 per red card, −3 per missed penalty, −2 per own goal; goalkeepers −1 per goal conceded and +3 per penalty saved. The fantamedia (`fm`) is the average fantavoto over the games with a vote.

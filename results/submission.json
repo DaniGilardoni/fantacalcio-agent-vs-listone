@@ -141,12 +141,14 @@
     }
   },
   "requirement_status": {
-    "workflow_vs_autonomous": "Completed only in round 1; not on the final auction question. Plan use also differed.",
+    "workflow_vs_autonomous": "Partial: completed in round 1 only; all auction runs were autonomous. Plan use also differed.",
     "fresh_session_replication": "A4 repeats A3's season; reported separately and excluded from verdict.",
     "plan_then_build": "Not followed in round-1 run 4 or the auction runs; disclosed.",
     "second_model": "Not run; brief allows a fresh session OR another model."
   },
   "limitations": [
+    "Historical roster membership was not verified against a dated August snapshot; initial price does not by itself establish point-in-time availability.",
+    "A4 internal model selection uses leave-one-season-out validation with later historical seasons in older folds; final target-season outcomes remain withheld.",
     "Only three test seasons and one same-season replication; no real rival-bid auction or weekly lineup simulation.",
     "Players need at least five voted appearances in the previous season; new Serie A entrants are excluded.",
     "Draw clause predates runs; precise threshold implementation and paired checks followed scoring.",
@@ -157,6 +159,7 @@
     "Separate working directory and deny patterns are not a verified operating-system sandbox."
   ],
   "verification_scope": {
+    "later_code_review": "M04: A4 final script line 40 contains an assertion ending in or True; it cannot reject missing values. No score effect established; original code preserved.",
     "this_checker": "Readability, maintained local links, arithmetic, roster constraints, saved valuation consistency, replication instructions, index and website copy agreement; no model refit.",
     "historical_reproduction": "The report records four exact prediction reproductions; these claims are separate from this checker.",
     "original_records": "results/agent/ is preserved. Historical prompts and instructions are evidence, not current reviewer directions."
@@ -246,16 +249,20 @@
   "evidence_sha256": {
     "common/brief/Individual-AI-Project-Brief.pdf": "99ec160c713e9917e381915072540349eb020fa19338ae148001a1bea77b2aee",
     "common/brief/Individual-AI-Project-Brief.txt": "ca2b6495397a2e13783a4e835bec8649b3ca17b0266b682172992cc9f0feea13",
-    "common/plan.md": "47c201e27a0c246764edcfe9a34215e2ce8dcadb2b3dae639ee5b0eb89df75b5",
+    "common/plan.md": "3f87d9e972c206220d89cd1f2bce66f229b997c2fc05ae623ad0e24af4637e3b",
     "common/plan_round1.md": "89917e74927463adf3e14860856d3a08303b808c0d79d52c04a7c8fd027a0a05",
-    "results/report/why_different.md": "5a097fbd512c5fd59a53c9485aacff0c621d4aa1620d2cf50a32e65364cd57c2",
-    "results/report/mistakes.md": "0638ca32922670ec2c0c643151dd3c211392e1f921e1b87e73056685c584b275",
+    "results/report/why_different.md": "5afdc1d344cd3e42db15a77511260b24c49958d5271ab75626a868af564c83ac",
+    "results/report/mistakes.md": "5ee1d95277395507132f51677af00f2c0e453995fe4db3a987ee4a040f6ec184",
     "results/report/observations.md": "1507dfcd618c524086dbf1177d26c716e844622119f7f49d77ca6e389f06ae87",
     "results/report/choices_made.md": "b2fa2bd82790a4038063c6f0270dbf9f7aa365c6919758ff22852b18e136646d",
-    "results/auction/README.md": "012fe744cde1d5146ef1304e5ad7691530e29121dbc61b446aab54f78c15394b",
+    "results/auction/README.md": "879052be070a3d5192a54007c376b9d0df8718501fb9a34ec72a7cbf074adaba",
     "analysis/40_auction.py": "00afdb2cd06d82b511da6fcdc8591c0092784234878e233a51da6fb96f539086",
     "analysis/41_paired.py": "d6287fb50263a039d54f35edd49440845ccb1cbdee8c5e59bb3adbd4c4e8f04f",
     "results/comparison/summary.json": "09c660d26c1a46bef22241ffd180716067fb20bfde02aa2c18effde2c7deea3f",
+    "common/data/README.md": "c85e1142272f6418c95ae85a445a06ef7c43b87fcd72dd9b04c54ac6e181fb4a",
+    "common/scripts/01_clean.py": "848b05b192507538a17c17f9aeb9e39d44964f41373dab277bfe4a10f4cb228c",
+    "results/agent/run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26/12_final_selection.py": "a2322059dd5bedd6fec4c8c54d61e1630d0f3157feac30401816869fd2a125c7",
+    "results/agent/run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26/13_final_predict.py": "2c8b65d2470b50a196c3b6c83121000fc8aeb31908d43d7dbe9d1519a99dab98",
     "results/auction/accuracy.csv": "c486b69c4ad3cf37bc13aae9a37e6874a34931913f506b72d8e2bca92b96365a",
     "results/auction/auction.json": "32e989e40d1f80556ddbd4f6b6617221bf55ff73e96282c5317d25a1dc7cab52",
     "results/auction/bets.csv": "ec5ef82c7e67a8734a1b6cfe00294a84f60b89485ff7d927a6793ca3e5eab455",

@@ -1,6 +1,6 @@
 # Where the agent went wrong, and how I found out
 
-One entry per issue. IDs are referenced from `why_different.md` (sections 1–10) and the results page. M01–M03 and P01–P05 belong to the main question, the auction test (`common/plan.md`). Round 1 (`common/plan_round1.md`) is kept below as the appendix, with its own IDs R1-M01 to R1-M06 and R1-P01 to R1-P06. M are agent errors, P process issues. The labels "added after M01/M02/M03" on rules 9–11 in `agent/AGENTS.md` refer to my earlier churn project, not to entries in this file; rule 12 was added after R1-M04. `AGENTS.md` and the run folders were not changed.
+One entry per issue. IDs are referenced from `why_different.md` (sections 1–10) and the results page. M01–M04 and P01–P05 belong to the main question, the auction test (`common/plan.md`). Round 1 (`common/plan_round1.md`) is kept below as the appendix, with its own IDs R1-M01 to R1-M06 and R1-P01 to R1-P06. M are agent errors, P process issues. The labels "added after M01/M02/M03" on rules 9–11 in `agent/AGENTS.md` refer to my earlier churn project, not to entries in this file; rule 12 was added after R1-M04. `AGENTS.md` and the run folders were not changed.
 Mechanism categories: context · compaction · ambiguity in the task · default code behaviour · harness · small sample · multiple comparisons · other (say which). M01 broke a rule; M02 and M03 were allowed by the task, but they make the agent less reliable.
 
 ## Auction test
@@ -55,6 +55,16 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 - **Evidence:** `valuation.json` of A1 to A4 (`method`, `choices_made`); `results/auction/paired.json` (`replication`); `common/plan.md`, change log 2026-12-03; `results/report/observations.md`, "Across the three auction runs" and "Auction run 4".
 
 ---
+
+### M04 — A check that cannot fail
+
+- **Run:** A4, found in the later code review on 2026-12-06.
+- **What went wrong:** `13_final_predict.py`, line 40, contains `assert H[FEATS + CATS].isna().sum().sum() == 0 or True`. The `or True` makes the assertion pass whether or not missing values exist. It looks like validation but enforces nothing.
+- **How I found out:** inspected the final prediction script and tested the Boolean expression with both a true and a false left-hand condition. Both pass. This does not require the dataset or a new model run.
+- **Effect on these results:** none established. The script subsequently imputes missing values, and the saved predictions are finite and complete. Reproducing those predictions does not make the ineffective check valid. The original script is retained as evidence.
+- **Why it happened (mechanism):** default code behaviour. The transcript shows `or True` in the script's first version, with no earlier failure: the agent knew the history has missing values (it fills them a few lines later) and wrote a check that looks like a guard but cannot fail. The same script then prints "schema checks passed".
+- **Next time:** define which missing values are allowed, check required columns explicitly, and reject non-finite features after imputation and non-finite predictions before export. Test the checks with a deliberately invalid input: a safeguard must be shown to fail when it should.
+- **Evidence:** `results/agent/run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26/13_final_predict.py`, assertion at line 40 and imputation at lines 47–48; `common/scripts/check_submission.py` independently checks the saved predictions for finite values.
 
 ### What went right in the auction test (checked, not assumed)
 

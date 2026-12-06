@@ -243,6 +243,8 @@ Source: `results/auction/paired.json` (`power`, `squad_total`, `squad_per_season
 
 Why sessions differ, and what that means for using the agent: `mistakes.md`, M03.
 
+**Its own validation looked ahead.** To choose its model, the rerun (`12_final_selection.py`) tested each past season on a model trained on all the others, later seasons included, so those internal scores flatter it. Its final 2025-26 prediction used only earlier seasons. Its final script also contains a check that cannot fail (`mistakes.md`, M04): reproducing a script's output does not show its checks work.
+
 Source: `results/auction/paired.json` (`replication`), `summary.csv` (`agent_rerun`), `results/report/observations.md` (auction run 4).
 
 ## 9. Overall
@@ -259,6 +261,7 @@ Source: `results/auction/paired.json` (`replication`), `summary.csv` (`agent_rer
 
 **What was not tested:**
 - **Workflow versus autonomous execution on the main auction task.** All four auction runs were autonomous. The brief's comparison was completed only for round 1: run `20261201T212758Z` required shell approvals, while `20261201T214848Z` ran autonomously. Their numerical outputs match, but their interpretations differ (appendix D04), and Plan mode also differed. This is supporting evidence, not a controlled comparison on the final auction question. The auction's extra run went to a different question, whether a fresh session on the same season gives the same squad (§8), because round 1 had already found no difference in numbers between the two modes. A workflow run on the auction itself would still be the direct test.
+- **An exact August player list.** Each season's player list comes from the season's export (`Quotazioni`, sheets `Tutti` and `Ceduti`), not from a list dated at the auction, so it may include a few players who were not available in August. A real test should freeze the list before the auction.
 - **Many runs in parallel.** One season was run twice. Several sessions on the same season would show whether one squad is typical or an outlier, instead of betting on a single analysis.
 - **Other models.** All runs use DeepSeek V4.1 Flash Free (GLM-5.3-Flash Free was not available in OpenCode). Comparing models could show whether one finds an edge the others miss.
 

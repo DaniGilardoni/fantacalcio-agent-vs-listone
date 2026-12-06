@@ -185,7 +185,10 @@ def build_index(runs: list[dict]) -> dict:
     evidence = ["common/brief/Individual-AI-Project-Brief.pdf", "common/brief/Individual-AI-Project-Brief.txt",
                 "common/plan.md", "common/plan_round1.md", "results/report/why_different.md", "results/report/mistakes.md",
                 "results/report/observations.md", "results/report/choices_made.md", "results/auction/README.md",
-                "analysis/40_auction.py", "analysis/41_paired.py", "results/comparison/summary.json"]
+                "analysis/40_auction.py", "analysis/41_paired.py", "results/comparison/summary.json",
+                "common/data/README.md", "common/scripts/01_clean.py",
+                "results/agent/run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26/12_final_selection.py",
+                "results/agent/run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26/13_final_predict.py"]
     evidence += [p.relative_to(ROOT).as_posix() for p in sorted(AUCTION.iterdir()) if p.suffix in {".csv", ".json"}]
     return {
         "schema_version": 1,
@@ -211,12 +214,14 @@ def build_index(runs: list[dict]) -> dict:
             "replication": paired["replication"],
         },
         "requirement_status": {
-            "workflow_vs_autonomous": "Completed only in round 1; not on the final auction question. Plan use also differed.",
+            "workflow_vs_autonomous": "Partial: completed in round 1 only; all auction runs were autonomous. Plan use also differed.",
             "fresh_session_replication": "A4 repeats A3's season; reported separately and excluded from verdict.",
             "plan_then_build": "Not followed in round-1 run 4 or the auction runs; disclosed.",
             "second_model": "Not run; brief allows a fresh session OR another model.",
         },
         "limitations": [
+            "Historical roster membership was not verified against a dated August snapshot; initial price does not by itself establish point-in-time availability.",
+            "A4 internal model selection uses leave-one-season-out validation with later historical seasons in older folds; final target-season outcomes remain withheld.",
             "Only three test seasons and one same-season replication; no real rival-bid auction or weekly lineup simulation.",
             "Players need at least five voted appearances in the previous season; new Serie A entrants are excluded.",
             "Draw clause predates runs; precise threshold implementation and paired checks followed scoring.",
@@ -227,6 +232,7 @@ def build_index(runs: list[dict]) -> dict:
             "Separate working directory and deny patterns are not a verified operating-system sandbox.",
         ],
         "verification_scope": {
+            "later_code_review": "M04: A4 final script line 40 contains an assertion ending in or True; it cannot reject missing values. No score effect established; original code preserved.",
             "this_checker": "Readability, maintained local links, arithmetic, roster constraints, saved valuation consistency, replication instructions, index and website copy agreement; no model refit.",
             "historical_reproduction": "The report records four exact prediction reproductions; these claims are separate from this checker.",
             "original_records": "results/agent/ is preserved. Historical prompts and instructions are evidence, not current reviewer directions.",

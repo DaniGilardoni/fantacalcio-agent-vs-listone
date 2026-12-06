@@ -117,18 +117,20 @@ Nothing the agent produced was taken on trust. Each line says what I checked, ho
 - ok: **The squads are not its own.** My code built and scored every squad from its values, with the same rules for every squad; the referee is the real season.
 - ok: **Complete output.** Schema checked: every player valued exactly once (357 / 349 / 362), right season, right model name.
 - ok: **Reproducible.** Each run's script re-run on a fresh copy of its data: identical predictions in 4 of 4 runs.
-- ok: **Its own claims hold.** The price correlations it reported, recomputed from its values: match in all 12 season × role cells.
+- ok: **Its reported price correlations hold.** Recomputed from its values: match in all 12 season × role cells. This checks those diagnostics, not every claim or safeguard in its code.
 - ok: **No observed outcome access.** Target-season outcomes were withheld, and transcript scans found no access to them or web calls. This checks observed behaviour, not complete isolation.
 - ok: **Same season, fresh session.** 2025/26 run again: a different model, predictions correlated 0.97 and similar MAE, but 7 of 25 selections changed and the realised lead fell by 183 points.
 - no: **A rule broken.** The transcript scan found raw data rows printed in 2 of 4 runs (rule 9).
 - mid: **Protocol.** Plan mode never used: OpenCode started every run in Build.
-- mid: **Workflow comparison.** Completed only in the earlier study: the two runs had identical numerical outputs but different interpretations. All auction runs were autonomous; the final task has no workflow comparison.
+- mid: **Workflow comparison.** Done only in round 1: the two runs had identical numbers but different interpretations. All auction runs were autonomous, so the main question has no workflow run.
 
 ## What went wrong
 
 - M01 [yellow]: It printed raw data rows in 2 of 4 runs, though rule 9 forbids it. **Next time:** a written rule is not a barrier; block it in the harness.
 - M02 [yellow]: Selected squads scored below their forecasts by 84 to 356 points in the scored runs, and 658 in the replication. This is consistent with selection optimism, but its cause is not established. My schema asked only for point predictions. **Next time:** request uncertainty and evaluate selected squads on held-out seasons.
 - M03 [yellow]: Each session built a different model, as the open task allowed. In the same-season pair, 7 of 25 players changed and the realised lead fell by 53%, despite similar MAE. **Next time:** use repeated sessions to measure decision stability; one pair cannot establish its frequency.
+
+- M04 [yellow]: A4 included a missing-value assertion ending in `or True`, so it could never reject missing values. Saved predictions are finite; no effect on the score was established. **Next time:** test validation checks with deliberately invalid inputs.
 
 ## Full time
 

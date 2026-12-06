@@ -74,7 +74,7 @@ The earlier version of this project (telecom churn) is not included; it is kept 
 |---|---|---|
 | 1 | [`common/plan.md`](common/plan.md) | The auction test: question, X/Y/Z, design, measures, win/lose/draw rules, dated change log |
 | 2 | [`results/report/why_different.md`](results/report/why_different.md) | The agent's squads and predictions against the real season (sections 1–10); round 1 in the appendix |
-| 3 | [`results/report/mistakes.md`](results/report/mistakes.md) | Where the agent went wrong (M01–M03) and process issues (P01–P05): how I found out, why, what it implies; round 1 (R1-M01–R1-M06) in the appendix |
+| 3 | [`results/report/mistakes.md`](results/report/mistakes.md) | Where the agent went wrong (M01–M04) and process issues (P01–P05): how I found out, why, what it implies; round 1 (R1-M01–R1-M06) in the appendix |
 | 4 | [`results/report/observations.md`](results/report/observations.md) | Notes written during each agent session, including every answer I gave it |
 | 5 | [`results/auction/`](results/auction/) | `summary.csv` (every squad, real points), `accuracy.csv`, `bets.csv`, `random.csv`, `squads.csv`, `auction.json` (verdict); from `41_paired.py`: `paired.json` (contested-player test, power), `paired_players.csv`, `price_corr.csv`, `calibration.csv` |
 | 6 | The web app (`webapp/`, section 4) | All of the above as a slide deck with charts (auction test only; round 1 is in the reports, item 7) |
@@ -88,7 +88,7 @@ The earlier version of this project (telecom churn) is not included; it is kept 
 | Axis | Where | What to look for |
 |---|---|---|
 | Analysis (50%) | `common/plan.md`; `why_different.md` sections 1–10 | Held-out question and project decision rule; exploratory contested-player check (§2), small observed accuracy improvement (§3), price correlations (§4), exploratory role pattern (§5), possible selection optimism (§6), approximate power (§7), replication (§8), scope and limitations (§9–10). Timing of later choices is disclosed. |
-| Reflection (30%) | `mistakes.md` | Agent errors M01–M03, each with what went wrong, how I found out, mechanism, implication for next time and evidence; process issues P01–P05; round 1 (R1-M01–R1-M06, R1-P01–R1-P06) in the appendix |
+| Reflection (30%) | `mistakes.md` | Agent errors M01–M04, each with what went wrong, how I found out, mechanism, implication for next time and evidence; process issues P01–P05; round 1 (R1-M01–R1-M06, R1-P01–R1-P06) in the appendix |
 | Verification (20%) | `why_different.md` (intro, §8); `mistakes.md` ("checked, not assumed"); `observations.md` | Every squad built and scored by my code, never the agent's (`40_auction.py`); every auction run's predictions regenerated from its own code (4 of 4 identical); its reported diagnostics recomputed (12 of 12 match); every transcript scanned for paths, raw rows and web calls; round 1: 333 numbers per run compared with my independent analysis, a second computation route (`90_crosscheck.py`), each claim tested on the raw files without any model (`check_claims.py`) |
 
 **Brief requirements**
@@ -98,7 +98,7 @@ The earlier version of this project (telecom churn) is not included; it is kept 
 | `plan.md`: question, theory, the result that would prove you wrong | `common/plan.md` (Question, Expectation, What would answer the question) | done; later changes dated in its change log |
 | `AGENTS.md`: starter rules, plus a rule after each mistake | `agent/AGENTS.md` (rules 9–12 added after observed mistakes) | done |
 | A data description the agent can digest | `common/data/README.md`, `README_auction.md` (copied to `agent/data/README.md`) | done |
-| Main analysis run step by step and by the agent alone | round 1, runs 3 and 4: same numerical output, different prose interpretations (appendix D04) | partial for the final project: completed on the earlier question only; all auction runs autonomous, and the round-1 mode comparison is confounded with Plan use |
+| Main analysis run step by step and by the agent alone | round 1, runs 3 and 4: same numerical output, different prose interpretations (appendix D04) | partial: done in round 1 only (same numbers, different readings); all auction runs were autonomous, so the main question has no workflow run. Plan use also differed between the two round-1 runs |
 | A list of the choices the agent made without asking | `results/report/choices_made.md` | done |
 | Headline number recomputed without the agent | `analysis/40_auction.py` (auction); `analysis/10–30` (round 1) | done |
 | The same question re-run in a fresh session, differences explained | auction run A4 (`why_different.md` §8, `mistakes.md` M03); round 1 runs 3–4 and forecasts 1–2 | done; the other free model (GLM-5.3-Flash Free) was not available, so one model only |

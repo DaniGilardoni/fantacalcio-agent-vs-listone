@@ -575,7 +575,7 @@ export default function App() {
 
                 <h3 className="appendix__group">Reflection</h3>
                 <details>
-                  <summary>What went wrong, and how I found out <span className="appendix__what">the agent’s errors (M01–M03) and process issues (P01–P05)</span></summary>
+                  <summary>What went wrong, and how I found out <span className="appendix__what">the agent’s errors (M01–M04) and process issues (P01–P05)</span></summary>
                   {data.reports.mistakes ? <Md text={data.reports.mistakes} /> : <Empty>Not exported.</Empty>}
                 </details>
 

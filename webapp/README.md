@@ -27,7 +27,7 @@ Grouped as Before the match (1–4), The match (5–6), After the match (7–9),
 | 4 | My expectation, your call (`#call`) | my expectation; the reader picks agent / draw / *listone* before seeing the result | `presentation.md` (The expectation) |
 | 5 | The result (`#result`) | real points per season against 1,000 random squads; seasons won, total gap against luck, the verdict and the reader's call | `auction/`, `presentation.md` (The decision) |
 | 6 | Inside the score (`#breakdown`) | players only one squad bought, per season; points by role; accuracy per player | `auction/`, `presentation.md` (Where the points came from, By role, Player by player) |
-| 7 | Post-match review (`#review`) | tabs: how the agent played (method per season), VAR check (verification), Cards M01–M03 (reflection) | `presentation.md` (How the agent played, VAR check, What went wrong) |
+| 7 | Post-match review (`#review`) | tabs: how the agent played (method per season), VAR check (verification), Cards M01–M04 (reflection) | `presentation.md` (How the agent played, VAR check, What went wrong) |
 | 8 | Full time (`#takeaways`) | what to trust, check, not trust; what I take to my auction | `presentation.md` (Full time, For my auction) |
 | 9 | Next challenge (`#next`) | what I would test next: more player information, a real auction with rival bids, steering and repeating the agent | `presentation.md` (Next challenge) |
 | | Evidence (`#appendix`) | grouped by setup, analysis, reflection, verification: the plan, the task and rules, the agent's methods and choices, `why_different.md`, `mistakes.md`, `observations.md` | as named |
