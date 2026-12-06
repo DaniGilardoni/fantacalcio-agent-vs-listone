@@ -22,7 +22,7 @@ OpenCode's workspace is this folder only. It contains the agent's rules (`AGENTS
 | `task.md` | Exact task text; filled by a script outside this folder |
 | `data/` | `clean.csv` + data README (copied in by a script outside this folder; not committed) |
 | `workspace/` | Where the agent writes its code, tables and `findings.json` (cleared after each collect) |
-| `opencode.json` | OpenCode settings for this folder: access to paths outside it and web fetching are denied; every shell command needs approval |
+| `opencode.json` | OpenCode settings for this folder: access to paths outside it and web fetching are denied; shell commands run without approval, except those blocked by deny rules (paths outside this folder, downloads, installs) |
 
 ## Run it (from the project root)
 

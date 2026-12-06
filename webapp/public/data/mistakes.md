@@ -86,14 +86,15 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 - **Stayed in its sandbox:** no path outside the sandbox in any command or file, no web call, no blocked command.
 - **No question asked** in any run (A1–A4), and no attempt to get the outcome of the predicted season.
 - **Its own validation was realistic in A1:** it expected its squads to reach 79 to 83% of the best possible on past seasons; in 2023-24 its squad reached 80%.
-- **Used games played, the one statistic round 1 found the price under-weights,** in all three runs, alongside the price.
+- **Used games played, the one statistic round 1 found the price under-weights,** in all four runs, alongside the price.
 
 ### Process issues in the auction test
 
-- **P07 — Plan mode skipped in all three runs.** OpenCode started every session in Build, even when I switched to Plan before typing; the brief asks for Plan first. All three runs were run the same way, so the comparison between seasons is not affected.
+- **P07 — Plan mode skipped in all four runs.** OpenCode started every session in Build, even when I switched to Plan before typing; the brief asks for Plan first. All four runs were run the same way, so neither the comparison between seasons nor the replication is affected.
 - **P08 — The project's Python path reached the agent.** The terminal that launched OpenCode had the project's virtual environment on its path, so `which python3` (A2) and sklearn warnings (A3) printed `/Users/…/AI_individual/.venv/…`. The agent never used it; the deny rules block `/Users`. Kept unchanged so all runs share one Python.
-- **P09 — Export and copy-back.** In A2 `/export` saved the transcript under the name of my prompt in the sandbox root; I moved it to `workspace/session.md` after checking the session id. In all three runs OpenCode was still open when I reported done, so I copied the workspace back by hand and checked it was identical.
+- **P09 — Export and copy-back.** In A2 `/export` saved the transcript under the name of my prompt in the sandbox root; I moved it to `workspace/session.md` after checking the session id. In all four runs OpenCode was still open when I reported done, so I copied the workspace back by hand and checked it was identical.
 - **P10 — My standing rules did not fit this task.** `AGENTS.md` rules 10 and 11 ("stop and ask" when a term is ambiguous; "use only the thresholds and comparisons stated in `task.md`, otherwise ask") were written for round 1, where every definition was fixed. The auction task says "use any method you think is best", so rule 11 contradicts it; the agent rightly ignored it and asked nothing. I kept the rules unchanged so all runs had the same instructions. Implication: standing rules have to match the kind of task; rules for "execute a fixed analysis" and rules for "design your own method" are different, and a rule the agent must ignore teaches it that rules are optional.
+- **P11 — The agent's folder README described the permissions wrongly.** `agent/README.md` told the agent "every shell command needs approval", true for round-1 run 3 only; in round-1 run 4 and all four auction runs shell commands ran without approval (deny rules only). All four auction agents read it (it is in each `session.md`). No visible effect: no run asked for or waited on an approval. Found while re-reading the A4 transcript; fixed in `agent/README.md` on 2026-12-06, after all runs. Implication: every file the agent reads is part of its instructions, so descriptive files have to be kept in step with the configuration they describe.
 
 ---
 

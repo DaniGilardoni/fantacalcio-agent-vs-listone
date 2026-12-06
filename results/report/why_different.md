@@ -102,14 +102,15 @@ Source: `results/auction/accuracy.csv`, `paired_players.csv`, `paired.json` (`pl
   season × role cells.)
 - **So the squads overlap.** The agent and listone squads share 12, 11 and 15 of 25 players;
   only 10 to 14 players a season can make a difference (section 2).
-- **It did use the right extra information.** All three runs put the price *and* last season's
+- **It did use the right extra information.** All four runs (the replication included) put the price *and* last season's
   statistics into the model, including games played last season (`pv_prev`). Round 1 of this
   project found that games played is the one statistic the price under-weights, and that it adds
   little: +0.014 of out-of-sample R² (appendix). A small extra signal gives a small extra edge,
   which is what section 3 finds.
-- **Three runs, three methods** (`mistakes.md`, M09): one ridge regression on all past seasons
+- **Four runs, four methods** (`mistakes.md`, M09): one ridge regression on all past seasons
   (2023-24); a per-role blend of ridge and games × fantamedia with older seasons and recency
-  weights (2024-25); one ridge on the last three seasons only (2025-26).
+  weights (2024-25); one ridge on the last three seasons only (2025-26); one Huber regression on
+  all five seasons (2025-26 again, section 8).
   The edge per player grows across the seasons (0.4, 2.3, 3.5 points), but with one run per
   season I cannot tell whether that comes from the method, from having more past seasons to
   learn from, or from the season itself.

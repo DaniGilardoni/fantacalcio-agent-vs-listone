@@ -89,7 +89,7 @@ Per player, the agent is slightly but really closer to the real points than the 
 - ok: 2025/26 rerun in a fresh session: as accurate, still beat the listone
 - ok: Stayed in its sandbox, no web
 - ok: My code built and scored every squad
-- no: Printed raw data rows in 2 of 3 runs
+- no: Printed raw data rows in 2 of 4 runs
 - mid: Never used Plan mode (OpenCode started in Build)
 
 ## What went wrong
