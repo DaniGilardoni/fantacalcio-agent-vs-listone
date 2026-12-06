@@ -160,6 +160,26 @@ See [Start here: open the web app](#start-here-open-the-web-app). No Python need
 
 **Review existing evidence first:** `python3 common/scripts/check_submission.py` uses only the standard library and committed files. To reproduce the saved auction computations after restoring the input data, run scripts 40 and 41 against the existing run folders. Launching OpenCode collects a **new stochastic experiment**, not an exact reproduction of an old session. The steps below are a full collection workflow; no new model run is needed to read or verify the submitted tables.
 
+### Reproduce every number without the agent (about 5 minutes)
+
+Needs only [uv](https://docs.astral.sh/uv/) and an internet connection; no OpenCode, no model, no account. The agent's saved predictions in `results/agent/` are re-scored by my code against the real seasons.
+
+```bash
+uv sync
+uv run python common/scripts/00_download.py   # public data, pinned mirror commit, every file hashed
+uv run python common/scripts/01_clean.py      # anonymised panel; fixed seed, so the same player codes
+uv run python analysis/40_auction.py          # squads, real points, verdict
+uv run python analysis/41_paired.py           # checks after scoring, replication
+uv run python analysis/10_panel.py && uv run python analysis/20_models.py && uv run python analysis/30_export.py
+uv run python analysis/90_crosscheck.py       # round 1, second computation route: must pass
+uv run python results/comparison/check_claims.py
+git diff --stat                               # if you cloned the repo: no result should change
+```
+
+Tested on 2026-12-06 from the submitted zip in an empty folder: `clean.csv` was byte-identical, and every result file matched the committed one except floating-point noise in the last digits of `results/auction/bets.csv`.
+
+### Collect new agent runs (a new experiment, not a reproduction)
+
 **Prerequisites:** [uv](https://docs.astral.sh/uv/), Node.js, [OpenCode](https://opencode.ai/download) (free models need no account or key).
 
 **Run, from the project root, in this order:**
