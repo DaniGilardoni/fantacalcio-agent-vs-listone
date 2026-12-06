@@ -1,16 +1,16 @@
 # Agent side
 
-An AI agent in OpenCode gets **only** the task and, in analysis sessions, the cleaned data. Two kinds of session: a *forecast* session (no data file; the agent predicts the results from the design) and an *analysis* session (the agent writes Python, runs it, and reports its findings).
+An AI agent in OpenCode receives its rules, task, data description and the input files prepared for that task. There are three variants: *forecast* (design-only prediction, no dataset), *analysis* (fixed statistical analysis of `clean.csv`) and *auction* (predict player values using `history.csv` and `auction.csv`). This is the prospective workspace guide, not the report of any completed run.
 
 | | |
 |---|---|
-| Interface | OpenCode, opened **in this folder** |
+| Interface | OpenCode, launched in a separate copy of this folder by `common/scripts/open_agent.sh` |
 | Models | GLM-5.3-Flash Free; DeepSeek V4.1 Flash Free; fallback GPT-OSS 20B via Ollama |
 | One run | one fresh OpenCode session |
 
 ## Isolation
 
-OpenCode's workspace is this folder only. It contains the agent's rules (`AGENTS.md`), the task (`task.md`), a copy of the cleaned data (`data/`) and an empty `workspace/`. Nothing else from the project is placed here. `task.md` states the question and the output format only.
+The launch script copies this folder to a separate working directory. It contains the rules (`AGENTS.md`), task (`task.md`), prepared inputs (`data/`) and output workspace (`workspace/`). Other project folders are not copied. Permissions and shell deny patterns are configured in `opencode.json`; a separate directory is not an operating-system sandbox.
 
 (This README is kept neutral on purpose: the agent can read it.)
 
@@ -20,8 +20,8 @@ OpenCode's workspace is this folder only. It contains the agent's rules (`AGENTS
 |---|---|
 | `AGENTS.md` | Standing rules, loaded by OpenCode at the start of every session |
 | `task.md` | Exact task text; filled by a script outside this folder |
-| `data/` | `clean.csv` + data README (copied in by a script outside this folder; not committed) |
-| `workspace/` | Where the agent writes its code, tables and `findings.json` (cleared after each collect) |
+| `data/` | Prepared inputs and README: `clean.csv` for analysis; `history.csv` + `auction.csv` for auction; README only for forecast. Inputs are not committed. |
+| `workspace/` | Code, tables and the task's output: `findings.json`, `forecast.json` or `valuation.json` |
 | `opencode.json` | OpenCode settings for this folder: access to paths outside it and web fetching are denied; shell commands run without approval, except those blocked by deny rules (paths outside this folder, downloads, installs) |
 
 ## Run it (from the project root)
@@ -35,12 +35,16 @@ uv run python common/scripts/sync_agent.py collect --variant forecast --season 2
 # analysis session (with data)
 uv run python common/scripts/sync_agent.py prepare
 
-sh common/scripts/open_agent.sh   # opens OpenCode in agent/, limited to this folder
+# alternatively, auction valuation for one target season
+uv run python common/scripts/sync_agent.py prepare --variant auction --season 2025_26
+
+sh common/scripts/open_agent.sh   # opens OpenCode in the separate copy of agent/
 #   /models -> GLM-5.3-Flash Free   (or DeepSeek V4.1 Flash Free)
 #   Plan mode first. Prompt: "Do the task in task.md."  Switch to Build when the plan is clear.
-#   Approve each tool call only if you can say what it does.
+#   In a workflow run, configure shell approval before starting; the current autonomous setup uses allow plus deny patterns.
 #   At the end: /export, save as workspace/session.md. Then quit OpenCode.
 uv run python common/scripts/sync_agent.py collect --model "GLM-5.3-Flash Free"
+# For the auction variant, collect with the same --variant auction --season 2025_26 flags and the actual model name.
 ```
 
 Repeat with a fresh session for each run. Each collected run keeps the agent's code, tables, `findings.json` or `forecast.json`, the transcript, a snapshot of the instructions it had (`_instructions/`) and `run_meta.json` (exact model, time, schema validation).

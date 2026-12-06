@@ -39,7 +39,7 @@ wheels = [
 ]
 
 [[package]]
-name = "churn-project"
+name = "fantacalcio-agent-evaluation"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

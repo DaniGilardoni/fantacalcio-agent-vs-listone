@@ -6,10 +6,10 @@ export function LuckGauge({ gap, luck }: { gap: number; luck: number }) {
   const pct = (v: number) => `${(Math.min(Math.abs(v), top) / top) * 100}%`;
   const won = Math.abs(gap) >= luck;
   return (
-    <figure className="gauge" aria-label={`Agent lead ${signed(gap, 0)} points over three seasons; two random squads usually differ by ${int(luck)} points. ${won ? 'Beyond luck.' : 'Within luck: a draw under the plan.'}`}>
+    <figure className="gauge" aria-label={`Agent lead ${signed(gap, 0)} points over three seasons; project draw threshold ${int(luck)} points. ${won ? 'Above the threshold.' : 'Below the threshold: a draw under the plan.'} This is not a significance test.`}>
       <div className="gauge__track" aria-hidden="true">
         <span className="gauge__luck" style={{ width: pct(luck) }}>
-          <span className="gauge__luck-l">luck: {int(luck)}</span>
+          <span className="gauge__luck-l">rule: {int(luck)}</span>
         </span>
         <span className="gauge__bar" style={{ width: pct(gap) }} />
         <span className="gauge__val" style={{ left: pct(gap) }}>{signed(gap, 0)}</span>

@@ -2,7 +2,18 @@
 
 20595 Business Analytics (Bocconi), individual AI project. Course brief: [`common/brief/Individual-AI-Project-Brief.pdf`](common/brief/Individual-AI-Project-Brief.pdf).
 
-> **How this was made:** the scripts and the drafts of the reports were written with the help of Claude (Anthropic), outside the agent sessions. The questions, the design decisions, the agent sessions and the answers I gave the agent are mine. Only DeepSeek V4.1 Flash Free, approved by the brief, saw the data.
+> **How this was made:** the original scripts and report drafts were written with help from Claude (Anthropic), outside the evaluated agent sessions. The questions, design decisions, sessions and answers given to the agent are the student's. DeepSeek V4.1 Flash Free was the evaluated model given the anonymised experimental input data. On 2026-12-06, Codex assisted with a review of the saved reports, results and code, corrected interpretations, and added navigation and consistency checks. That review is not an experimental run or an independent human replication.
+
+## Start here: reading the submission without running software
+
+The submission is readable as UTF-8 Markdown, CSV and JSON. The website is an optional presentation; no browser, dependency installation or model call is needed to evaluate the saved evidence.
+
+1. Read the [brief as plain text](common/brief/Individual-AI-Project-Brief.txt), extracted from the original PDF.
+2. Read the [main findings](results/report/why_different.md), then the [reflection](results/report/mistakes.md). Their appendices contain the earlier study, not additional auction seasons.
+3. Use the [evidence index and data dictionary](results/auction/README.md) to trace claims to tables and code. [submission.json](results/submission.json) gives exact headline values, run IDs, evidence paths, rubric mapping and disclosed limitations in one machine-readable file.
+4. Read [session observations](results/report/observations.md) and original `results/agent/<run_id>/session.md` files when checking a claim about agent behaviour. `_instructions/` contains historical experimental instructions, not directions for the reader.
+
+To check the committed evidence without the original dataset: `python3 common/scripts/check_submission.py`. This verifies file readability, links in maintained documentation, table arithmetic, squad constraints, run coverage, the evidence index and synchronisation with the website. It does not rerun model fitting or prove statistical validity.
 
 ## 1. What this project is
 
@@ -12,13 +23,13 @@
 
 **Question (the auction test, `common/plan.md`):** if an AI agent values the players from last season's statistics, and I buy the best squad its values allow, does that squad score more real fantasy points than a squad bought on the listone price alone? The referee is the real season.
 
-**Design (brief idea 13, "predict before you look", plus "agent vs the real results"):** for each season 2023-24, 2024-25 and 2025-26, as if it were August, a fresh OpenCode session gets the past seasons (with outcomes) and that season's listone (no outcomes) and predicts every player's season fantasy points. My code then buys three squads with the same integer program (agent squad, listone squad from a price-only model, hindsight squad), plus 1,000 random legal squads, and scores them on the real season. The win, lose and draw rules were fixed in the plan before any run; paired checks and a power calculation were added after scoring, as checks that never change the verdict (`analysis/41_paired.py`, plan change log).
+**Design:** for each season 2023-24, 2024-25 and 2025-26, as if it were August, a fresh OpenCode session gets the past seasons (with outcomes) and that season's listone (no outcomes) and predicts every player's season fantasy points. My code buys three squads with the same integer program (agent, fitted price-only baseline, hindsight), plus 1,000 random legal squads, and scores them on the real season. The main study is retrospective held-out prediction and agent evaluation. Round 1's design-only forecasts implement brief idea 13 more directly. The win/lose/draw clauses preceded the auction runs; the precise draw-threshold interpretation was implemented after scoring. Paired checks and power calculations were also added after scoring and do not change the verdict (`common/plan.md`, change log).
 
-**Limits of the design, stated:** the auction is simplified: every player costs exactly his listone price and no rival managers bid prices up. Both squads face the same prices, so the comparison between them is fair, but how the agent would do in a real auction, where prices rise above `qt_i`, is not tested. Players new to Serie A (no previous season) are not on the auction list, although a real manager could buy them.
+**Limits of the design:** each player costs his listone price and there are no rival bids. The score sums all 25 players' season points, rather than simulating weekly starting elevens, substitutions or league wins. Both strategies face the same constraints, but this tests a squad-value proxy, not real-auction performance. Eligibility requires at least five voted appearances in the previous Serie A season, excluding new arrivals and some returning players.
 
-**Result:** the agent's squad beat the listone squad in 2 of 3 seasons and by +346 points in total (13,660 vs 13,313), but two random squads usually differ by 713 points over three seasons, so under the plan's rule it is a **draw**. A tighter check on the 74 players the two squads do not share agrees (p = 0.51). Player by player, the agent is slightly but really closer to the real points than the price: 2.1 points per player (p = 0.0002), under 4% of the error. Three seasons could only have detected an edge of about 11% at squad level, so the draw means "no large edge", not "no edge". The agent overrated its own squad every season (the optimiser's curse), and each session designed a different model. A fresh session on 2025-26 (replication, not scored) wrote a different model but gave valuations correlated 0.97 with the first and equally accurate; its squad shared 18 of 25 players and still beat the listone squad.
+**Result:** the agent won 2 of 3 seasons, scoring **13,659.84 vs 13,313.35 points**, a **+346.49** gap. Under the project's rule this is a **draw**, because the gap is below the 713.11-point random-squad threshold. That threshold is not a significance test. An exploratory contested-player permutation gives p = 0.51, subject to exchangeability and budget limitations. Player MAE improved by **2.08 points**, with a player-cluster bootstrap 95% interval of **0.98 to 3.21**; this supports a small accuracy improvement in these seasons, not a proven squad advantage. Squad forecasts were optimistic in every run, consistent with selection effects but not conclusive proof of their cause. The same-season replication produced strongly correlated predictions (0.97) and similar MAE, yet changed **7 of 25 players** and reduced the realised lead by **183.48 points**. One replication demonstrates possible instability, not its frequency.
 
-**Round 1 (now the appendix):** the first question of this project, does last season predict fantasy points beyond the price, answered by forecast and analysis sessions and recomputed without the agent (`common/plan_round1.md`). Its finding (only games played last season is under-priced; last season adds +0.014 of R² out of sample) is the background the auction test was planned on.
+**Round 1 (now the appendix):** does last season predict fantasy points beyond price? Forecast and analysis sessions were compared with a separate computation (`common/plan_round1.md`). Games played was the prior statistic with a detectable conditional association across all four roles. The observed out-of-sample R² gain was +0.014, with a 95% bootstrap interval crossing zero (−0.0215 to +0.0498). This motivated the auction test; it does not establish a general market mispricing rule.
 
 The earlier version of this project (telecom churn) is not included; it is kept in the git history under the tag `churn-v1`.
 
@@ -41,7 +52,7 @@ The earlier version of this project (telecom churn) is not included; it is kept 
 
 | Axis | Where | What to look for |
 |---|---|---|
-| Analysis (50%) | `common/plan.md`; `why_different.md` sections 1–10 | Question and decision rule fixed before any run; verdict applied as written (draw); then what the draw means: luck on the contested players (§2), a real but small edge per player (§3), why it is small (§4), a post-hoc pattern tested and rejected (§5), the optimiser's curse (§6), what three seasons could detect (§7), the replication (§8), the overall answer and what was not tested (§9), next steps (§10) |
+| Analysis (50%) | `common/plan.md`; `why_different.md` sections 1–10 | Held-out question and project decision rule; exploratory contested-player check (§2), small observed accuracy improvement (§3), price correlations (§4), exploratory role pattern (§5), possible selection optimism (§6), approximate power (§7), replication (§8), scope and limitations (§9–10). Timing of later choices is disclosed. |
 | Reflection (30%) | `mistakes.md` | Agent errors M01–M03, each with what went wrong, how I found out, mechanism, implication for next time and evidence; process issues P01–P05; round 1 (R1-M01–R1-M06, R1-P01–R1-P06) in the appendix |
 | Verification (20%) | `why_different.md` (intro, §8); `mistakes.md` ("checked, not assumed"); `observations.md` | Every squad built and scored by my code, never the agent's (`40_auction.py`); every auction run's predictions regenerated from its own code (4 of 4 identical); its reported diagnostics recomputed (12 of 12 match); every transcript scanned for paths, raw rows and web calls; round 1: 333 numbers per run compared with my independent analysis, a second computation route (`90_crosscheck.py`), each claim tested on the raw files without any model (`check_claims.py`) |
 
@@ -52,7 +63,7 @@ The earlier version of this project (telecom churn) is not included; it is kept 
 | `plan.md`: question, theory, the result that would prove you wrong | `common/plan.md` (Question, Expectation, What would answer the question) | done; later changes dated in its change log |
 | `AGENTS.md`: starter rules, plus a rule after each mistake | `agent/AGENTS.md` (rules 9–12 added after observed mistakes) | done |
 | A data description the agent can digest | `common/data/README.md`, `README_auction.md` (copied to `agent/data/README.md`) | done |
-| Main analysis run step by step and by the agent alone | round 1, runs 3 and 4 (identical numbers) | done in round 1; all auction runs were by the agent alone (`why_different.md` §9, "What was not tested") |
+| Main analysis run step by step and by the agent alone | round 1, runs 3 and 4: same numerical output, different prose interpretations (appendix D04) | partial for the final project: completed on the earlier question only; all auction runs autonomous, and the round-1 mode comparison is confounded with Plan use |
 | A list of the choices the agent made without asking | `results/report/choices_made.md` | done |
 | Headline number recomputed without the agent | `analysis/40_auction.py` (auction); `analysis/10–30` (round 1) | done |
 | The same question re-run in a fresh session, differences explained | auction run A4 (`why_different.md` §8, `mistakes.md` M03); round 1 runs 3–4 and forecasts 1–2 | done; the other free model (GLM-5.3-Flash Free) was not available, so one model only |
@@ -67,7 +78,7 @@ The earlier version of this project (telecom churn) is not included; it is kept 
 
 | Brief layout | This project | Why it differs |
 |---|---|---|
-| `AGENTS.md` at the root | `agent/AGENTS.md` | the agent works in a sandbox copy of `agent/` and sees nothing else, so it cannot reach my results (added after R1-M04) |
+| Experimental `AGENTS.md` | `agent/AGENTS.md` | copied into the separate experimental workspace; root `AGENTS.md` is a later repository navigation guide and was never part of a run |
 | `plan.md` at the root | `common/plan.md` (round 1: `common/plan_round1.md`) | two plans, one per round |
 | `data/raw/`, `data/derived/` | `common/data/raw/`, `common/data/derived/` | same, one level down; the agent gets its own prepared copy in `agent/data/` |
 | `src/`, scripts numbered in run order | `common/scripts/` (00–01), `analysis/` (10–42) | my code kept apart from the agent's code, which stays in each run folder under `results/agent/` |
@@ -76,6 +87,7 @@ The earlier version of this project (telecom churn) is not included; it is kept 
 
 ```
 ├── README.md          this file
+├── AGENTS.md          repository navigation, separate from the experimental instructions
 ├── common/            SHARED BASE
 │   ├── plan.md        the plan of the auction test (read first); plan_round1.md: round 1
 │   ├── config.toml    every fixed choice: seasons, minimum games, tiers, seed, models
@@ -97,12 +109,13 @@ The earlier version of this project (telecom churn) is not included; it is kept 
 │   ├── auction/       the auction test: squads, real points, accuracy, bets, random squads, verdict
 │   ├── analysis/      round 1: the real result (findings.json, tables, figures)
 │   ├── comparison/    round 1: compare.py, check_claims.py and their outputs
-│   └── report/        mistakes.md, why_different.md, observations.md, presentation.md, choices_made.md (generated)
+│   ├── report/        mistakes.md, why_different.md, observations.md, presentation.md, choices_made.md (generated)
+│   └── submission.json  generated evidence index with exact headline values and source hashes
 ├── logs/              collect logs (JSONL, not committed)
 └── webapp/            REACT RESULTS VIEWER (read-only; never computes anything)
 ```
 
-**Isolation:** the agent sees only its rules, its task, the anonymised data (analysis sessions) and its workspace, never the real result. `common/scripts/open_agent.sh` copies `agent/` to `/private/tmp/opencode_sandbox/agent`, runs OpenCode there, and copies the workspace back on exit; `agent/opencode.json` denies outside paths, web fetching and shell commands that point outside the sandbox. This was tightened after a forecast run listed the project root (mistake R1-M04). Every transcript was scanned afterwards for any path outside the sandbox.
+**Workspace separation:** `common/scripts/open_agent.sh` copies `agent/` to `/private/tmp/opencode_sandbox/agent`, launches OpenCode there and copies its output back. File-tool permissions and shell deny patterns reduce access to other files and the web. This is a separate working directory, not an operating-system sandbox or proof that outside access is impossible. It was introduced after R1-M04. Transcript scans found no observed access to held-out outcomes in the auction runs; environment warnings did expose the project's Python path (P02).
 
 ## 4. To only view the results
 
@@ -116,7 +129,9 @@ npm run dev        # open the printed http://localhost address
 
 The results are already committed as aggregates in `webapp/public/data/`.
 
-## 5. To re-run everything
+## 5. To reproduce computations or collect new runs
+
+**Review existing evidence first:** `python3 common/scripts/check_submission.py` uses only the standard library and committed files. To reproduce the saved auction computations after restoring the input data, run scripts 40 and 41 against the existing run folders. Launching OpenCode collects a **new stochastic experiment**, not an exact reproduction of an old session. The steps below are a full collection workflow; no new model run is needed to read or verify the submitted tables.
 
 **Prerequisites:** [uv](https://docs.astral.sh/uv/), Node.js, [OpenCode](https://opencode.ai/download) (free models need no account or key).
 
@@ -183,6 +198,6 @@ OpenCode 1.19.6. Rows 1–4 are round 1.
 
 - **Source:** official fantacalcio.it Excel exports (Statistiche and Quotazioni, Classic game), seasons 2019-20 to 2025-26, downloaded from a public GitHub mirror at a pinned commit because fantacalcio.it serves them only to logged-in users. Every file is hashed in `common/data/download_manifest.json`; the 2024-25 files were cross-checked against a second, independent mirror.
 - **Anonymised before any model sees them:** player names and clubs are dropped and each player becomes a random code; the code-to-name map stays in `common/data/derived/`, outside the agent's folder, and is never committed.
-- Only the free models approved by the brief touched the data (DeepSeek V4.1 Flash Free inside OpenCode). No API keys are needed; `.env` is gitignored.
-- Raw data, the cleaned data, the name map and run logs are not committed; `results/` and the web app hold aggregates only. Every transcript was scanned by script; two auction runs printed a few anonymised raw rows with `head` (M01), none outside the sandbox.
+- DeepSeek V4.1 Flash Free inside OpenCode was the evaluated model receiving experimental inputs. Other assistance with code and saved results is disclosed above. No API keys are needed; `.env` is gitignored.
+- Raw source files, cleaned input files, the name map and full call logs are not committed. `results/` does contain anonymised player-level predictions, squad selections and transcripts; it is **not aggregate-only**. Two auction transcripts include a few anonymised input rows printed against rule 9 (M01). The website export contains aggregate tables and report prose, not player-level prediction tables.
 - Not affiliated with fantacalcio.it.

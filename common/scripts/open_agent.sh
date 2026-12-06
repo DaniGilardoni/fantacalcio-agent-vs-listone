@@ -4,8 +4,9 @@
 # Why: in the forecast run of 2026-12-01 (season 2021_22) the agent's first shell command listed the
 # project root, outside agent/. `external_directory: deny` in opencode.json covers OpenCode's file
 # tools, not shell commands. So the agent now runs in a copy of agent/ that has no project folders
-# around it, every shell command needs approval ("bash": "ask"), and AGENTS.md rule 12 forbids
-# looking outside the folder.
+# around it, and AGENTS.md rule 12 forbids looking outside the folder. Shell approval behaviour
+# comes from agent/opencode.json (currently allow with deny patterns; workflow run 3 used ask).
+# This is directory separation, not an operating-system sandbox.
 #
 # Flow: agent/ -> $SANDBOX (fresh copy) -> OpenCode runs there -> on exit, $SANDBOX/workspace/ is
 # copied back into agent/workspace/ for sync_agent.py collect.

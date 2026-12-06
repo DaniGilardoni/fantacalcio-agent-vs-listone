@@ -117,10 +117,10 @@ function Decision({ auction, text, call, onReset }: { auction: Auction; text: st
     <div className="decision">
       <div className="decision__scores" {...rv(1)}>
         <MatchScore minute="Seasons won" home="Agent" away="Listone" agent={String(v.agent_wins)} real={String(v.seasons_compared - v.agent_wins)} verdict="two of three" ok />
-        <MatchScore minute="Real points, three seasons" home="Agent" away="Listone" agent={int(tot('agent'))} real={int(tot('listone'))} verdict="within luck" ok={null} />
+        <MatchScore minute="Real points, three seasons" home="Agent" away="Listone" agent={fmt(tot('agent'), 2)} real={fmt(tot('listone'), 2)} verdict="draw under the rule" ok={null} />
       </div>
       <div className="decision__luck" {...rv(2)}>
-        <h3>More than luck?</h3>
+        <h3>The project's draw threshold</h3>
         <LuckGauge gap={v.total_gap} luck={v.typical_random_diff_total} />
         <p>{emph(text)}</p>
       </div>
@@ -365,7 +365,7 @@ export default function App() {
             <Chapter id="agent" n={3} eyebrow="The harness and the data" title="Meet the agent" intro={<p className="lead">{prose(body(/^the harness/i))}</p>}>
               <div {...rv(1)}><Harness parts={items(body(/^the harness/i))} /></div>
               <div className="pitchband" {...rv(2)}>
-                <h3>What it could see: six seasons of listone</h3>
+                <h3>The full dataset: six seasons of listone</h3>
                 <p>{prose(body(/^the data/i))}</p>
                 {sum ? (
                   <>
@@ -373,7 +373,7 @@ export default function App() {
                       <div className="stat"><span className="stat__n"><CountUp to={sum.n_rows} /></span><span className="stat__l">player-seasons</span></div>
                       <div className="stat"><span className="stat__n"><CountUp to={sum.n_players} /></span><span className="stat__l">players</span></div>
                       <div className="stat"><span className="stat__n"><CountUp to={sum.seasons.length} /></span><span className="stat__l">seasons, {seasonLabel(sum.seasons[0])} to {seasonLabel(sum.seasons[sum.seasons.length - 1])}</span></div>
-                      <div className="stat"><span className="stat__n"><CountUp to={sum.share_zero_apps * 100} decimals={0} suffix="%" /></span><span className="stat__l">bought, then never played</span></div>
+                      <div className="stat"><span className="stat__n"><CountUp to={sum.share_zero_apps * 100} decimals={0} suffix="%" /></span><span className="stat__l">eligible rows with no voted appearances</span></div>
                     </div>
                     <ul className="squad">
                       {ROLES.map((r) => (
@@ -398,7 +398,7 @@ export default function App() {
               </div>
             </Chapter>
 
-            <Chapter id="result" n={5} tone="pitch" eyebrow="Real points of each squad" title="The result" intro={<p className="lead">The agent won two seasons of three. The referee asks a harder question: could chance alone do that?</p>}>
+            <Chapter id="result" n={5} tone="pitch" eyebrow="Real points of each squad" title="The result" intro={<p className="lead">The agent won two seasons of three. Its total lead falls below the project's draw threshold; a squad-level advantage was not established.</p>}>
               {auction ? (
                 <>
                   <div {...rv(1)}><SeasonsChart squads={auction.result.summary} random={auction.result.random} /></div>
@@ -547,7 +547,7 @@ export default function App() {
 
                 <h3 className="appendix__group">The setup</h3>
                 <details>
-                  <summary>The plan <span className="appendix__what">question, design and win/draw rule, fixed before any run, with a dated change log</span></summary>
+                  <summary>The plan <span className="appendix__what">original question and rule, with dated amendments and the later threshold interpretation</span></summary>
                   {data.reports.plan ? <Md text={data.reports.plan} /> : <Empty>Not exported.</Empty>}
                 </details>
                 <details>
@@ -596,7 +596,7 @@ export default function App() {
           <p>
             Data: official fantacalcio.it Statistiche and Quotazioni exports (Classic), seasons 2019/20 to 2025/26, via a pinned public mirror,
             anonymised before any model saw them. Agent: OpenCode with {Array.from(new Set(auction?.runs.map((r) => r.model).filter(Boolean) ?? [])).join(', ') || 'free models'}, in a
-            sandbox outside the project. Squads built and scored without the agent: Python, pandas and SciPy, code written with help from Claude. No player names or codes on this page.
+            separate workspace outside the project. Squads built and scored outside the evaluated sessions: Python, pandas and SciPy, original code written with help from Claude. Codex assisted with a later review of saved results, wording and consistency checks. No player-level prediction tables are displayed here.
           </p>
           <p className="colophon__meta">20595 Business Analytics, Bocconi. Not affiliated with fantacalcio.it.</p>
         </div>

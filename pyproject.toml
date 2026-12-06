@@ -1,7 +1,7 @@
 [project]
-name = "churn-project"
+name = "fantacalcio-agent-evaluation"
 version = "0.1.0"
-description = "20595 Business Analytics individual project: churn diagnosis, AI agent vs my own analysis"
+description = "20595 Business Analytics: Fantacalcio auction predictions, agent evaluation and verification"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

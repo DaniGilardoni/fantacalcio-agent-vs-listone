@@ -11,14 +11,14 @@ A. Squad level, on the contested players only (the players in one squad but not 
    - permutation test: within each season x role, the agent-only and listone-only players (same number per
      role, because both squads are 3/8/8/6 and share the rest) are pooled and randomly re-split; the
      null distribution of the total gap is "which side got which contested player is luck".
-     Limit: a re-split can break the 500-credit budget; the two sides cost the same or nearly the same in
-     the real squads (bets.csv), so this is ignored.
+     Limits: assumes exchangeable labels despite non-random selection; a re-split can break the budget.
+     Similar observed costs do not fix that. This is exploratory, not a strategy-level randomised test.
    - bootstrap 95% interval of the total gap: resample players with replacement within each season x role x side.
    - per role (exploratory: chosen after seeing the midfield gap, why_different.md section 5; 4 roles, so compare p with 0.05 / 4 = 0.0125).
 B. Player level, every auction-list player: d = |agent error| - |listone error| (negative = agent closer).
    Per season: mean d, paired t-test, Wilcoxon signed-rank, share of players where the agent is closer.
-   Pooled over three seasons: paired t-test and a bootstrap interval clustered by player_key (the same
-   player can appear in more than one season).
+   Pooled over three seasons: unclustered t/Wilcoxon p-values (descriptive sensitivity checks) and a
+   bootstrap interval clustered by player_key (primary interval; still not team/season clustered).
 C. Power: the smallest true gap this design could detect (two-sided 5%, 80% power), the number of seasons
    needed to detect a gap the size of the one observed, and the chance the plan's rule calls a win for a given
    true gap. Normal approximation with the permutation-null sd from A.
@@ -186,7 +186,9 @@ def typical_random_total() -> float:
 
 def power(total: dict, per_season: dict, threshold: float) -> dict:
     """What this test could detect. Normal approximation; the luck sd is the permutation-null sd of the gap
-    (contested players re-split at random). Ignores the plan's '2 of 3 seasons' clause (it only makes a win harder)."""
+    (contested players re-split at random). Ignores the plan's '2 of 3 seasons' clause (it only makes a win harder).
+    mde_per_season is for a standalone ONE-season test, not mde_total / n_seasons. The season-count
+    extrapolation assumes independent, similarly variable seasons and a true effect equal to the observed gap."""
     z = stats.norm.ppf(0.975) + stats.norm.ppf(0.80)
     sd_t = total["perm_null_sd"]
     sd_s = float(np.mean([v["perm_null_sd"] for v in per_season.values()]))
@@ -260,7 +262,8 @@ def main() -> None:
     pw = power(total, per_season, typical_random_total())
     print(f"C. Power (normal approximation, luck sd from the permutation null):\n"
           f"   smallest true total gap detectable (two-sided 5%, 80% power): {pw['mde_total']:.0f} points over three seasons "
-          f"({pw['mde_total_pct_of_listone']:.1f}% of the listone squads' total); per season {pw['mde_per_season']:.0f}\n"
+          f"({pw['mde_total_pct_of_listone']:.1f}% of the listone squads' total; {pw['mde_total'] / len(seasons):.0f} per season on average); "
+          f"standalone one-season MDE {pw['mde_per_season']:.0f}\n"
           f"   seasons needed to detect the observed gap per season ({pw['observed_gap_per_season']:+.0f}): about {pw['seasons_needed_for_observed']:.0f}\n"
           f"   chance the plan's rule (total gap > {pw['plan_threshold']:.0f}) calls a win if the true gap were: "
           + ", ".join(f"{k} -> {v:.0%}" for k, v in pw["plan_rule_win_prob"].items()))

@@ -1,6 +1,6 @@
 # Results viewer (React)
 
-A read-only, static web app that presents the project as a one-page interactive website in ten chapters. It computes nothing: it only reads the files in `public/data/`, which hold aggregates and reports, never player rows, names or player codes.
+A read-only, static web app that presents the project as a one-page interactive website. It reads aggregate tables and report prose from `public/data/` and calculates display summaries; it does not fit models or score new squads. Player-level prediction tables are not exported. For evaluation without JavaScript, read the root README, `results/report/` and `results/submission.json`.
 
 ## View
 
@@ -32,7 +32,7 @@ Grouped as Before the match (1–4), The match (5–6), After the match (7–9),
 | 9 | Next challenge (`#next`) | what I would test next: more player information, a real auction with rival bids, steering and repeating the agent | `presentation.md` (Next challenge) |
 | | Evidence (`#appendix`) | grouped by setup, analysis, reflection, verification: the plan, the task and rules, the agent's methods and choices, `why_different.md`, `mistakes.md`, `observations.md` | as named |
 
-Wording lives in `results/report/presentation.md` (one `##` section per block, named above), so it can be edited without touching code. Every block shows a plain message when its file is missing. Round 1 is not on the site; it stays in `results/report/`.
+Most wording lives in `results/report/presentation.md` (one `##` section per block, named above); some labels also live in the React components. Every block shows a plain message when its file is missing. The main narrative covers only the auction; the full reports in Evidence retain their round-1 appendices.
 
 **Design.** Matchday-programme theme: pitch green with chalk lines, programme paper, gold credit coins, referee cards. Role colours (P/D/C/A) and the two chart series were checked with a colour-blindness validator; the role letter is always printed next to the colour. Charts are inline SVG with hover and keyboard tooltips; on phones they scroll sideways inside their card instead of shrinking. Not affiliated with fantacalcio.it; no logos or brand assets are used.
 
@@ -44,4 +44,4 @@ From the project root, after `results/` changes:
 uv run python webapp/scripts/export_data.py
 ```
 
-It empties `public/data/`, then writes the auction results (`auction/`: per-season scores, bets, points by role, accuracy), `summary.json` from the analysis tables, and copies the reports, the plan, the task and the rules. Round 1 is not exported. No rows, player codes, prompts or raw model output.
+It replaces the generated contents of `public/data/`, writes aggregate auction tables and `summary.json`, and copies the reports, plan, task and rules. Original player-level predictions and transcripts are not exported. Report appendices do include round-1 discussion. Run `python3 common/scripts/check_submission.py` afterward to check source/export agreement.

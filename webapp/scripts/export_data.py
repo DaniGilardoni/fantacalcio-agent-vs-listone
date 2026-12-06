@@ -10,8 +10,9 @@ Copies:   the reports in results/report/, common/plan.md, the agent's auction ta
 Computes: summary.json: counts by season x role and by role x price tier, from the analysis tables
           (results/analysis/tables/10_*.csv). Aggregates only.
 Writes:   manifest.json listing what exists, so the app can show empty states for the rest.
-Never copies data rows, player keys, raw model output or prompts. Round 1 is not exported: the site
-shows only the auction test; round 1 stays in the reports.
+Never copies player-level input/prediction tables or full transcripts. It does export the task text,
+rules, quoted method descriptions and report prose. The main site narrative is the auction test;
+the copied reports retain their round-1 appendices.
 """
 from __future__ import annotations
 
