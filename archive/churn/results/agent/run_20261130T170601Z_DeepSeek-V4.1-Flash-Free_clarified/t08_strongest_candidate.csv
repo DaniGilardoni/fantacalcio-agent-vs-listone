@@ -1,2 +1,0 @@
-order,combination,n_cell,churn_rate,ratio_to_baseline,ci_low,ci_high,p_vs_baseline_onesided,expected_main_effects,ratio_obs_to_expected,p_vs_expected_onesided,lrt_interaction_p,min_marginal_p,max_marginal_ratio,q_vs_expected_bh
-4,PhoneService=No;InternetService=DSL;OnlineBackup=Yes;TechSupport=No,94,0.23404255319148937,1.6382978723404256,0.15994219953344968,0.32902698998332947,0.012156724545201216,0.1452439390778909,1.6113756944169482,0.014578903998029313,0.11177833979505553,1.778040498499895e-30,1.770114942528736,0.9705305774328967

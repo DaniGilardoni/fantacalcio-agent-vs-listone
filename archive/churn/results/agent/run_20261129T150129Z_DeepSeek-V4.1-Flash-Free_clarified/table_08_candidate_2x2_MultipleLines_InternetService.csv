@@ -1,5 +1,0 @@
-col_a,val_a,col_b,val_b,n,churns,churn_rate,mean_tenure
-MultipleLines,Yes,InternetService,Fiber optic,1336,359,0.2687125748502994,53.118263473053894
-MultipleLines,Yes,InternetService,not Fiber optic,802,31,0.03865336658354115,55.78428927680798
-MultipleLines,not Yes,InternetService,Fiber optic,424,91,0.21462264150943397,45.216981132075475
-MultipleLines,not Yes,InternetService,not Fiber optic,1365,80,0.05860805860805861,48.52307692307692

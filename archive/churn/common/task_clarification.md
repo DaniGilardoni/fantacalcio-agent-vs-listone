@@ -1,1 +1,0 @@
-A combination qualifies when its churn rate is clearly above the low-risk baseline and also higher than its services' churn rates would predict together (the combination adds risk beyond its parts); a service may be elevated on its own.

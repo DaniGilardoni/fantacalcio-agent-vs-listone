@@ -1,3 +1,0 @@
-combination_key,combination,agent_runs_total,runs_reporting,runs_flagged,share_flagged,churn_rate_mean,churn_rate_sd,churn_rate_min,churn_rate_max,n_min,n_max
-internetservice=fiber optic & onlinesecurity=no & techsupport=no,InternetService=Fiber optic & OnlineSecurity=No & TechSupport=No,2,1,0,0.0,0.37621,,0.37621,0.37621,723,723
-onlinesecurity=no & techsupport=no,OnlineSecurity=No & TechSupport=No,2,1,0,0.0,0.321503,,0.321503,0.321503,958,958

@@ -1,6 +1,6 @@
 # Presentation: one slide per section
 
-> Short text for each slide of the results page (`webapp/`), told as a match: the agent's squad against the *listone*'s, with the real season as referee. The full evidence stays in `observations.md`, `common/plan.md` and the round-1 reports (the page's appendix).
+> Short text for each slide of the results page (`webapp/`), told as a match: the agent's squad against the *listone*'s, with the real season as referee. The full evidence stays in `observations.md`, `common/plan.md` and the other reports (the page's appendix).
 
 ## The game
 
@@ -151,8 +151,11 @@ What I take to my own auction next August.
 
 ## Next challenge
 
-Fix these problems and move closer to a real auction.
+First, fix the problems this test found.
 
-- **More about the players:** new arrivals, also from other leagues, their teams, transfers and injuries.
-- **A real auction:** several managers bidding, prices rising above the *listone*. A volatile setting where every choice has to anticipate the others: it could be where an agent like this helps most.
+- **More about the players:** the factors outside last season's statistics that shape a player's season: growth of young players, injuries, the team and its stadium, the national team, the contract, transfers, and new arrivals, also from other leagues.
 - **Steer it, then repeat it:** a step-by-step run used as the plan for the next, many runs in parallel, and other models to see whether one finds an edge the others miss.
+
+## The real test
+
+Then the real test: **a real auction.** Several managers bidding, prices rising above the *listone*, every choice having to anticipate what the others will do. An extremely volatile setting, where many things change at once and there is no time to think them all through. That is where I believe an agent like this can be most powerful: with the right data and a fixed method, it can keep track of far more than a manager can at the table.

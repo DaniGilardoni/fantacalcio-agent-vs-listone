@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Auction, AuctionAccuracy, AuctionBet, AuctionByRole, AuctionResult, ClaimCheck, ComparisonSummary, Findings, Forecast, ForecastItem, ForecastScore, Manifest, ReportData, Summary } from './types';
+import type { Auction, AuctionAccuracy, AuctionBet, AuctionByRole, AuctionResult, Manifest, ReportData, Summary } from './types';
 
 const BASE = `${import.meta.env.BASE_URL}data/`;
 
@@ -44,18 +44,7 @@ async function loadAuction(m: Manifest['auction']): Promise<Auction | null> {
 async function loadReport(): Promise<ReportData | null> {
   const manifest = await getJSON<Manifest>('manifest.json');
   if (!manifest) return null;
-  const c = manifest.comparison;
-  const [auction, real, summary, forecasts, agentFindings, scores, detail, compSummary, claims] = await Promise.all([
-    loadAuction(manifest.auction ?? null),
-    getJSON<Findings>(manifest.analysis),
-    getJSON<Summary>(manifest.summary),
-    Promise.all(manifest.forecasts.map((r) => getJSON<Forecast>(r.file))),
-    Promise.all(manifest.analyses.map((r) => getJSON<Findings>(r.file))),
-    getJSON<ForecastScore[]>(c.forecast_scores),
-    getJSON<ForecastItem[]>(c.forecast_detail),
-    getJSON<ComparisonSummary[]>(c.summary),
-    getJSON<ClaimCheck[]>(c.claims),
-  ]);
+  const [auction, summary] = await Promise.all([loadAuction(manifest.auction ?? null), getJSON<Summary>(manifest.summary)]);
   const keys = Object.keys(manifest.reports) as (keyof Manifest['reports'])[];
   const texts = await Promise.all(keys.map((k) => getText(manifest.reports[k])));
   const reports: ReportData['reports'] = {};
@@ -63,22 +52,7 @@ async function loadReport(): Promise<ReportData | null> {
     const t = texts[i];
     if (t) reports[k] = t;
   });
-  return {
-    manifest,
-    auction,
-    real,
-    summary,
-    forecasts: forecasts.filter((f): f is Forecast => !!f).sort((a, b) => b.season.localeCompare(a.season)),
-    agents: manifest.analyses.flatMap((run, i) => {
-      const f = agentFindings[i];
-      return f ? [{ run, findings: f }] : [];
-    }),
-    scores: scores ?? [],
-    detail: detail ?? [],
-    compSummary: compSummary ?? [],
-    claims: claims ?? [],
-    reports,
-  };
+  return { manifest, auction, summary, reports };
 }
 
 export function useReport(): { data: ReportData | null; loading: boolean } {

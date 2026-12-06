@@ -255,11 +255,11 @@ Source: `results/auction/paired.json` (`replication`), `summary.csv` (`agent_rer
 
 ## 10. Next challenge
 
-The next step would be to fix these problems and move closer to a real auction:
-- **Much more information about players:** players new to Serie A, including those coming from other leagues, their teams, transfers and injuries. In this test none of these were in the data.
-- **A real auction:** several managers bidding, with prices rising above the *listone*. In this test every player cost his *listone* price and nobody bid against the agent.
+First, fix the problems this test found:
+- **Much more information about players:** the factors outside last season's statistics that shape a player's season: the growth of young players, injuries, the team and its stadium, the national team, the contract, transfers, and players new to Serie A, including those coming from other leagues. In this test none of these were in the data.
+- **Steer it, then repeat it:** a step-by-step run used as the plan for the next one, many runs in parallel, and other models (see "What was not tested" above).
 
-That is an extremely volatile setting, where every choice also has to anticipate what the other managers will do. It could be where an agent like this is most useful, and it would be the real test of whether it gives a manager an edge.
+Then the real test: **a real auction.** Several managers bidding, prices rising above the *listone*, every choice having to anticipate what the others will do. In this test every player cost his *listone* price and nobody bid against the agent. An extremely volatile setting, where many things change at once and there is no time to think them all through: that is where I believe an agent like this can be most powerful, with the right data and a fixed method. It would also be the real test of whether it gives a manager an edge.
 
 ## Appendix: round 1 (the previous question)
 

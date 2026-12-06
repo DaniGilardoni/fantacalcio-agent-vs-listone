@@ -1,69 +1,6 @@
 {
- "generated_at": "2026-12-06T21:42:33+00:00",
- "analysis": "analysis.json",
+ "generated_at": "2026-12-06T21:54:08+00:00",
  "summary": "summary.json",
- "forecasts": [
-  {
-   "run_id": "run_20261201T150353Z_DeepSeek-V4.1-Flash-Free_forecast_2025_26",
-   "model": "DeepSeek V4.1 Flash Free",
-   "season": "2025_26",
-   "schema_valid": true,
-   "file": "agent/run_20261201T150353Z_DeepSeek-V4.1-Flash-Free_forecast_2025_26/forecast.json",
-   "notes": "agent/run_20261201T150353Z_DeepSeek-V4.1-Flash-Free_forecast_2025_26/forecast_notes.md"
-  },
-  {
-   "run_id": "run_20261201T153320Z_DeepSeek-V4.1-Flash-Free_forecast_2021_22",
-   "model": "DeepSeek V4.1 Flash Free",
-   "season": "2021_22",
-   "schema_valid": true,
-   "file": "agent/run_20261201T153320Z_DeepSeek-V4.1-Flash-Free_forecast_2021_22/forecast.json",
-   "notes": null
-  }
- ],
- "analyses": [
-  {
-   "run_id": "run_20261201T212758Z_DeepSeek-V4.1-Flash-Free",
-   "model": "DeepSeek V4.1 Flash Free",
-   "mode": "workflow: every shell command approved by me",
-   "schema_valid": true,
-   "file": "agent/run_20261201T212758Z_DeepSeek-V4.1-Flash-Free/findings.json"
-  },
-  {
-   "run_id": "run_20261201T214848Z_DeepSeek-V4.1-Flash-Free",
-   "model": "DeepSeek V4.1 Flash Free",
-   "mode": "agent end to end: shell allowed, automatic deny rules",
-   "schema_valid": true,
-   "file": "agent/run_20261201T214848Z_DeepSeek-V4.1-Flash-Free/findings.json"
-  },
-  {
-   "run_id": "run_20261201T224601Z_DeepSeek-V4.1-Flash-Free_auction_2023_24",
-   "model": "DeepSeek V4.1 Flash Free",
-   "mode": null,
-   "schema_valid": true,
-   "file": null
-  },
-  {
-   "run_id": "run_20261201T225344Z_DeepSeek-V4.1-Flash-Free_auction_2024_25",
-   "model": "DeepSeek V4.1 Flash Free",
-   "mode": null,
-   "schema_valid": true,
-   "file": null
-  },
-  {
-   "run_id": "run_20261201T230251Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
-   "model": "DeepSeek V4.1 Flash Free",
-   "mode": null,
-   "schema_valid": true,
-   "file": null
-  },
-  {
-   "run_id": "run_20261203T163352Z_DeepSeek-V4.1-Flash-Free_auction_2025_26",
-   "model": "DeepSeek V4.1 Flash Free",
-   "mode": null,
-   "schema_valid": true,
-   "file": null
-  }
- ],
  "auction": {
   "result": "auction/auction.json",
   "accuracy": "auction/accuracy.json",
@@ -198,14 +135,6 @@
    }
   ]
  },
- "comparison": {
-  "forecast_scores": "forecast_scores.json",
-  "forecast_detail": "forecast_detail.json",
-  "recall_check": "recall_check.json",
-  "run_variation": "run_variation.json",
-  "summary": "comparison_summary.json",
-  "claims": "claims_check.json"
- },
  "reports": {
   "presentation": "presentation.md",
   "why_different": "why_different.md",
@@ -213,8 +142,6 @@
   "observations": "observations.md",
   "plan": "plan.md",
   "task": "task.md",
-  "task_round1": "task_round1.md",
-  "plan_round1": "plan_round1.md",
   "rules": "rules.md"
  }
 }

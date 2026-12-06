@@ -23,6 +23,7 @@ const CHAPTERS = [
   ['breakdown', 'Inside the score', 'The match'],
   ['review', 'Post-match', 'After the match'],
   ['takeaways', 'Takeaways', 'After the match'],
+  ['next', 'Next challenge', 'After the match'],
   ['appendix', 'Evidence', 'Evidence'],
 ] as const;
 const CHAPTER_IDS = CHAPTERS.map(([id]) => id);
@@ -497,7 +498,7 @@ export default function App() {
               </div>
             </Chapter>
 
-            <Chapter id="takeaways" n={8} tone="paper" eyebrow="What to trust, what I take to my auction, what comes next" title="Full time" intro={<p className="lead">{prose(body(/^full time/i))}</p>}>
+            <Chapter id="takeaways" n={8} tone="paper" eyebrow="What to trust, and what I take to my auction" title="Full time" intro={<p className="lead">{prose(body(/^full time/i))}</p>}>
               <div className="verdicts">
                 {(['trust', 'check', 'distrust'] as const).map((k, i) => (
                   <article key={k} className={`verdict verdict--${k}`} {...rv(i + 1)}>
@@ -517,14 +518,25 @@ export default function App() {
                   {items(body(/^for my auction/i)).map((t) => <li key={t}><Md text={t} inline /></li>)}
                 </ol>
               </div>
-              <div className="cheat cheat--next" {...rv(5)}>
-                <div className="cheat__head">
-                  <h3>Next challenge</h3>
-                  <p>{prose(body(/^next challenge/i))}</p>
-                </div>
-                <ul className="next">
-                  {items(body(/^next challenge/i)).map((t) => <li key={t}><Md text={t} inline /></li>)}
-                </ul>
+            </Chapter>
+
+            <Chapter id="next" n={9} tone="pitch" eyebrow="What to fix, and the real test" title="Next challenge" intro={<p className="lead">{prose(body(/^next challenge/i))}</p>}>
+              <ol className="challenge">
+                {items(body(/^next challenge/i)).map((t, i) => {
+                  const m = t.match(/^\*\*(.+?):\*\*\s*(.*)$/);
+                  return (
+                    <li key={t} className="challenge__card" {...rv(i + 1)}>
+                      <span className="challenge__n" aria-hidden="true">{i + 1}</span>
+                      <h3>{m ? emph(m[1]) : null}</h3>
+                      <Md text={m ? m[2] : t} inline />
+                    </li>
+                  );
+                })}
+              </ol>
+              <div className="finale" {...rv(4)}>
+                <span className="finale__k">After these fixes</span>
+                <h3>The real test</h3>
+                <Md text={prose(body(/^the real test/i))} />
               </div>
             </Chapter>
 

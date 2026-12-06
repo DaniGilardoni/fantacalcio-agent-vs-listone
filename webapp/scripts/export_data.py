@@ -5,14 +5,13 @@ Run from the project root:  uv run python webapp/scripts/export_data.py
 Auction:  results/auction/auction.json (verdict, squad totals, random baseline), accuracy.csv and bets.csv
           as JSON, squads_by_role.json (squad cost and real points summed by role: no player rows), and
           for every auction run its method and choices_made (no predictions, no player keys).
-Copies:   results/analysis/findings.json (the real result, computed without the agent), every collected agent run's findings.json /
-          forecast.json and run_meta.json, the comparison outputs of results/comparison/compare.py
-          (CSV turned into JSON), the reports in results/report/, common/plan.md, the agent's task
-          (without its schema) and its rules (agent/AGENTS.md).
+Copies:   the reports in results/report/, common/plan.md, the agent's auction task (without its schema)
+          and its rules (agent/AGENTS.md).
 Computes: summary.json: counts by season x role and by role x price tier, from the analysis tables
           (results/analysis/tables/10_*.csv). Aggregates only.
 Writes:   manifest.json listing what exists, so the app can show empty states for the rest.
-Never copies data rows, player keys, raw model output or prompts.
+Never copies data rows, player keys, raw model output or prompts. Round 1 is not exported: the site
+shows only the auction test; round 1 stays in the reports.
 """
 from __future__ import annotations
 
@@ -27,18 +26,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "common" / "scripts"))
 
-from lib.config import PLAN_PATH, RESULTS_AGENT, RESULTS_ANALYSIS, RESULTS_COMPARISON, RESULTS_REPORT, TASK_TEMPLATE  # noqa: E402
+from lib.config import PLAN_PATH, RESULTS_AGENT, RESULTS_ANALYSIS, RESULTS_REPORT  # noqa: E402
 from lib.logs import utc_now  # noqa: E402
 
 OUT = ROOT / "webapp" / "public" / "data"
 TABLES = RESULTS_ANALYSIS / "tables"
-
-# How each analysis run was driven (results/report/observations.md); not recorded in run_meta.json.
-RUN_MODE = {
-    "run_20261201T212758Z_DeepSeek-V4.1-Flash-Free": "workflow: every shell command approved by me",
-    "run_20261201T214848Z_DeepSeek-V4.1-Flash-Free": "agent end to end: shell allowed, automatic deny rules",
-}
-
 
 def reset_out() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
@@ -96,27 +88,6 @@ def summary() -> str | None:
     return write_json(obj, "summary.json")
 
 
-def comparison_summary() -> str | None:
-    src = RESULTS_COMPARISON / "comparison.csv"
-    if not src.exists():
-        return None
-    c = pd.read_csv(src)
-    out = []
-    for run, g in c.groupby("run_id"):
-        d = g[g.status != "match"].copy()
-        d["field"] = d.item.str.split(":").str[-1]
-        num = pd.to_numeric(d.agent, errors="coerce") - pd.to_numeric(d.real, errors="coerce")
-        d["absdiff"] = num.abs()
-        out.append({
-            "run_id": run,
-            "n_total": int(len(g)),
-            "status": {k: int(v) for k, v in g.status.value_counts().items()},
-            "differs_by": [{"section": s, "field": f, "n": int(len(x)), "max_abs_diff": float(x.absdiff.max())}
-                           for (s, f), x in d.groupby(["section", "field"])],
-        })
-    return write_json(out, "comparison_summary.json")
-
-
 def auction() -> dict | None:
     src = ROOT / "results" / "auction"
     if not (src / "auction.json").exists():
@@ -148,33 +119,8 @@ def auction() -> dict | None:
 def main() -> None:
     reset_out()
     manifest: dict = {"generated_at": utc_now()}
-    manifest["analysis"] = copy(RESULTS_ANALYSIS / "findings.json", "analysis.json")
     manifest["summary"] = summary()
-
-    forecasts, analyses = [], []
-    for meta_path in sorted(RESULTS_AGENT.glob("run_*/run_meta.json")):
-        meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        rid, d = meta["run_id"], meta_path.parent
-        if meta.get("variant") == "forecast":
-            forecasts.append({"run_id": rid, "model": meta["model"], "season": meta.get("season"),
-                              "schema_valid": meta.get("schema_valid"),
-                              "file": copy(d / "forecast.json", f"agent/{rid}/forecast.json"),
-                              "notes": copy(d / "forecast_notes.md", f"agent/{rid}/forecast_notes.md")})
-        else:
-            analyses.append({"run_id": rid, "model": meta["model"], "mode": RUN_MODE.get(rid),
-                             "schema_valid": meta.get("schema_valid"),
-                             "file": copy(d / "findings.json", f"agent/{rid}/findings.json")})
-    manifest["forecasts"], manifest["analyses"] = forecasts, analyses
-
     manifest["auction"] = auction()
-    manifest["comparison"] = {
-        "forecast_scores": csv_json(RESULTS_COMPARISON / "forecast_scores.csv", "forecast_scores.json"),
-        "forecast_detail": csv_json(RESULTS_COMPARISON / "forecast_detail.csv", "forecast_detail.json"),
-        "recall_check": csv_json(RESULTS_COMPARISON / "recall_check.csv", "recall_check.json"),
-        "run_variation": csv_json(RESULTS_COMPARISON / "run_variation.csv", "run_variation.json"),
-        "summary": comparison_summary(),
-        "claims": csv_json(RESULTS_COMPARISON / "claims_check.csv", "claims_check.json"),
-    }
     manifest["reports"] = {
         "presentation": copy(RESULTS_REPORT / "presentation.md", "presentation.md"),
         "why_different": copy(RESULTS_REPORT / "why_different.md", "why_different.md"),
@@ -182,8 +128,6 @@ def main() -> None:
         "observations": copy(RESULTS_REPORT / "observations.md", "observations.md"),
         "plan": copy(PLAN_PATH, "plan.md"),
         "task": task_without_schema(ROOT / "common" / "task_auction_template.md", "task.md", "common/valuation_schema.json"),
-        "task_round1": task_without_schema(TASK_TEMPLATE, "task_round1.md", "common/schema.json"),
-        "plan_round1": copy(ROOT / "common" / "plan_round1.md", "plan_round1.md"),
         "rules": copy(ROOT / "agent" / "AGENTS.md", "rules.md"),
     }
     write_json(manifest, "manifest.json")

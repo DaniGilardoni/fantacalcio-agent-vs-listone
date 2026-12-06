@@ -621,3 +621,15 @@ html.js [data-rv]:not(.is-in) { opacity: 0; transform: translateY(24px); }
 .next .md p { margin: 0; font: inherit; color: inherit; }
 .cheat .next li { color: var(--color-ink); }
 .cheat .next strong { color: var(--color-ink); }
+
+/* Chapter 9: next challenge */
+.challenge { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-lg); }
+.challenge__card { position: relative; padding: var(--space-xl) var(--space-lg) var(--space-lg); background: var(--color-chalk); color: var(--color-ink-2); border-radius: calc(var(--radius-card) * 1.4); border-top: 8px solid var(--color-gold); box-shadow: var(--shadow-card); font-size: var(--text-lg); line-height: 1.45; }
+.challenge__n { display: grid; place-content: center; width: 56px; height: 56px; margin-bottom: var(--space-md); border-radius: 50%; background: radial-gradient(circle at 32% 28%, var(--color-coin-hi), var(--color-gold) 50%, var(--color-gold-deep)); color: var(--color-night); font: 800 var(--text-2xl)/1 var(--font-display); }
+.challenge__card h3 { margin: 0 0 var(--space-sm); color: var(--color-ink); font-size: var(--text-xl); }
+.challenge__card .md p { margin: 0; font: inherit; color: inherit; }
+.finale { margin-top: var(--space-2xl); padding: var(--space-2xl) var(--space-xl); background: var(--color-night); color: var(--color-chalk-2); border-radius: calc(var(--radius-card) * 1.6); border-left: 10px solid var(--color-gold); }
+.finale__k { display: block; color: var(--color-gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--text-sm); }
+.sect--pitch .finale h3 { margin: var(--space-xs) 0 var(--space-md); color: var(--color-chalk); font-size: var(--text-3xl, 2.4rem); }
+.finale .md p { margin: 0; font-size: var(--text-xl); line-height: 1.5; color: var(--color-chalk-2); max-width: 62ch; }
+.finale strong { color: var(--color-gold); }

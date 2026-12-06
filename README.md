@@ -20,7 +20,7 @@
 
 **Round 1 (now the appendix):** the first question of this project, does last season predict fantasy points beyond the price, answered by forecast and analysis sessions and recomputed without the agent (`common/plan_round1.md`). Its finding (only games played last season is under-priced; last season adds +0.014 of R² out of sample) is the background the auction test was planned on.
 
-The earlier version of this project (telecom churn) is archived in [`archive/churn/`](archive/churn/) and tagged `churn-v1`.
+The earlier version of this project (telecom churn) is not included; it is kept in the git history under the tag `churn-v1`.
 
 ## 2. Where to read, in order
 
@@ -98,7 +98,6 @@ The earlier version of this project (telecom churn) is archived in [`archive/chu
 │   ├── analysis/      round 1: the real result (findings.json, tables, figures)
 │   ├── comparison/    round 1: compare.py, check_claims.py and their outputs
 │   └── report/        mistakes.md, why_different.md, observations.md, presentation.md, choices_made.md (generated)
-├── archive/churn/     the previous project (telecom churn), unchanged
 ├── logs/              collect logs (JSONL, not committed)
 └── webapp/            REACT RESULTS VIEWER (read-only; never computes anything)
 ```
