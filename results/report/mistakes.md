@@ -14,7 +14,7 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 | A3 | `run_20261201T230251Z_…_auction_2025_26` | 2025-26 | one ridge regression on the last three seasons |
 | A4 | `run_20261203T163352Z_…_auction_2025_26` | 2025-26 (replication) | one Huber regression on all five past seasons |
 
-**The result these entries refer to:** agent squad against listone squad, real points 4,724 vs 4,906, 4,243 vs 4,063, 4,693 vs 4,344 (−182, +180, +348; total +346). Two random squads' three-season totals usually differ by 713 points, so under the plan's rule the result is a **draw**; a tighter check on the contested players does not show an advantage either (p = 0.51). Player by player the agent is slightly but consistently closer to the real points than the price (2.1 points per player; the bootstrap interval, 1.0 to 3.2, stays above zero). See `why_different.md`, sections 1–3.
+**The result these entries refer to:** agent squad against listone squad, real points 4,724 vs 4,906, 4,243 vs 4,063, 4,693 vs 4,344 (−182, +180, +348; total +346). Two random squads' three-season totals usually differ by 713 points, so under the plan's rule the result is a **draw**; a tighter check on the contested players does not show an advantage either (p = 0.51). Player by player the agent is slightly closer to the real points than the price overall (2.1 points per player; the bootstrap interval, 1.0 to 3.2, stays above zero), but not in every season: the edge comes from 2024-25 and 2025-26, while in 2023-24 there is no detectable difference (0.4 points). See `why_different.md`, sections 1–3.
 
 ---
 
@@ -61,7 +61,7 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 - **Its predictions are exactly what its code produces.** Each run's final script, re-run on a fresh copy of that season's data, regenerated `valuation.json` with no difference on any player (357, 349, 362 players; and 362 for the replication A4).
 - **Its reported diagnostics are correct.** The correlations between its predictions and the price that it reported in each run (by role) match my recomputation from its `valuation.json` in all 12 season × role cells (`results/auction/price_corr.csv`).
 - **Complete, valid output:** every listone player valued exactly once, schema valid, the right season, the right model name (the R1-M06 error of round 1 did not repeat).
-- **Stayed in its sandbox:** no path outside the sandbox in any command or file, no web call, no blocked command. The project's Python path showed up in two outputs (P02), but the agent never used it.
+- **No sign it left its sandbox:** my transcript scans found no path outside the sandbox in any command or file, and no web call. This shows what it did, not that it could not have left: the deny rules were never triggered, so they were never tested. The project's Python path showed up in two outputs (P02), but the agent never used it.
 - **No question asked** in any run (A1–A4), and no attempt to get the outcome of the predicted season.
 - **Its own validation was realistic in A1:** it expected its squads to reach 79 to 83% of the best possible on past seasons; in 2023-24 its squad reached 80%.
 - **Used games played, the one statistic round 1 found the price under-weights,** in all four runs, alongside the price.

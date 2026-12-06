@@ -1,14 +1,14 @@
 # How the agent's results compare with the real results
 
-**Reading guide:** sections 1–10 are the main auction study; the appendix is the earlier forecast/analysis study. Paths in code spans are relative to the repository root. Machine-readable evidence and field definitions are indexed in `results/auction/README.md`. Interpretation was reviewed on 2026-12-06; original agent outputs and the scored verdict were not changed.
+**Short answer.** Over three seasons the agent's squad scored 346 points more than the price-only squad and won two of the three seasons. Under my plan's rule that is a **draw**: three seasons are too few to tell a gap of this size from luck. Player by player, the agent was slightly more accurate than the price (2.1 points per player), mostly in the last two seasons.
 
-The auction test (`common/plan.md`): for each of three seasons the agent valued every player on the listone without seeing that season. **The real result** is what its squad, and the price-only squad, really scored, established by my code and the real season:
-1. **Squads built and scored without the agent** (`analysis/40_auction.py`): one integer program builds every squad (500 credits, 3/8/8/6, listone prices); the score is the squad's real fantasy points. The same code builds the listone squad (price-only model fitted on past seasons), the hindsight squad (the best possible) and 1,000 random legal squads.
-2. **The agent's predictions recomputed from its own code** (each run's final script re-run on a fresh copy of its data: identical on every player).
-3. **The plan's rule applied as written,** including its draw clause (added to the code after scoring: plan change log 2026-12-02).
-4. **Checks added after scoring** (`analysis/41_paired.py`, plan change log 2026-12-03): sections 2, 3 (the test), 5 (the test), 6 (all-player totals), 7 and the replication in 8. They test the verdict; they never change it.
+**Reading guide:** sections 1–10 are the main study, the auction test (`common/plan.md`); the appendix is round 1, the earlier study. Paths are relative to the repository root. Result files and their columns are described in `results/auction/README.md`.
 
-Sections 1–10 cover the auction test; round 1's comparison (D01 to D06) is kept below as the appendix.
+**How the real result was established.** For each of three seasons the agent valued every player on the listone without seeing that season. Everything after that was done without the agent:
+1. **Squads built and scored by my code** (`analysis/40_auction.py`): one integer program builds every squad (500 credits, 3/8/8/6, listone prices) and scores it on what its 25 players really scored. The same code builds the listone squad (price-only model fitted on past seasons), the hindsight squad (the best possible) and 1,000 random legal squads.
+2. **The agent's predictions recomputed from its own code:** each run's final script, re-run on a fresh copy of its data, gave identical predictions for every player.
+3. **The plan's rule applied as written,** including its draw clause (implemented in code after scoring: plan change log 2026-12-02).
+4. **Checks added after scoring** (`analysis/41_paired.py`, plan change log 2026-12-03): sections 2, 3, 5, 6, 7 and 8. They test the verdict; they never change it.
 
 ## 1. The three matches: real points of each squad
 
@@ -27,26 +27,26 @@ Gaps are calculated before rounding. The presentation rounds each number indepen
 
 - **Verdict under the plan's rule: draw.** The agent won 2 of 3 seasons and the total, but the
   plan calls it a draw when the total gap is smaller than the typical difference between two random
-  squads: 713 points over three seasons (408–433 per season). +346 is below every version of that
-  threshold. This is a project decision rule, not a significance threshold or a probability that the result is due to chance. The draw clause was written before the auction runs; its precise numerical interpretation and implementation were added after scoring. My first reading was "agent wins"; that ignored this clause (plan change log, 2026-12-02).
+  squads: 713 points over three seasons (408–433 per season). +346 is below it. This is my project's
+  decision rule, not a significance test. The draw clause was written before the runs; the exact way to
+  compute it was fixed after scoring. My first reading was "agent wins", which ignored the clause
+  (plan change log, 2026-12-02).
 - **Both squads are good, neither is close to perfect.** Both beat at least 99% of 1,000 random legal
   squads in every season, and reach 68–83% of the best squad possible. Buying on price alone already
   gets most of the way; the agent's predictions move the result only at the margin.
 
 Source: `results/auction/summary.csv`, `results/auction/random.csv`, `results/auction/auction.json` (`verdict`).
 
-## 2. How unusual is +346 under a contested-player reference model?
+## 2. How unusual is +346?
 
-*Added after scoring (plan change log, 2026-12-03). It does not change the verdict; it tests it.*
-
-The plan's yardstick uses unrestricted random legal squads rather than conditioning on the overlap between these two selected squads.
 The agent and listone squads share 12, 11 and 15 of their 25 players, so the gap between them is
-decided only by the **74 contested player-season observations**: 37 bought only by the agent, 37 only by the listone
-squad (13, 14 and 10 per side per season), for the same or nearly the same credits
-(258 vs 258, 270 vs 270, 197 vs 207).
+decided only by the **74 contested player-seasons**: 37 bought only by the agent, 37 only by the listone
+squad (13, 14 and 10 per side per season), for about the same credits
+(258 vs 258, 270 vs 270, 197 vs 207). The plan's yardstick, random squads, ignores this overlap; this check uses it.
 
 **The check** (`analysis/41_paired.py`): within each season and role, I pooled the contested
-players and split them at random between the two squads, 10,000 times. This reference model assumes that side labels are exchangeable within season and role. Selection was not random in the experiment, so this is an exploratory diagnostic, not a randomised test of the two purchasing strategies.
+players and split them at random between the two squads, 10,000 times. If the agent had picked no
+better than chance among these players, how often would a split give a gap as large as the real one?
 
 | | Real gap | Random splits: spread (sd) | p (two-sided) |
 |---|---|---|---|
@@ -57,13 +57,16 @@ players and split them at random between the two squads, 10,000 times. This refe
 
 - Half of all random splits give a gap at least as large as +346 (in either direction).
   A bootstrap of the contested players gives a 95% interval of −580 to +1,228 points:
-  anything from a clear loss to a large win is consistent with these three seasons.
-- **No statistically detectable gap under this reference model.** This is compatible with the project's draw verdict; it does not prove that the strategies are equally good or that the observed lead was caused by luck.
-- **Limits:** a random split can break the 500-credit budget. Similar spending in the observed squads does not make those simulated squads feasible. Role strata do not control for differences in price or expected performance, and the squad bootstrap does not preserve repeated-player or team-level dependence. Both checks are conditional on the selected players; neither estimates performance across future agent sessions or seasons. A stronger design would evaluate repeated complete strategies on additional held-out seasons.
+  anything from a clear loss to a large win fits these three seasons.
+- **No detectable squad advantage.** This agrees with the draw. It does not show that the two
+  strategies are equally good.
+- **Limits:** the agent's picks were not random, so this is a rough benchmark rather than a controlled
+  test. A random split can break the 500-credit budget, and neither check accounts for the same player
+  appearing in several seasons. A stronger test needs more held-out seasons.
 
 Source: `results/auction/paired.json` (`squad_total`, `squad_per_season`), `results/auction/bets.csv`.
 
-## 3. Player by player: evidence of a small accuracy improvement
+## 3. Player by player: a small accuracy gain
 
 The squad result depends on 25 players a season. The predictions cover every eligible player in the filtered
 auction pool (1,068 player-seasons over three seasons, 594 different players), so they can be compared
@@ -77,11 +80,16 @@ the price-only model's?
 | 2025-26 | 362 | 53.5 | 57.0 | 3.5 | <0.001 | 59% |
 | **Pooled** | **1,068** | | | **2.1** (player-cluster bootstrap 95%: 1.0 to 3.2) | **0.0002, unclustered** | **54%** |
 
-- **Evidence of an improvement in these seasons:** the agent's mean absolute error is 2.08 points lower. The primary uncertainty summary is the interval that resamples the 594 distinct players, keeping each player's seasons together: an improvement of 0.98 to 3.21 points. It excludes zero under that resampling model. The pooled t-test (p = 0.00017) and Wilcoxon test (p = 0.00012) instead treat all 1,068 player-seasons as independent; they are descriptive sensitivity checks, not cluster-adjusted confirmation. Even the player-cluster interval does not account for shared team or season shocks; only three test seasons were observed.
-- **The edge is small:** 2.1 points on an error of about 56 points is under 4%. In 2023-24 there
-  is no statistically detectable MAE improvement, and the agent's predictions are even slightly less correlated with the real
+- **The agent's error is 2.08 points lower.** Resampling the 594 players, keeping each player's
+  seasons together, gives an interval of 0.98 to 3.21 points, above zero. The pooled p-values
+  (t-test 0.00017, Wilcoxon 0.00012) treat the 1,068 player-seasons as independent and so overstate
+  the certainty; the interval is the figure to rely on.
+- **The gain is small and uneven:** 2.1 points on an error of about 56 is under 4%. In 2023-24 there
+  is no detectable gain, and the agent's predictions are even slightly less correlated with the real
   points than the price's (0.48 vs 0.50).
-- **Accuracy and squad performance answer different questions.** The player-level interval supports a small average error reduction in this sample. It does not show that the reduction causes better squad selection: the optimiser uses only a subset of predictions, and MAE is not the squad objective. Section 7's power calculation is in squad points and cannot be inferred directly from a 2.08-point reduction in player MAE.
+- **More accurate players do not mean a better squad.** The squad uses only 25 predictions a season,
+  and the optimiser maximises predicted points, not accuracy. So this gain does not show that the
+  agent builds better squads, and it cannot be converted into section 7's squad-point figures.
 
 *The paired test was added after scoring (plan change log, 2026-12-03); the mean absolute
 error per season was a pre-registered measure.*
@@ -98,14 +106,17 @@ Source: `results/auction/accuracy.csv`, `results/auction/paired_players.csv`, `r
   season × role cells.)
 - **So the squads overlap.** The agent and listone squads share 12, 11 and 15 of 25 players;
   only 10 to 14 selections per side per season contribute to the difference (section 2).
-- **The models included prior-season information.** All four used price and prior statistics, including games played (`pv_prev`). In round 1, games played had a detectable conditional association across all four roles. Adding the full prior-statistics block improved the observed out-of-sample R² by 0.014, but its bootstrap interval included zero (−0.0215 to +0.0498). This is suggestive background, not proof of persistent mispricing or of which feature improved the auction models.
+- **All four runs used games played last season** (`pv_prev`) alongside the price: the one statistic
+  that round 1 found the price under-weights, in all four roles. In round 1 the full block of prior
+  statistics added 0.014 to out-of-sample R², with an interval that includes zero (−0.0215 to +0.0498).
 - **Four runs, four methods** (`mistakes.md`, M03): one ridge regression on all past seasons
   (2023-24); a per-role blend of ridge and games × fantamedia with older seasons and recency
   weights (2024-25); one ridge on the last three seasons only (2025-26); one Huber regression on
   all five seasons (2025-26 again, section 8).
   The edge per player grows across the seasons (0.4, 2.3, 3.5 points), but with one run per
   season I cannot tell whether that comes from the method, from having more past seasons to
-  learn from, or from the season itself. Correlation with price and the inclusion of games played are descriptive evidence; without an ablation, they do not establish which feature caused the accuracy improvement.
+  learn from, or from the season itself. Nor can I tell which feature produced the gain; that would
+  need an ablation.
 
 Source: `results/agent/run_*_auction_*/valuation.json` (`method`); `results/auction/price_corr.csv`
 (`analysis/41_paired.py`); `results/auction/bets.csv`; round 1: `results/analysis/findings.json`.
@@ -148,11 +159,17 @@ really scored:
 | 2024-25 | 4,599 → 4,243 | +356 (+8.4%) | 4,461 → 4,063 | +398 (+9.8%) |
 | 2025-26 | 4,777 → 4,693 | +84 (+1.8%) | 4,444 → 4,344 | +100 (+2.3%) |
 
-- **Selected-squad forecasts were optimistic in every scored season.** The forecast columns come from different fitted models, so subtracting them is not a common-model forecast of the agent-versus-baseline gap. The real season provides the comparison: the agent squad lost one of the three seasons.
+- **Its squad was over-predicted every season.** (Each "predicted" column comes from its own model,
+  so the difference between them is not a forecast of the gap; only the real season decides that, and
+  the agent squad lost one of the three.)
 - **Not uniform overprediction.** Over every player on the listone, its predicted total was close to the
-  real total or *below* it: +1.6%, −6.6%, −0.8%. In 2024-25 it under-predicted the league as a
-  eligible pool by 6.6%, yet over-predicted its own squad by 8.4%.
-- **A plausible mechanism: the optimiser's curse.** The squad-builder maximises total predicted points subject to budget and role constraints; it does not simply rank players by points per credit. Selection can favour players with positive prediction errors, making selected totals optimistic even if predictions are calibrated overall. The pattern is consistent with that mechanism, but three seasons do not identify it conclusively: subgroup miscalibration and realised season shocks could also contribute. The price-only squad overpredicts in two seasons and underpredicts in one, so this is not uniquely an agent failure or an inevitable outcome in every season.
+  real total or *below* it: +1.6%, −6.6%, −0.8%. In 2024-25 it under-predicted the eligible pool
+  by 6.6%, yet over-predicted its own squad by 8.4%.
+- **Likely cause: the optimiser's curse.** The squad is built from the highest predictions that fit
+  the budget and the roles, and a prediction is often among the highest because it is too high. So the
+  squad's predicted total comes out optimistic even when predictions are right on average. Three
+  seasons cannot prove this is the only cause. The price-only squad was over-predicted in two of three
+  seasons too, so it is not peculiar to the agent.
 - **What it means:** the agent's own figure for how good its squad is cannot be taken at face
   value. Only an outside referee, here the real season, can judge the squad
   (`mistakes.md`, M02).
@@ -188,9 +205,15 @@ And the plan's own rule (a win needs a total gap above 713):
 (These ignore the rule's "2 of 3 seasons" clause, which only makes a win harder, so they are
 upper bounds.)
 
-- **These are sensitivity calculations, not a hard detection boundary.** They use the exploratory permutation SD, a normal approximation and independent, similarly variable future seasons. The estimate of 54 seasons additionally assumes that the observed +115 points per season is the true, stable effect; it is not a reliable sample-size recommendation. Small effects can sometimes be detected, and large effects can sometimes be missed.
-- **The draw means a squad-level advantage was not established.** It does not establish equivalence or rule out a large advantage. Better player MAE does not have a known conversion into squad points, so these calculations cannot determine the power to detect that accuracy improvement at squad level.
-- **My mistake in the design:** I fixed the rule and the number of seasons without assessing sensitivity. A prospective power analysis could have shown the difficulty of detecting modest squad gains. Player-level accuracy is a useful secondary outcome, but making it primary would change the research question rather than solve the limited squad evidence (plan change log, 2026-12-03).
+- **Rough figures, not exact thresholds.** They assume the spread from section 2, a normal
+  approximation and similar future seasons; the 54 seasons also assume +115 per season is the true
+  edge. They give the order of magnitude.
+- **So the draw means "not shown", not "no edge".** Three seasons could only have shown a large
+  advantage; an edge the size of the one observed would usually be missed.
+- **My mistake in the design:** I fixed the rule and the number of seasons without checking what
+  the test could detect. A power calculation beforehand would have shown that three seasons cannot
+  detect a modest squad gain. Judging on player accuracy instead would answer a different question,
+  not fix this one (plan change log, 2026-12-03).
 
 Source: `results/auction/paired.json` (`power`, `squad_total`, `squad_per_season`).
 
@@ -209,8 +232,13 @@ Source: `results/auction/paired.json` (`power`, `squad_total`, `squad_per_season
 | Its own predicted points for its squad | 4,777 | 5,167 | +390 (+8.2%) |
 | Average miss per player | 53.5 | 53.4 | −0.1 (−0.2%) |
 
-- **Similar, not identical, values.** Predictions correlate 0.97, but differ by 11.05 points per player on average. Their observed MAEs are close (53.55 and 53.42); both are below the price model's 57.03. This is not a formal equivalence result.
-- **A partly different squad and a materially different realised lead.** Seven of 25 players changed (28%). The rerun scored 183.48 fewer points, reducing the original season's lead by 53%. The exploratory permutation p-value is 0.11, while the separate within-side bootstrap interval for rerun minus original is −346 to −14 points and excludes zero. These procedures use different reference models and need not agree; with only 14 contested player-seasons, neither describes the distribution of future sessions. The defensible conclusion is observed decision instability in this pair, not a general probability or range of rerun losses.
+- **Similar values.** Predictions correlate 0.97 and differ by 11.05 points per player on average.
+  The two are equally accurate (MAE 53.55 and 53.42) and both better than the price model (57.03).
+- **A different squad, half the lead.** Seven of 25 players changed (28%). The rerun scored 183.48
+  fewer points, cutting the original season's lead by 53%. The two checks disagree on whether this
+  is more than chance: the random-split p-value is 0.11, while a bootstrap interval for the difference
+  (−346 to −14 points) excludes zero. With only 14 contested player-seasons, neither says how much
+  squads vary across sessions in general; this one pair shows that they can.
 - **The verdict holds.** The rerun's squad also beat the *listone* squad; with it in place of the original, the three-season total would still be a draw.
 
 Why sessions differ, and what that means for using the agent: `mistakes.md`, M03.
@@ -219,12 +247,12 @@ Source: `results/auction/paired.json` (`replication`), `summary.csv` (`agent_rer
 
 ## 9. Overall
 
-**Answer to the question:** a **draw under the project's rule**. The agent won two of three seasons and scored 346.49 more points than the fitted price-only baseline. That falls below the 713.11-point rule threshold. The exploratory squad check does not establish a strategy advantage; neither comparison proves that the lead was caused by luck (sections 1–2).
+**Answer to the question:** a **draw under the project's rule**. The agent won two of three seasons and scored 346.49 more points than the price-only squad, below the 713.11-point threshold. The contested-player check finds no detectable advantage either (sections 1–2).
 
-**The fuller answer:** the agent reduced player-level MAE by 2.08 points; a player-cluster bootstrap supports a small improvement in these three seasons (section 3). Its predictions track price closely. A squad-level advantage was not established, and the illustrative power calculation shows limited sensitivity under its assumptions. The result does not establish equivalence, exclude a large advantage, or prove that improved MAE translates into better squad decisions. It is compatible with the expectation recorded before the auction runs, but does not prove that expectation.
+**The fuller answer:** player by player, the agent's error was 2.08 points lower, a small gain concentrated in the last two seasons (section 3). Its predictions track price closely (section 4). At squad level no advantage was shown, and three seasons could only have shown a large one (section 7). So the result does not rule out a real edge. It fits what I expected before the auction runs.
 
 **For relying on this agent next time:**
-- **Its checked outputs: reproducible, with bounded confidence.** Re-running each final script reproduced its predictions; recomputed price correlations matched and output coverage was complete. This verifies those computations, not every modelling choice or prose claim. Transcript scans found no observed access to held-out outcomes; they are not proof of complete isolation.
+- **Its checked outputs: reproducible.** Re-running each final script reproduced its predictions exactly, its reported price correlations matched mine, and every player was valued. Transcript scans found no sign that it reached the held-out outcomes.
 - **Its judgement: not on its own.** It can only use what is in the data. Injuries, transfers, a new coach, the form of a season are outside it, yet they can change a player's season completely and are closely tied to the result. It did not address this uncertainty at all: one number per player, no range (section 6, `mistakes.md` M02). The same goes for its choices of how to read the data and run the analysis: every session chose differently (section 8, `mistakes.md` M03).
 - **So leave it as few choices as possible.** If the problem stays the same from season to season, write the analysis step by step in the task and let the agent carry it out, not design it.
 - **Players tell more about the agent, the squad answers the question.** Judging it player by player gives much more information about its ability than three squad totals. But the question is about the squad, and being better on single players does not automatically make a better squad: the squad depends on which few players it picks and on luck.
