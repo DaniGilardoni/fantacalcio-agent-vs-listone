@@ -474,7 +474,11 @@ html.js [data-rv]:not(.is-in) { opacity: 0; transform: translateY(24px); }
   .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .cards > .ref { grid-column: span 2; }
   .cards > .ref:nth-child(4):nth-last-child(2), .cards > .ref:nth-child(5):last-child { grid-column: span 3; }
+  /* four cards: 2 x 2 */
+  .cards:has(> .ref:nth-child(4):last-child) > .ref { grid-column: span 3; }
 }
+/* inline code on dark backgrounds: gold on a darker chip */
+.sect--night .md code, .sect--pitch .md code, .ref .md code { background: var(--color-night); color: var(--color-gold); }
 @media (max-width: 64rem) {
   .split--role, .checks--var, .tips { grid-template-columns: minmax(0, 1fr); }
 }

@@ -136,10 +136,11 @@ Nothing the agent produced was taken on trust. Each line says what I checked, ho
 
 What this project says about relying on an agent like this next time.
 
-- trust: **The computations checked here.** Final scripts reproduced predictions in 4 of 4 runs, and price correlations matched in 12 of 12 cells. Reproducibility does not establish that every modelling choice or interpretation is correct.
+- trust: **The computations checked here.** Final scripts reproduced predictions in 4 of 4 runs, and price correlations matched in 12 of 12 cells. Reproducing the output does not show its code is right: one run contained a check that could never fail (M04).
 - check: **Its judgement.** It only sees the data: injuries, transfers and form are outside it, though they can change a player's season completely, and it gave no uncertainty (M02).
 - check: **Its picks, only against the real season.** It overrated its own squad every season (M02).
 - check: **The rules, in the harness.** It broke a written rule in 2 of 4 runs (M01): block it, then scan the transcript.
+- check: **Its own safety checks.** One ended in `or True` and could never fail, yet the script printed "schema checks passed" (M04): test each check with bad input before trusting it.
 - distrust: **Assuming an open task will give a stable method.** Different methods were allowed (M03). If reproducibility is the priority, specify the method; whether that improves auction performance still needs testing.
 - distrust: **One session as the answer.** A fresh session changed 28% of the squad: run several and see whether one is an outlier.
 - distrust: **Player accuracy as the squad answer.** Better on single players tells a lot about the agent, but does not automatically make a better squad.
