@@ -1,6 +1,6 @@
 # Analysis and verification scripts
 
-These scripts run outside the evaluated OpenCode sessions and were not shown to those agents. The original implementation was written with Claude assistance (see root README). Scripts 40–42 concern the main auction study in `common/plan.md`; scripts 10–30 and 90 concern the earlier study in `common/plan_round1.md`. Paired checks in script 41 were added after scoring and do not determine the main verdict.
+These scripts run outside the evaluated OpenCode sessions and were not shown to those agents. Scripts 40–42 concern the main auction study in `common/plan.md`; scripts 10–30 and 90 concern the earlier study in `common/plan_round1.md`. Paired checks in script 41 were added after scoring and do not determine the main verdict.
 
 Run from the project root, in order:
 

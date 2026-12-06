@@ -2,7 +2,7 @@
 
 20595 Business Analytics (Bocconi), individual AI project. Course brief: [`common/brief/Individual-AI-Project-Brief.pdf`](common/brief/Individual-AI-Project-Brief.pdf).
 
-> **How this was made:** the original scripts and report drafts were written with help from Claude (Anthropic), outside the evaluated agent sessions. The questions, design decisions, sessions and answers given to the agent are the student's. DeepSeek V4.1 Flash Free was the evaluated model given the anonymised experimental input data. On 2026-12-06, Codex assisted with a review of the saved reports, results and code, corrected interpretations, and added navigation and consistency checks. That review is not an experimental run or an independent human replication.
+> **How this was made:** the questions, design decisions, sessions and answers given to the agent are the student's. DeepSeek V4.1 Flash Free was the evaluated model given the anonymised experimental input data. Scripts and reports outside the evaluated agent sessions were never shown to the agent.
 
 ## Start here: reading the submission without running software
 

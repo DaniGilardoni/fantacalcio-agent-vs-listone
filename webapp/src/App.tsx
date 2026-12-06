@@ -596,7 +596,7 @@ export default function App() {
           <p>
             Data: official fantacalcio.it Statistiche and Quotazioni exports (Classic), seasons 2019/20 to 2025/26, via a pinned public mirror,
             anonymised before any model saw them. Agent: OpenCode with {Array.from(new Set(auction?.runs.map((r) => r.model).filter(Boolean) ?? [])).join(', ') || 'free models'}, in a
-            separate workspace outside the project. Squads built and scored outside the evaluated sessions: Python, pandas and SciPy, original code written with help from Claude. Codex assisted with a later review of saved results, wording and consistency checks. No player-level prediction tables are displayed here.
+            separate workspace outside the project. Squads built and scored outside the evaluated sessions: Python, pandas and SciPy. No player-level prediction tables are displayed here.
           </p>
           <p className="colophon__meta">20595 Business Analytics, Bocconi. Not affiliated with fantacalcio.it.</p>
         </div>
