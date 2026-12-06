@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Marks each .slide "is-in" the first time it is mostly on screen. Content is visible without this
+/** Marks each [data-rv] block "is-in" the first time it scrolls into view. Content is visible without this
  * (the hidden starting state only applies under html.js, set in main.tsx). */
-export function useSlideReveal(ready: boolean) {
+export function useReveal(ready: boolean) {
   useEffect(() => {
     if (!ready) return;
-    const slides = Array.from(document.querySelectorAll<HTMLElement>('.slide'));
+    const blocks = Array.from(document.querySelectorAll<HTMLElement>('[data-rv]'));
     if (reduced()) {
-      slides.forEach((s) => s.classList.add('is-in'));
+      blocks.forEach((s) => s.classList.add('is-in'));
       return;
     }
     const io = new IntersectionObserver(
@@ -20,9 +20,9 @@ export function useSlideReveal(ready: boolean) {
             io.unobserve(e.target);
           }
         }),
-      { threshold: 0.25 },
+      { threshold: 0, rootMargin: '0px 0px -12% 0px' },
     );
-    slides.forEach((s) => io.observe(s));
+    blocks.forEach((s) => io.observe(s));
     return () => io.disconnect();
   }, [ready]);
 }
@@ -61,7 +61,7 @@ export function CountUp({ to, decimals = 0, suffix = '' }: { to: number; decimal
   );
 }
 
-/** Progress through the deck (0 to 1), the slide in view, and ← → to move between slides. */
+/** Progress through the page (0 to 1), the chapter in view, and ← → to jump between chapters. */
 export function useDeck(ids: readonly string[], ready: boolean): { progress: number; current: number } {
   const [progress, setProgress] = useState(0);
   const [current, setCurrent] = useState(0);
@@ -85,7 +85,8 @@ export function useDeck(ids: readonly string[], ready: boolean): { progress: num
     };
     const onKey = (ev: KeyboardEvent) => {
       if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((ev.target as HTMLElement).tagName)) return;
+      const el = ev.target as HTMLElement;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.closest?.('[role="tablist"],[role="radiogroup"],.chart__scroll')) return;
       if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
       const list = els();
       const mid = window.scrollY + window.innerHeight * 0.4;

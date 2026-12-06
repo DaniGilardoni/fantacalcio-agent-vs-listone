@@ -22,7 +22,7 @@ export function RoleChart({ rows }: { rows: AuctionByRole[] }) {
     <figure className="chart">
       <div className="legend" aria-hidden="true">
         <span className="legend__item"><i className="dot dot--b" />Agent</span>
-        <span className="legend__item"><i className="dot dot--a" />Listone</span>
+        <span className="legend__item"><i className="dot dot--a" /><em>Listone</em></span>
       </div>
       <div className="chart__scroll" role="region" aria-label="Chart, scrolls sideways on small screens" tabIndex={0}>
         <div className="chart__box">
@@ -58,7 +58,7 @@ export function RoleChart({ rows }: { rows: AuctionByRole[] }) {
                       <>
                         <strong>{ROLE_NAME[role]}, three seasons</strong>
                         <span>Agent: {int(a)} points for {int(sum(role, 'agent', 'cost'))} credits</span>
-                        <span>Listone: {int(l)} points for {int(sum(role, 'listone', 'cost'))} credits</span>
+                        <span><em>Listone</em>: {int(l)} points for {int(sum(role, 'listone', 'cost'))} credits</span>
                         <span>Per season: {seasons.map((s, j) => `${seasonLabel(s)} ${signed(gaps[j], 0)}`).join(', ')}</span>
                       </>,
                       `${ROLE_NAME[role]}: agent ${int(a)}, listone ${int(l)}, gap ${signed(a - l, 0)}; per season ${seasons.map((s, j) => `${seasonLabel(s)} ${signed(gaps[j], 0)}`).join(', ')}`,

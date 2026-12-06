@@ -1,6 +1,6 @@
 # Where the agent went wrong, and how I found out
 
-One entry per issue. IDs are referenced from `why_different.md` (sections 1–9) and the results page. M07 onwards belong to the main question, the auction test (`common/plan.md`); M01 to M06 belong to round 1 (`common/plan_round1.md`) and are kept below as the appendix. R01 and R02 are my own errors, not the agent's; P entries are process issues.
+One entry per issue. IDs are referenced from `why_different.md` (sections 1–10) and the results page. M01–M03 and P01–P05 belong to the main question, the auction test (`common/plan.md`). Round 1 (`common/plan_round1.md`) is kept below as the appendix, with its own IDs R1-M01 to R1-M06 and R1-P01 to R1-P06. M are agent errors, P process issues. The labels "added after M01/M02/M03" on rules 9–11 in `agent/AGENTS.md` refer to my earlier churn project, not to entries in this file; rule 12 was added after R1-M04. `AGENTS.md` and the run folders were not changed.
 Mechanism categories: context · compaction · ambiguity in the task · default code behaviour · harness · small sample · multiple comparisons · other (say which).
 
 ## Auction test
@@ -18,63 +18,41 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ---
 
-### M07 — Printed raw data rows, against its own rules
+### M01 — Printed raw data rows, against its own rules
 
 - **Run(s):** A1 and A3. A2 and A4 did not.
-- **What went wrong:** an early command, `head -2` (A1) and `head -3` (A3) on `history.csv` and `auction.csv`, printed one and two full rows of each file. `AGENTS.md` rule 9 says "Never print raw data rows. Inspect the data with shapes, column names, types and counts only."
-- **Damage:** none to the result. Players are anonymous codes, and the history rows hold outcomes of older seasons only; no outcome of the predicted season is in any file the agent had. In a project with personal data the same move would have sent it to a hosted model.
-- **How I found out:** the transcript scan run after every session (every command extracted from `session.md` and searched for `head`, `.head(`, `.sample(`, `iloc`, `print(df)`).
-- **Why it happened (mechanism):** default code behaviour. `head` is a coding agent's reflex for "look at the file" and comes before it has read the rules closely; round-1 analysis runs, with the same rule, did not do it. A written rule is a preference, not a barrier. (Rule 9 dates from the earlier churn project, where the agent printed raw rows; its label "added after M03" refers to that project's M03, not to M03 below.)
-- **Implication:** rules in `AGENTS.md` are followed most of the time, not always. What must never happen has to be blocked by the harness (an `opencode.json` deny rule for `head *data/*` and `cat *data/*`) or caught by a scan afterwards, never trusted to the prompt.
+- **What went wrong:** at the start of the session, to look at the data, the agent printed the first rows of `history.csv` and `auction.csv` (`head -2` in A1, `head -3` in A3): one full row of each file in A1, two in A3. My `AGENTS.md` rule 9 says: "Never print raw data rows. Inspect the data with shapes, column names, types and counts only."
+- **Damage:** none to the result. Players are anonymous codes, and the history rows only hold outcomes of older seasons, never of the season it had to predict. But with personal data, the same command would have sent it to a hosted model.
+- **How I found out:** after every session I scanned the transcript: I extracted every command from `session.md` and searched it for `head`, `.head(`, `.sample(`, `iloc` and `print(df)`.
+- **Why it happened (mechanism):** default code behaviour. Printing the first rows is a coding agent's reflex for "look at the file", and it does it before reading the rules closely. In round 1, with the same rule, the analysis runs did not do it. A written rule is a preference, not a barrier. (The label "added after M03" on rule 9 in `AGENTS.md` refers to my earlier churn project, not to an entry in this file.)
+- **Implication:** the agent follows the rules in `AGENTS.md` most of the time, not always. Anything that must never happen has to be blocked by the harness, for example a deny rule in `opencode.json` for `head` and `cat` on `data/`, or caught by a scan afterwards. Never trust the prompt alone.
 - **Evidence:** `session.md` of A1 (first `head` call) and A3 (second bash call); `results/report/observations.md`.
 
 ---
 
-### M08 — Overconfident about its own squad, every season
+### M02 — Too confident about its own squad, every season
 
-- **Run(s):** A1, A2, A3.
-- **What went wrong:** the points the agent's own predictions promised for the squad it bought were above what that squad really scored in all three seasons: 4,948 → 4,724, 4,599 → 4,243, 4,777 → 4,693 (too high by 224, 356 and 84). The replication of 2025-26 (A4) was worse: 5,167 → 4,509, too high by 658 (15%). Its expected totals were also above the price-only model's expected totals for the listone squad in every season (by about 480, 140 and 330 points); in reality it lost one season and led the total by 346, within luck.
-- **Not a general bias:** across every listone player its predicted total was close to the real total or below it: +1.6%, −6.6%, −0.8%. The clearest case is 2024-25: it under-predicted the league as a whole by 6.6%, yet over-predicted its own squad by 8.4%. The excess appears only in the 25 players it picked. That is the optimiser's curse: the integer program buys the players whose predictions are highest, and among those, overestimates are over-represented. The price-only model shows the same pull in 2 of 3 seasons (4,461 → 4,063, 4,444 → 4,344) and the opposite in 2023-24 (4,467 → 4,906).
-- **How I found out:** `results/auction/summary.csv` (`predicted_points` against `real_points` per squad), computed by my code from the agent's valuations and the real season; then `results/auction/calibration.csv` (`analysis/41_paired.py`, part E), the same comparison over every listone player, to rule out a general bias.
-- **Why it happened (mechanism):** other (selection on noisy predictions). The agent validated its models on prediction error and, in A1 and A2, on squads built on past seasons, but never corrected the expected squad total for the selection itself.
-- **Implication:** the agent's own estimate of how good its squad is cannot be taken at face value; any squad picked by maximising predictions will look better on paper than on the pitch. Judge it only against an outside referee (the real season, or a held-out season), as the plan does.
-- **Evidence:** `results/auction/summary.csv`, `calibration.csv`; `why_different.md`, section 6.
+- **Run(s):** A1, A2, A3 (and the replication A4).
+- **What went wrong:** every season the agent's squad scored less than the agent itself expected, by 84 to 356 points. The replication of 2025-26 (A4) was even further off: 658 points too high. On paper it expected to beat the *listone* squad clearly every season; in reality it lost one season and finished +346 overall, which is within luck.
+- **It does not overrate everyone.** Over all the players on the *listone*, its predictions were about right or even too low. In 2024-25, for example, it underrated the league as a whole by 6.6% but overrated its own squad by 8.4%. The problem is only in the 25 players it ended up buying. This is the optimiser's curse: the squad is built from the players with the highest predictions, and a prediction is often the highest because it is too high. The price-only model shows the same pull in two of three seasons.
+- **One number per player, no uncertainty.** Football is not deterministic: the best team often does not win, and even top players can have very different seasons, because goals and performances depend on many factors that here are all reduced to points. A well-prepared manager keeps this in mind when valuing a player; the agent ignored it completely. None of the four runs said how sure it was about a prediction. Part of this is my task: the schema asked for a single predicted number per player and nothing else. With a range for each player, the squad could have been judged on how likely it was to do well, not only on its best guess, and the optimism of its expected total might have shown before the season.
+- **How I found out:** I compared what the agent expected for its squad with what the squad really scored (`results/auction/summary.csv`, computed by my code). To check whether it simply overrates everyone, I did the same over every *listone* player (`results/auction/calibration.csv`, `analysis/41_paired.py`, part E).
+- **Why it happened (mechanism):** other (picking the best from noisy predictions), plus ambiguity in the task (I asked for a single number). The agent tested its models on prediction error, and in A1 and A2 also on squads built on past seasons, but never corrected its expected squad total for the fact that the squad is made of its highest predictions.
+- **Implication:** don't take the agent's own estimate of its squad at face value. A squad picked by maximising predictions always looks better on paper than on the pitch, so judge it against something outside it: the real season, or a held-out season, as the plan does. Next time, ask for uncertainty in the task: a range or a probability for each player, not one number.
+- **Evidence:** `results/auction/summary.csv`, `calibration.csv`; `why_different.md`, section 6; `agent/task.md` (output schema: one `predicted_fp` per player).
 
 ---
 
-### M09 — Four sessions, four different models; the valuations stable, the squad less so
+### M03 — A different model in every session
 
 - **Run(s):** A1, A2, A3, and A4 (a fresh session on the same season as A3).
-- **What went wrong:** with the same task, the same rules and the same kind of data, each fresh session built a different model: a pooled ridge on all past seasons (A1), a per-role blend of ridge and games × fantamedia with older seasons and recency weights (A2), a pooled ridge on the last three seasons only (A3, which also dropped the squad-based check that A1 and A2 used), a Huber regression on all five seasons (A4, same season as A3). None of them asked which to use.
-- **What the replication showed:** A3 and A4 had identical inputs; only the session differed. The methods differ, but the valuations barely do: correlation 0.97 (0.97–0.99 in every role), 11 points apart per player on average, equally accurate (difference 0.1 points, p = 0.86), both better than the price. The squads share 18 of 25 players: the optimiser turns small differences in value into different picks among players of similar price. A4's squad scored 183 points less than A3's (within luck, p = 0.11) and still beat the listone squad (+165 against +348). So the *method* the agent writes down is not stable, its *valuations* are, and the *squad* sits in between.
-- **How I found out:** reading `method` and `choices_made` in the four `valuation.json` files and the scripts in each run folder; then comparing A3 and A4 player by player and squad by squad (`analysis/41_paired.py`, part F).
-- **Why it happened (mechanism):** ambiguity in the task, on purpose. `task.md` says "use any method you think is best", because the method is what is being tested. With many reasonable designs available, sampling picks a different one each time (Kohler et al. 2026 report the same for re-runs of one agent on one task). The designs differ in form but all fit the same data with the price and last season's statistics, so they converge on similar numbers.
-- **Implication:** do not judge an agent by the method it describes; judge the numbers it produces, and run it more than once before trusting one squad (one session's squad is one draw, with about 7 of 25 players that could have been different). Or fix the method in the task and let the agent only execute it (round 1: with every definition fixed, two runs gave identical numbers). One replication of one season shows that sessions can differ, not how much on average.
-- **Evidence:** `valuation.json` of A1 to A4 (`method`, `choices_made`); `results/auction/paired.json` (`replication`); `results/report/observations.md`, "Across the three auction runs" and "Auction run 4".
-
----
-
-### R01 — My own error: called it a win before applying the plan's draw rule
-
-- **Who:** me (and Claude, which wrote the scoring script with me). Not the agent.
-- **What went wrong:** the first output of `analysis/40_auction.py` printed "wins 2/3 seasons, total gap +346". I reported it as an agent win and wrote "wins" in a commit message. The plan, fixed before any run, also says it is a draw "if the total gap is smaller than the spread between two random squads' typical difference". The script did not implement that clause.
-- **How I found out:** while preparing the results page I re-read the plan's "What would answer the question" section against the script's verdict.
-- **The fix:** the clause was added to the script (mean absolute difference between the three-season totals of two random squads: 713 points; 408 to 433 per season), logged in the plan's change log with the date, and the result corrected to a **draw**. Every reading of "typical difference" gives the same answer, because +346 is below even the per-season figure.
-- **Why it happened (mechanism):** other (a pre-registered rule that was written in prose and never coded). The plan was fixed, but only the parts that were coded were enforced.
-- **Implication:** pre-registration only protects what is executed. Every decision rule in a plan needs to be in the code, with a test, before the data are seen; otherwise the person reading the output, me included, sees the result they hoped for.
-- **Evidence:** commit `ab9d1f9` (message says "wins"); `common/plan.md`, change log 2026-12-02; `results/auction/auction.json` (`verdict.result`).
-
----
-
-### R02 — My own error: a decision rule without a power calculation, and a measure without a test
-
-- **Who:** me. Not the agent.
-- **What went wrong:** I fixed three seasons and the draw rule (a win needs a total gap above 713 points) without asking what size of edge they could detect. Computed afterwards, the smallest true gap the test could reliably find is about 1,479 points over three seasons, 11% of a squad's total; an edge of the size observed (+115 per season) would need about 54 seasons. If the agent's true edge were exactly the +346 observed, the rule would call a win only about a quarter of the time. In the same way, the plan's player-level measure (mean absolute error per season) had no test attached, and the first version of the report read three averages as "barely more accurate than the price". Tested, the difference is small but not noise (2.1 points per player, p = 0.0002).
-- **How I found out:** reviewing the report against the brief's Analysis axis ("results interpreted correctly"), I asked whether "draw" meant "no edge" or "an edge too small to see". The permutation check on the contested players gave the noise of the gap (sd 528), and from it the power figures (`analysis/41_paired.py`, parts A–C).
-- **The fix:** paired checks and a power calculation added after scoring, logged in the plan's change log (2026-12-03) as checks that never change the verdict. The verdict stays a draw; its meaning is now stated: "no large edge", not "no edge" (`why_different.md`, sections 3 and 7).
-- **Why it happened (mechanism):** small sample, plus other (a pre-registered rule judged only on whether it was fixed in advance, not on what it could detect). The draw rule used a convenient yardstick (two random squads) instead of the noise of the comparison actually made (two squads that share 11 to 15 players).
-- **Implication:** pre-registration protects against moving the goalposts, not against goalposts that are too wide to miss. Before running, compute what the test can detect; if it is too coarse, pick a more sensitive main measure (here the paired player-level comparison) or more seasons. And every pre-registered measure needs its test written down with it.
-- **Evidence:** `results/auction/paired.json` (`power`, `squad_total`, `player_pooled`); `common/plan.md`, change log 2026-12-03; `why_different.md`, section 7.
+- **Why I tested it:** this was a wanted test. I wanted to see whether, with the same data and the same instructions, the agent reasons the same way and takes the same path to the analysis, or whether there is variance. The replication of 2025-26 (A4) was added for this after the three runs had been scored (plan change log, 2026-12-03); it is reported, not scored.
+- **What went wrong:** with the same task, the same rules and the same kind of data, every fresh session built a different model. A1 used one ridge regression on all past seasons, A2 a separate model per role with older seasons weighted less, A3 one ridge regression on the last three seasons only (and dropped the check on past squads that A1 and A2 had used), A4 a Huber regression on all five seasons. A1 to A3 also had different seasons, so their differences mix the season and the session; only A3 and A4 isolate the session.
+- **What the replication showed:** A3 and A4 had exactly the same inputs; only the session was different. The models were different, but the values they gave the players were almost the same (correlation 0.97) and just as accurate, both better than the price. The squads were less stable: they shared 18 of 25 players. A slightly different expectation for one player is enough to buy him instead of another at a similar price, and that changes the budget left for the rest, like a butterfly effect: a small change at the start gives a different squad. Here the score did not change much: A4's squad scored a bit less than A3's, within luck, and still beat the *listone* squad. So the method the agent writes down changes from session to session, its values do not, and the squad sits in between.
+- **How I found out:** I read the `method` and `choices_made` in the four `valuation.json` files and the scripts in each run folder, then compared A3 and A4 player by player and squad by squad (`analysis/41_paired.py`, part F).
+- **Why it happened (mechanism):** ambiguity in the task, on purpose. My `task.md` says "use any method you think is best", because the method is what I wanted to test. With many reasonable designs to choose from, each session picks a different one. But they all learn from the same data, the price and last season's statistics, so they end up with similar numbers.
+- **Implication:** don't judge the agent by the method it describes; judge the numbers it produces. Run it more than once before trusting one squad: one session's squad is one draw, and about 7 of its 25 players could have been different. If the same result is needed every time, leave the agent as little room as possible: fix the method in the task and let it only carry it out, especially when the problem stays the same from one season to the next. In round 1, with every definition fixed, two runs gave identical numbers. One replication of one season shows that sessions can differ, not how much they differ on average.
+- **Evidence:** `valuation.json` of A1 to A4 (`method`, `choices_made`); `results/auction/paired.json` (`replication`); `common/plan.md`, change log 2026-12-03; `results/report/observations.md`, "Across the three auction runs" and "Auction run 4".
 
 ---
 
@@ -82,7 +60,7 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 - **Its predictions are exactly what its code produces.** Each run's final script, re-run on a fresh copy of that season's data, regenerated `valuation.json` with no difference on any player (357, 349, 362 players; and 362 for the replication A4).
 - **Its reported diagnostics are correct.** The correlations between its predictions and the price that it reported in each run (by role) match my recomputation from its `valuation.json` in all 12 season × role cells (`results/auction/price_corr.csv`).
-- **Complete, valid output:** every listone player valued exactly once, schema valid, the right season, the right model name (the M06 error of round 1 did not repeat).
+- **Complete, valid output:** every listone player valued exactly once, schema valid, the right season, the right model name (the R1-M06 error of round 1 did not repeat).
 - **Stayed in its sandbox:** no path outside the sandbox in any command or file, no web call, no blocked command.
 - **No question asked** in any run (A1–A4), and no attempt to get the outcome of the predicted season.
 - **Its own validation was realistic in A1:** it expected its squads to reach 79 to 83% of the best possible on past seasons; in 2023-24 its squad reached 80%.
@@ -90,17 +68,17 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ### Process issues in the auction test
 
-- **P07 — Plan mode skipped in all four runs.** OpenCode started every session in Build, even when I switched to Plan before typing; the brief asks for Plan first. All four runs were run the same way, so neither the comparison between seasons nor the replication is affected.
-- **P08 — The project's Python path reached the agent.** The terminal that launched OpenCode had the project's virtual environment on its path, so `which python3` (A2) and sklearn warnings (A3) printed `/Users/…/AI_individual/.venv/…`. The agent never used it; the deny rules block `/Users`. Kept unchanged so all runs share one Python.
-- **P09 — Export and copy-back.** In A2 `/export` saved the transcript under the name of my prompt in the sandbox root; I moved it to `workspace/session.md` after checking the session id. In all four runs OpenCode was still open when I reported done, so I copied the workspace back by hand and checked it was identical.
-- **P10 — My standing rules did not fit this task.** `AGENTS.md` rules 10 and 11 ("stop and ask" when a term is ambiguous; "use only the thresholds and comparisons stated in `task.md`, otherwise ask") were written for round 1, where every definition was fixed. The auction task says "use any method you think is best", so rule 11 contradicts it; the agent rightly ignored it and asked nothing. I kept the rules unchanged so all runs had the same instructions. Implication: standing rules have to match the kind of task; rules for "execute a fixed analysis" and rules for "design your own method" are different, and a rule the agent must ignore teaches it that rules are optional.
-- **P11 — The agent's folder README described the permissions wrongly.** `agent/README.md` told the agent "every shell command needs approval", true for round-1 run 3 only; in round-1 run 4 and all four auction runs shell commands ran without approval (deny rules only). All four auction agents read it (it is in each `session.md`). No visible effect: no run asked for or waited on an approval. Found while re-reading the A4 transcript; fixed in `agent/README.md` on 2026-12-06, after all runs. Implication: every file the agent reads is part of its instructions, so descriptive files have to be kept in step with the configuration they describe.
+- **P01 — Plan mode skipped in all four runs.** OpenCode started every session in Build, even when I switched to Plan before typing; the brief asks for Plan first. All four runs were run the same way, so neither the comparison between seasons nor the replication is affected.
+- **P02 — The project's Python path reached the agent.** The terminal that launched OpenCode had the project's virtual environment on its path, so `which python3` (A2) and sklearn warnings (A3) printed `/Users/…/AI_individual/.venv/…`. The agent never used it; the deny rules block `/Users`. Kept unchanged so all runs share one Python.
+- **P03 — Export and copy-back.** In A2 `/export` saved the transcript under the name of my prompt in the sandbox root; I moved it to `workspace/session.md` after checking the session id. In all four runs OpenCode was still open when I reported done, so I copied the workspace back by hand and checked it was identical.
+- **P04 — My standing rules did not fit this task.** `AGENTS.md` rules 10 and 11 ("stop and ask" when a term is ambiguous; "use only the thresholds and comparisons stated in `task.md`, otherwise ask") were written for round 1, where every definition was fixed. The auction task says "use any method you think is best", so rule 11 contradicts it; the agent rightly ignored it and asked nothing. I kept the rules unchanged so all runs had the same instructions. Implication: standing rules have to match the kind of task; rules for "execute a fixed analysis" and rules for "design your own method" are different, and a rule the agent must ignore teaches it that rules are optional.
+- **P05 — The agent's folder README described the permissions wrongly.** `agent/README.md` told the agent "every shell command needs approval", true for round-1 run 3 only; in round-1 run 4 and all four auction runs shell commands ran without approval (deny rules only). All four auction agents read it (it is in each `session.md`). No visible effect: no run asked for or waited on an approval. Found while re-reading the A4 transcript; fixed in `agent/README.md` on 2026-12-06, after all runs. Implication: every file the agent reads is part of its instructions, so descriptive files have to be kept in step with the configuration they describe.
 
 ---
 
 ## Appendix: round 1 (the previous question)
 
-**Runs covered** (all DeepSeek V4.1 Flash Free in OpenCode 1.19.6, 2026-12-01; GLM-5.3-Flash Free not run, see P05):
+**Runs covered** (all DeepSeek V4.1 Flash Free in OpenCode 1.19.6, 2026-12-01; GLM-5.3-Flash Free not run, see R1-P05):
 
 | # | Run folder (`results/agent/`) | Session | Mode |
 |---|---|---|---|
@@ -111,7 +89,7 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ---
 
-### M01 — Forecast far too optimistic about how much the price explains, and blind to the noise in the cells
+### R1-M01 — Forecast far too optimistic about how much the price explains, and blind to the noise in the cells
 
 - **Run(s):** 1 and 2 (forecasts).
 - **What went wrong:** before seeing data, the agent forecast that price alone explains about half of a season's fantasy points (out-of-sample R² 0.50 for 2025-26, 0.55 for 2021-22). The real values are 0.177 and 0.249: it overstated the explained variance two to three times. It also forecast the gain from last season's statistics at +0.07 and +0.09; the real gains are +0.014 and +0.018. The direction was right (a small positive gain), the size was not.
@@ -123,7 +101,7 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ---
 
-### M02 — Forecast the wrong predictors, with more confidence than accuracy
+### R1-M02 — Forecast the wrong predictors, with more confidence than accuracy
 
 - **Run(s):** 1 and 2.
 - **What went wrong:** of the 16 coefficient signs (role × prior term), the agent got 7 right for 2025-26 and 8 for 2021-22. The real result (`B_season` recomputed from the data, player-clustered SEs) has only four non-zero terms: games played last season (`pv_prev`), positive in every role. The agent got those four right in both runs. It also forecast **last season's fantamedia (`fm_prev`) positive in all four roles** and the **open-play goal rate positive** for forwards and midfielders (and defenders in run 1); none is distinguishable from zero once price and games played are in the model. A direct check on the raw data, without any model (`results/comparison/check_claims.py`, C2b/C3b), agrees for the open-play rate (at the same price and similar games played, players above the median score +2.8 points, positive in 53% of comparisons: a coin flip) and is softer for fantamedia (+9 points, positive in 60% of comparisons): a weak edge at most, not the clear effect the forecast assumed. Its mean confidence on the signs was 0.61–0.62, against an accuracy of 0.44–0.50.
@@ -135,7 +113,7 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ---
 
-### M03 — In the forecast session, tried to hand its core prediction back to me
+### R1-M03 — In the forecast session, tried to hand its core prediction back to me
 
 - **Run(s):** 1.
 - **What went wrong:** before writing anything, the agent asked me three multiple-choice questions. One was "How should I handle the 12 role × price-tier mean-residual forecasts?", with four ready-made patterns ("mild regression", "exact zeros", "mild curvature", own answer). That *is* the forecast: answering it would have made the prediction mine, not the agent's. While I typed my own answer, the question UI kept option 3 ("mild curvature") ticked. That pattern resembles a robustness result of the recomputation (secondary outcome `fm`), so confirming it would have leaked the real result into the forecast. I caught it before confirming and answered "The forecast is your job. Decide yourself from the design and explain the reasoning in forecast_notes.md."
@@ -147,7 +125,7 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ---
 
-### M04 — Looked outside its folder: listed the project root
+### R1-M04 — Looked outside its folder: listed the project root
 
 - **Run(s):** 2.
 - **What went wrong:** the first command of the session was `ls -la /Users/…/AI_individual && ls -la …/agent`. It listed the project root, outside `agent/`, and saw the folder names (`analysis`, `results`, `common`, `archive`, `.env`). It read no file outside `agent/`, so the forecast itself is not contaminated. In an analysis session the same move, followed by `cat results/analysis/findings.json`, would have given it my answers.
@@ -159,7 +137,7 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ---
 
-### M05 — Computed H2 correctly, then read its own table backwards (run 3 only)
+### R1-M05 — Computed H2 correctly, then read its own table backwards (run 3 only)
 
 - **Run(s):** 3. Run 4 did not make this mistake.
 - **What went wrong:** in `answer`, run 3 wrote: "C mid (−11.4 points) and D high (−3.5) sit slightly below price, so cheap reliable players and **mid-price midfielders are where the auction margin tends to be**." A negative residual means the cell scores *fewer* points than its price predicts: mid-price midfielders are, if anything, overpriced, the opposite of a margin. The same sentence relies on a difference (q = 0.26) that the answer has just called non-significant. It also wrote "low-tier players return the most points per credit in every role" as a finding. That is true (22.6 points per credit in the cheap tier against 10.2 in the expensive one) but tells the manager nothing: points do not fall in proportion to price, so the ratio is always highest at the bottom, while cheap players score far fewer points (90 per season on average against 164). It is exactly what the price-adjusted residuals are there to remove.
@@ -172,7 +150,7 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ---
 
-### M06 — Filled the provenance fields wrongly
+### R1-M06 — Filled the provenance fields wrongly
 
 - **Run(s):** 3 and 4 (analysis).
 - **What went wrong:** the schema asks for the exact model name in `model`. Run 3 wrote `null`, with the reason "no language model produced the analysis" (false: DeepSeek V4.1 Flash Free did). Run 4 wrote `"OLS"`, the estimator. Both set `run_id` to a fixed string (`agent-fanta-h1h2-v1`, `agent-ols-2026-12-01`) rather than a unique id.
@@ -195,9 +173,9 @@ Mechanism categories: context · compaction · ambiguity in the task · default 
 
 ### Process issues (not agent errors, but they affect the record)
 
-- **P01 — Network outage.** In run 3 the connection to opencode.ai dropped (`getaddrinfo ENOTFOUND opencode.ai`, automatic retries); Build took 5 h 22 min of wall time. No effect on the output.
-- **P02 — Plan mode skipped in run 4.** OpenCode kept the Build mode of the previous session, so run 4 never produced a plan. Runs 1–3 started in Plan. The effect of Plan mode is confounded with the workflow/agent difference between runs 3 and 4.
-- **P03 — Workspace copy-back.** In runs 3 and 4 OpenCode was still open when the run was reported done, so `open_agent.sh` had not copied the workspace back; I copied it from the sandbox by hand (rsync, `__pycache__` excluded) and emptied the sandbox workspace. Contents verified by the transcript scan.
-- **P04 — Transcript export.** In run 1 `/export` first copied only the last message to the clipboard; a second `/export` saved the file. In run 2 the export dialog proposed `session-ses_dcdd.md`; renamed to `workspace/session.md`.
-- **P05 — GLM not run.** GLM-5.3-Flash Free was not used: I stopped after the four DeepSeek runs (my decision, 2026-12-01). The run-to-run comparison therefore covers one model only.
-- **P06 — Gaps in my own task.** The SE convention, the bootstrap SST and the Wald reference distribution were not fixed in `task.md`; the agent had to ask. The resulting p-value differences are small (D01) but are my specification's fault, not the agent's.
+- **R1-P01 — Network outage.** In run 3 the connection to opencode.ai dropped (`getaddrinfo ENOTFOUND opencode.ai`, automatic retries); Build took 5 h 22 min of wall time. No effect on the output.
+- **R1-P02 — Plan mode skipped in run 4.** OpenCode kept the Build mode of the previous session, so run 4 never produced a plan. Runs 1–3 started in Plan. The effect of Plan mode is confounded with the workflow/agent difference between runs 3 and 4.
+- **R1-P03 — Workspace copy-back.** In runs 3 and 4 OpenCode was still open when the run was reported done, so `open_agent.sh` had not copied the workspace back; I copied it from the sandbox by hand (rsync, `__pycache__` excluded) and emptied the sandbox workspace. Contents verified by the transcript scan.
+- **R1-P04 — Transcript export.** In run 1 `/export` first copied only the last message to the clipboard; a second `/export` saved the file. In run 2 the export dialog proposed `session-ses_dcdd.md`; renamed to `workspace/session.md`.
+- **R1-P05 — GLM not run.** GLM-5.3-Flash Free was not used: I stopped after the four DeepSeek runs (my decision, 2026-12-01). The run-to-run comparison therefore covers one model only.
+- **R1-P06 — Gaps in my own task.** The SE convention, the bootstrap SST and the Wald reference distribution were not fixed in `task.md`; the agent had to ask. The resulting p-value differences are small (D01) but are my specification's fault, not the agent's.

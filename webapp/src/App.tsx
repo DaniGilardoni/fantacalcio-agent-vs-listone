@@ -1,57 +1,72 @@
-import { useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { fmt, int, items, prose, sections, seasonLabel, signed, subsections, useReport } from './data';
-import type { Auction, ReportData } from './types';
+import type { Auction } from './types';
 import { Empty, Md } from './report/Md';
-import { CountUp, useDeck, useSlideReveal } from './report/motion';
-import { H1Chart } from './report/H1Chart';
-import { CellsChart } from './report/CellsChart';
-import { ForecastChart } from './report/ForecastChart';
-import { SignsGrid } from './report/SignsGrid';
+import { CountUp, useDeck, useReveal } from './report/motion';
 import { SeasonsChart } from './report/SeasonsChart';
 import { LuckGauge } from './report/LuckGauge';
 import { RoleChart } from './report/RoleChart';
 import { ROLES, ROLE_NAME, RoleBadge } from './report/roles';
+import { SideMenu } from './report/SideMenu';
+import { CallVerdict, Tabs, YourCall, useCall, useCycle } from './report/interactive';
+import type { Call } from './report/interactive';
 
-const SLIDES = [
-  ['title', 'Kick-off'],
-  ['frame', 'The frame'],
-  ['harness', 'The harness'],
-  ['question', 'The question'],
-  ['data', 'The pitch'],
-  ['lineup', 'Line-ups'],
-  ['rules', 'The rules'],
-  ['matches', 'Three matches'],
-  ['decision', 'The decision'],
-  ['bets', 'Where the points came from'],
-  ['players', 'Player by player'],
-  ['play', 'How the agent played'],
-  ['var', 'VAR check'],
-  ['wrong', 'Cards'],
-  ['fulltime', 'Full time'],
-  ['auction', 'My auction'],
+/** The page's chapters: [id, nav label, group]. */
+const CHAPTERS = [
+  ['title', 'Kick-off', 'Before the match'],
+  ['game', 'The game', 'Before the match'],
+  ['matchup', 'The matchup', 'Before the match'],
+  ['agent', 'The agent', 'Before the match'],
+  ['call', 'Your call', 'Before the match'],
+  ['result', 'The result', 'The match'],
+  ['breakdown', 'Inside the score', 'The match'],
+  ['review', 'Post-match', 'After the match'],
+  ['takeaways', 'Takeaways', 'After the match'],
+  ['appendix', 'Evidence', 'Evidence'],
 ] as const;
-const SLIDE_IDS = SLIDES.map(([id]) => id);
+const CHAPTER_IDS = CHAPTERS.map(([id]) => id);
 
-/** Each child of a slide that should arrive in turn gets data-rv and an index for its delay. */
+/** Each block that should arrive as it scrolls in gets data-rv and an index for its stagger delay. */
 const rv = (i: number): { 'data-rv': string; style: CSSProperties } => ({ 'data-rv': '', style: { '--i': i } as CSSProperties });
 
-function Slide({ id, title, kicker, tone = 'paper', children }: { id: string; title: string; kicker?: string; tone?: 'paper' | 'pitch' | 'night'; children: ReactNode }) {
+type Tone = 'paper' | 'paper2' | 'pitch' | 'night';
+
+function Chapter({ id, n, eyebrow, title, intro, tone = 'paper', children }: { id: string; n: number; eyebrow: ReactNode; title: ReactNode; intro?: ReactNode; tone?: Tone; children: ReactNode }) {
   return (
-    <section className={`slide slide--${tone}`} id={id} aria-labelledby={`${id}-h`}>
+    <section className={`sect sect--${tone}`} id={id} aria-labelledby={`${id}-h`}>
       <div className="container">
-        <h2 id={`${id}-h`} {...rv(0)}>{title}</h2>
-        {kicker && <p className="kicker" {...rv(0)}>{kicker}</p>}
+        <header className="sect__head" {...rv(0)}>
+          <div className="sect__title">
+            <span className="sect__n" aria-hidden="true">{String(n).padStart(2, '0')}</span>
+            <h2 id={`${id}-h`}>{title}</h2>
+            <p className="sect__deck">{eyebrow}</p>
+          </div>
+          {intro && <div className="sect__intro">{intro}</div>}
+        </header>
         {children}
       </div>
     </section>
   );
 }
 
+/** Heading text: "*word*" set roman, one style per head. */
+const plain = (s: string): string => s.replace(/\*([^*]+)\*/g, '$1');
+
+/** "*word*" → <em>word</em>, for plain-text spots that do not go through Md. */
+const emph = (s: string): ReactNode => s.split(/\*([^*]+)\*/).map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p));
+
 /** "X: text" → { key: "X", text } ; "M01 [yellow]: text" → { key: "M01", flag: "yellow", text } */
 const tagged = (s: string) => {
   const m = s.match(/^([A-Z]\d*)\s*(?:\[(\w+)\])?:\s*(.*)$/);
   return m ? { key: m[1], flag: m[2] ?? null, text: m[3] } : { key: null, flag: null, text: s };
+};
+
+/** "**Head:** rest" → { head, rest } for cards with a title line. */
+const headed = (s: string) => {
+  const m = s.match(/^\*\*(.+?):?\*\*:?\s*(.*)$/);
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  return m ? { head: m[1].replace(/:$/, ''), rest: cap(m[2]) } : { head: null, rest: s };
 };
 
 function Pitch() {
@@ -77,163 +92,163 @@ function Pitch() {
 function MatchScore({ minute, home = 'Agent', away = 'Real', agent, real, verdict, ok }: { minute: string; home?: string; away?: string; agent: string; real: string; verdict: string; ok: boolean | null }) {
   const tone = ok === null ? 'match--even' : ok ? 'match--ok' : 'match--miss';
   return (
-    <div className={`match ${tone}`} {...rv(1)} aria-label={`${minute}: ${home} ${agent}, ${away} ${real}. ${verdict}`}>
+    <div className={`match ${tone}`} aria-label={`${minute}: ${home} ${agent}, ${away} ${real}. ${verdict}`}>
       <span className="match__min">{minute}</span>
       <div className="match__teams" aria-hidden="true">
         <span className="match__team">{home}</span>
         <span className="match__val">{agent}</span>
         <span className="match__sep">|</span>
         <span className="match__val match__val--real">{real}</span>
-        <span className="match__team">{away}</span>
+        <span className="match__team">{away === 'Listone' ? <em>Listone</em> : away}</span>
       </div>
       <span className="match__verdict">{verdict}</span>
     </div>
   );
 }
 
-function Decision({ auction, text }: { auction: Auction; text: string }) {
+function Decision({ auction, text, call, onReset }: { auction: Auction; text: string; call: Call | null; onReset: () => void }) {
   const v = auction.result.verdict;
   if (!v) return <Empty>The verdict is not exported.</Empty>;
   const tot = (k: 'agent' | 'listone') => v.seasons.reduce((a, s) => a + s[k], 0);
-  const label = v.result === 'draw' ? 'Draw' : v.result === 'agent wins' ? 'Agent wins' : 'Listone wins';
+  const truth: Call = v.result === 'draw' ? 'draw' : v.result === 'agent wins' ? 'agent' : 'listone';
+  const label = truth === 'draw' ? 'Draw' : truth === 'agent' ? 'Agent wins' : 'Listone wins';
   return (
     <div className="decision">
-      <div className="decision__scores">
+      <div className="decision__scores" {...rv(1)}>
         <MatchScore minute="Seasons won" home="Agent" away="Listone" agent={String(v.agent_wins)} real={String(v.seasons_compared - v.agent_wins)} verdict="two of three" ok />
         <MatchScore minute="Real points, three seasons" home="Agent" away="Listone" agent={int(tot('agent'))} real={int(tot('listone'))} verdict="within luck" ok={null} />
       </div>
       <div className="decision__luck" {...rv(2)}>
         <h3>More than luck?</h3>
         <LuckGauge gap={v.total_gap} luck={v.typical_random_diff_total} />
-        <p>{text}</p>
+        <p>{emph(text)}</p>
       </div>
-      <div className={`stamp stamp--${v.result === 'draw' ? 'draw' : 'win'}`} {...rv(3)} role="status">
-        <span className="stamp__k">Under the plan’s rule</span>
-        <span className="stamp__v">{label}</span>
+      <div className="decision__end" {...rv(3)}>
+        <div className={`stamp stamp--${truth === 'draw' ? 'draw' : 'win'}`} role="status">
+          <span className="stamp__k">Under the plan’s rule</span>
+          <span className="stamp__v">{label}</span>
+        </div>
+        <CallVerdict call={call} truth={truth} onReset={onReset} />
       </div>
     </div>
   );
 }
 
-function Bets({ auction }: { auction: Auction }) {
+/** One season at a time: the players only one squad bought, and how close the guesses were. */
+function SeasonBreakdown({ auction }: { auction: Auction }) {
+  // bets.csv also holds the 2025/26 replication (A4), which is not scored: keep the first, scored run of each season.
+  const scored = auction.bets.filter((b, i, all) => all.findIndex((x) => x.season === b.season) === i);
   return (
-    <div className="boards boards--3">
-      {auction.bets.map((b, i) => (
-        <article key={b.season} className="board" {...rv(i + 2)}>
-          <header className="board__head">
-            <span>{seasonLabel(b.season)}</span>
-            <span className="board__mode">{b.shared_players} of 25 shared</span>
-          </header>
-          <div className="board__score board__score--sm" aria-label={`Players only the agent bought: ${int(b.agent_only_points)} points; only the listone: ${int(b.listone_only_points)} points`}>
-            <span className={`board__n ${b.agent_only_points >= b.listone_only_points ? 'board__n--ok' : ''}`}><CountUp to={b.agent_only_points} /></span>
-            <span className="board__dash" aria-hidden="true">:</span>
-            <span className={`board__n ${b.agent_only_points < b.listone_only_points ? 'board__n--ok' : ''}`}><CountUp to={b.listone_only_points} /></span>
-          </div>
-          <div className="board__legend"><span>agent only</span><span>listone only</span></div>
-          <p className="board__note">{b.agent_only} players each, {int(b.agent_only_cost)} vs {int(b.listone_only_cost)} credits</p>
-        </article>
-      ))}
-    </div>
-  );
-}
-
-function Players({ auction }: { auction: Auction }) {
-  const seasons = auction.result.random.map((r) => r.season);
-  return (
-    <ul className="tiles tiles--3">
-      {seasons.map((s, i) => {
-        const a = auction.accuracy.find((x) => x.season === s && x.strategy === 'agent');
-        const l = auction.accuracy.find((x) => x.season === s && x.strategy === 'listone');
-        const sq = auction.result.summary.find((x) => x.season === s && x.strategy === 'agent');
-        if (!a || !l || !sq) return null;
-        return (
-          <li key={s} {...rv(i + 2)}>
-            <span className="tiles__k">{seasonLabel(s)}, {a.players} players</span>
-            <span className="tiles__v">{fmt(a.mae, 1)} <small>vs {fmt(l.mae, 1)}</small></span>
-            <span className="tiles__l">error per player, agent vs price</span>
-            <span className="tiles__sub">Squad: expected <strong>{int(sq.predicted_points)}</strong>, scored <strong>{int(sq.real_points)}</strong></span>
-          </li>
-        );
+    <Tabs
+      label="Season"
+      tabs={scored.map((b) => {
+        const gap = b.agent_only_points - b.listone_only_points;
+        const win = gap >= 0;
+        const a = auction.accuracy.find((x) => x.season === b.season && x.strategy === 'agent');
+        const l = auction.accuracy.find((x) => x.season === b.season && x.strategy === 'listone');
+        const sq = auction.result.summary.find((x) => x.season === b.season && x.strategy === 'agent');
+        return {
+          id: b.season,
+          label: <><span>{seasonLabel(b.season)}</span><span className={`tabs__badge tabs__badge--${win ? 'win' : 'loss'}`}>{signed(gap, 0)}</span></>,
+          panel: (
+            <div className="season">
+              <article className="bet">
+                <header className="bet__head">
+                  <span className="bet__season">The bets</span>
+                  <span className="bet__shared">{b.shared_players} of 25 players in both squads cancel out</span>
+                </header>
+                <div className="duel" aria-hidden="true">
+                  <span className="duel__bar duel__bar--b" style={{ flexGrow: b.agent_only_points }} />
+                  <span className="duel__bar duel__bar--a" style={{ flexGrow: b.listone_only_points }} />
+                </div>
+                <dl className="bet__rows">
+                  <div className="bet__row">
+                    <dt><i className="dot dot--b" /> Only the agent bought</dt>
+                    <dd><span className="bet__meta">{b.agent_only} players, {int(b.agent_only_cost)} credits</span><span className="bet__pts">{int(b.agent_only_points)}</span></dd>
+                  </div>
+                  <div className="bet__row">
+                    <dt><i className="dot dot--a" /> Only the <em>listone</em> bought</dt>
+                    <dd><span className="bet__meta">{b.listone_only} players, {int(b.listone_only_cost)} credits</span><span className="bet__pts">{int(b.listone_only_points)}</span></dd>
+                  </div>
+                </dl>
+                <p className={`bet__gap bet__gap--${win ? 'win' : 'loss'}`}>
+                  <span className="bet__gapn">{signed(gap, 0)}</span>
+                  <span>{win ? 'agent wins the season' : 'agent loses the season'}</span>
+                </p>
+              </article>
+              {a && l && sq ? (
+                <article className="acc">
+                  <span className="tiles__k">Player by player, {a.players} players</span>
+                  <span className="tiles__l">Average miss per player, in points</span>
+                  <div className="acc__bars">
+                    {[['Agent', a.mae, 'b'], ['Price only', l.mae, 'a']].map(([name, v, s]) => (
+                      <div key={name as string} className="acc__row">
+                        <span>{name}</span>
+                        <span className="acc__track"><span className={`acc__fill acc__fill--${s}`} style={{ width: `${((v as number) / Math.max(a.mae, l.mae)) * 100}%` }} /></span>
+                        <strong>{fmt(v as number, 1)}</strong>
+                      </div>
+                    ))}
+                  </div>
+                  <span className={`tiles__d tiles__d--${a.mae <= l.mae ? 'win' : 'loss'}`}>agent {fmt(Math.abs(l.mae - a.mae), 1)} points {a.mae <= l.mae ? 'closer' : 'further'}</span>
+                  <span className="tiles__sub">Its own squad: expected <strong>{int(sq.predicted_points)}</strong>, scored <strong>{int(sq.real_points)}</strong> (overrated by {int(sq.predicted_points - sq.real_points)})</span>
+                </article>
+              ) : <Empty>Accuracy not exported.</Empty>}
+            </div>
+          ),
+        };
       })}
-    </ul>
+    />
   );
 }
 
 const STAMP: Record<string, string> = { ok: 'passed', no: 'broken', mid: 'note' };
 
-/** Round 1 (the previous question), kept as evidence in the appendix. */
-function Round1({ data, body }: { data: ReportData; body: (re: RegExp) => string | null }) {
-  const real = data.real;
-  const same = data.agents.length > 1 && data.agents.every((a) => JSON.stringify(a.findings.h2_cells) === JSON.stringify(data.agents[0].findings.h2_cells));
-  return (
-    <div className="round1">
-      <Md text={prose(body(/^round 1: the question/i))} />
-      <h3>Forecast before looking</h3>
-      <p>{prose(body(/^round 1: first half/i))}</p>
-      {real && data.forecasts.length > 0 ? (
-        <div className="forecast">
-          <ForecastChart forecasts={data.forecasts} real={real.h1_by_season} />
-          <SignsGrid forecasts={data.forecasts} coefs={real.h1_in_sample.coefficients} />
-        </div>
-      ) : <Empty>Forecasts not exported.</Empty>}
-      <h3>Analysis with the data</h3>
-      <p>{prose(body(/^round 1: second half/i))}</p>
-      <ul>
-        {data.agents.map((a, i) => {
-          const s = data.compSummary.find((c) => c.run_id === a.run.run_id);
-          return <li key={a.run.run_id}>Run {i + 1} ({a.run.mode}): {s?.status.match ?? 0} of {s?.n_total ?? 0} numbers identical to the real result, {s?.status.differs ?? 0} differ (p-values and intervals only); gain {signed(a.findings.h1_main.r2_gain, 3)}.</li>;
-        })}
-      </ul>
-      {same && <p>The two runs produced the same numbers to the last digit.</p>}
-      <h3>The real answer</h3>
-      {real ? (
-        <div className="split split--chart">
-          <H1Chart rows={real.h1_by_season} main={real.h1_main.test_season} />
-          <ul className="claims">{items(body(/^round 1: the real answer/i)).map((t) => <li key={t}><Md text={t} inline /></li>)}</ul>
-        </div>
-      ) : <Empty>The real result is not exported.</Empty>}
-      {real && <CellsChart cells={real.h2_cells} />}
-      <h3>VAR check on the raw files</h3>
-      <p>{prose(body(/^round 1: var check/i))}</p>
-      <ul>{data.claims.map((c) => <li key={c.claim}><strong>{c.verdict}</strong>: “{c.statement}” ({c.source}). {c.result}</li>)}</ul>
-      <h3>Cards</h3>
-      <ul>{items(body(/^round 1: what went wrong/i)).map((t) => <li key={t}>{t}</li>)}</ul>
-    </div>
-  );
-}
+const HARNESS_LABEL: Record<string, string> = { context: 'What it reads', model: 'The model decides', tools: 'OpenCode acts', sandbox: 'Sandbox' };
 
-const HARNESS_LABEL: Record<string, string> = { context: 'Context window', model: 'The model', tools: 'Tool calls', plan: 'Plan, then Build', sandbox: 'Sandbox' };
-
-/** The harness loop: context -> model -> tool calls, whose results go back into the context; then the guard rails. */
+/** The harness loop: context -> model -> tool calls, whose results go back into the context. The steps light up in turn. */
 function Harness({ parts }: { parts: string[] }) {
   const get = (k: string) => parts.find((p) => p.startsWith(`${k}:`))?.slice(k.length + 1).trim() ?? '';
+  const { ref, on, pick, bind } = useCycle(3);
   return (
-    <>
-      <div className="loop" {...rv(2)}>
+    <div className="harness">
+      <div className="loop" ref={ref} {...bind}>
         {(['context', 'model', 'tools'] as const).map((k, i) => (
-          <div key={k} className={`loop__box loop__box--${k}`}>
+          <button key={k} type="button" className={`loop__box loop__box--${k}${on === i ? ' is-on' : ''}`} aria-pressed={on === i} onClick={() => pick(i)}>
             <span className="loop__n" aria-hidden="true">{i + 1}</span>
-            <h3>{HARNESS_LABEL[k]}</h3>
-            <p>{get(k)}</p>
-          </div>
+            <span className="loop__h">{HARNESS_LABEL[k]}</span>
+            <span className="loop__p">{get(k)}</span>
+          </button>
         ))}
-        <p className="loop__back">Every result goes back into the context, step after step.</p>
+        <p className="loop__back"><span className="loop__arrow" aria-hidden="true">↺</span> The output of each step goes back into what it reads; the loop repeats until the task is done.</p>
       </div>
-      <ul className="rails" {...rv(3)}>
-        {(['plan', 'sandbox'] as const).map((k) => (
-          <li key={k}><strong>{HARNESS_LABEL[k]}</strong> {get(k)}</li>
-        ))}
-      </ul>
-    </>
+      <p className="rail"><strong>{HARNESS_LABEL.sandbox}</strong> {get('sandbox')}</p>
+    </div>
   );
 }
 
 export default function App() {
   const { data, loading } = useReport();
   const ready = !!data;
-  useSlideReveal(ready);
-  const { progress, current } = useDeck(SLIDE_IDS, ready);
-  // Slides render after the data arrives, so a #slide link in the URL is honoured only now.
+  useReveal(ready);
+  const { progress, current } = useDeck(CHAPTER_IDS, ready);
+  const [call, setCall] = useCall();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    menuBtn.current?.focus({ preventScroll: true });
+  }, []);
+  // M toggles the contents drawer.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'm' && e.key !== 'M')) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement).tagName)) return;
+      setMenuOpen((o) => !o);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  // Chapters render after the data arrives, so a #chapter link in the URL is honoured only now.
   useEffect(() => {
     if (!ready || !window.location.hash) return;
     document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView();
@@ -246,25 +261,36 @@ export default function App() {
 
   return (
     <>
-      <div className="deckbar">
-        <a className="deckbar__mark" href="#title"><span className="ball" aria-hidden="true" />Asta: agent vs listone</a>
-        <span className="deckbar__where">
-          {SLIDES[current]?.[1]} <span className="deckbar__count">{current + 1} / {SLIDES.length}</span>
-        </span>
-        <span className="deckbar__progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
-      </div>
+      <header className="topnav">
+        <div className="topnav__in">
+          <button ref={menuBtn} type="button" className="topnav__menu" aria-expanded={menuOpen} aria-controls="sidemenu" onClick={() => setMenuOpen((o) => !o)}>
+            <span className="burger" aria-hidden="true"><span /><span /><span /></span>
+            <span className="visually-hidden">Contents</span>
+          </button>
+          <a className="topnav__mark" href="#title"><span className="ball" aria-hidden="true" />Asta: agent vs <em>listone</em></a>
+          <nav className="topnav__links" aria-label="Chapters">
+            {CHAPTERS.slice(1).map(([id, label], i) => (
+              <a key={id} href={`#${id}`} className={current === i + 1 ? 'is-current' : undefined} aria-current={current === i + 1 ? 'location' : undefined}>{label}</a>
+            ))}
+          </nav>
+        </div>
+        <span className="topnav__progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+      </header>
+      <SideMenu items={ready ? CHAPTERS : CHAPTERS.slice(0, 1)} current={current} open={menuOpen} onClose={closeMenu} />
 
       <main>
-        <section className="slide slide--title is-in" id="title" aria-labelledby="title-h">
+        <section className="hero" id="title" aria-labelledby="title-h">
           <Pitch />
-          <div className="container title__grid">
-            <div>
+          <div className="container hero__grid">
+            <div className="hero__copy">
               <h1 id="title-h">Can an AI agent buy a better squad than the listone?</h1>
               <p className="lead">An AI agent with a plan picks my squad. The real season keeps the score.</p>
-              <div className="title__cta">
-                <a className="btn btn--primary" href="#question">Kick off</a>
-                <span className="hint">Serie A 2023/24 to 2025/26. Arrow keys move.</span>
-              </div>
+              <ul className="hero__facts">
+                <li><strong>3</strong> seasons</li>
+                <li><strong>25</strong> players a squad</li>
+                <li><strong>1,000</strong> random squads as referee</li>
+              </ul>
+              <p className="hero__meta">Serie A, 2023/24 to 2025/26: a Fantacalcio experiment</p>
             </div>
             <div className="coin" aria-label="Budget: 500 credits">
               <span className="coin__n">500</span>
@@ -278,172 +304,249 @@ export default function App() {
 
         {data && (
           <>
-            <Slide id="frame" title="Why an AI agent" kicker="The frame of the project" tone="pitch">
-              <p className="lead" {...rv(1)}>{prose(body(/^the frame/i))}</p>
-              <ol className="steps">
-                {items(body(/^the frame/i)).map((t, i) => <li key={t} {...rv(i + 2)}><Md text={t} inline /></li>)}
-              </ol>
-            </Slide>
+            <Chapter id="game" n={1} eyebrow={<>Fantacalcio, the auction and the <em>listone</em></>} title="The game" intro={<p className="lead">{prose(body(/^the game/i))}</p>}>
+              <ul className="facts">
+                {items(body(/^the game/i)).map((t, i) => {
+                  const { head, rest } = headed(t);
+                  return (
+                    <li key={t} className="fact" {...rv(i + 1)}>
+                      {head && <h3>{plain(head)}</h3>}
+                      <div className="fact__body"><Md text={rest} inline /></div>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="frame" {...rv(5)}>
+                <div className="frame__copy">
+                  <h3>Why an AI agent</h3>
+                  <p>{prose(body(/^the frame/i))}</p>
+                </div>
+                <ol className="flow">
+                  {items(body(/^the frame/i)).map((t) => {
+                    const { head, rest } = headed(t);
+                    return <li key={t}><strong>{head ? plain(head) : null}</strong><Md text={rest} inline /></li>;
+                  })}
+                </ol>
+              </div>
+            </Chapter>
 
-            <Slide id="harness" title="How the agent works" kicker="The harness: it thinks, OpenCode acts">
-              <p className="lead" {...rv(1)}>{prose(body(/^the harness/i))}</p>
-              <Harness parts={items(body(/^the harness/i))} />
-            </Slide>
-
-            <Slide id="question" title="The question" kicker="The plan I gave the agent: X, Y and Z">
-              <div className="split">
-                <div className="lede" {...rv(1)}><Md text={prose(body(/^the question/i))} /></div>
-                <ol className="xyz">
-                  {items(body(/^the question/i)).map((t, i) => {
+            <Chapter id="matchup" n={2} tone="pitch" eyebrow="The plan I gave the agent" title="The matchup" intro={<blockquote className="lede"><Md text={prose(body(/^the question/i))} /></blockquote>}>
+              <div className="versus" {...rv(1)}>
+                {subsections(body(/^line-ups/i)).map((t, i) => (
+                  <article key={t.heading} className={`team team--${i === 0 ? 'agent' : 'real'}`}>
+                    <header className="team__head"><span className="team__kit" aria-hidden="true" />{plain(t.heading)}</header>
+                    <ol className="team__list">{items(t.body).map((x) => <li key={x}><Md text={x} inline /></li>)}</ol>
+                  </article>
+                ))}
+                <span className="versus__vs" aria-hidden="true">VS</span>
+              </div>
+              <div className="split split--xyz">
+                <ol className="xyz" {...rv(2)}>
+                  {items(body(/^the question/i)).map((t) => {
                     const { key, text } = tagged(t);
                     return (
-                      <li key={t} {...rv(i + 2)}>
+                      <li key={t}>
                         <span className="xyz__k">{key}</span>
-                        <span>{text}</span>
+                        <span><Md text={text} inline /></span>
                       </li>
                     );
                   })}
                 </ol>
-              </div>
-            </Slide>
-
-            <Slide id="data" title="The pitch: six seasons of listone" kicker="What the agent could see" tone="pitch">
-              <p className="lead" {...rv(1)}>{prose(body(/^the data/i))}</p>
-              {sum ? (
-                <>
-                  <div className="stats">
-                    <div className="stat" {...rv(2)}><span className="stat__n"><CountUp to={sum.n_rows} /></span><span className="stat__l">player-seasons</span></div>
-                    <div className="stat" {...rv(3)}><span className="stat__n"><CountUp to={sum.n_players} /></span><span className="stat__l">players</span></div>
-                    <div className="stat" {...rv(4)}><span className="stat__n"><CountUp to={sum.seasons.length} /></span><span className="stat__l">seasons, {seasonLabel(sum.seasons[0])} to {seasonLabel(sum.seasons[sum.seasons.length - 1])}</span></div>
-                    <div className="stat" {...rv(5)}><span className="stat__n"><CountUp to={sum.share_zero_apps * 100} decimals={0} suffix="%" /></span><span className="stat__l">bought, then never played</span></div>
-                  </div>
-                  <ul className="squad" {...rv(6)}>
-                    {ROLES.map((r) => (
-                      <li key={r}>
-                        <RoleBadge role={r} size="lg" />
-                        <span className="squad__n">{sum.counts.reduce((a, c) => a + c[r], 0).toLocaleString('en-GB')}</span>
-                        <span className="squad__l">{ROLE_NAME[r]}</span>
-                      </li>
-                    ))}
+                <div className="rules" {...rv(3)}>
+                  <h3>The rules, fixed before any run</h3>
+                  <ul>
+                    {items(body(/^the rules/i)).map((t) => <li key={t}><Md text={t} inline /></li>)}
                   </ul>
-                </>
-              ) : <Empty>Data summary not exported.</Empty>}
-            </Slide>
-
-            <Slide id="lineup" title="Line-ups" kicker="The agent against the market price" tone="pitch">
-              <div className="teams">
-                {subsections(body(/^line-ups/i)).map((t, i) => (
-                  <article key={t.heading} className={`team team--${i === 0 ? 'agent' : 'real'}`} {...rv(i + 1)}>
-                    <header className="team__head"><span className="team__kit" aria-hidden="true" />{t.heading}</header>
-                    <ol className="team__list">{items(t.body).map((x) => <li key={x}><Md text={x} inline /></li>)}</ol>
-                  </article>
-                ))}
+                </div>
               </div>
-            </Slide>
+            </Chapter>
 
-            <Slide id="rules" title="The rules of the match" kicker="Fixed in the plan before any run">
-              <ol className="steps">
-                {items(body(/^the rules/i)).map((t, i) => <li key={t} {...rv(i + 1)}><Md text={t} inline /></li>)}
-              </ol>
-            </Slide>
+            <Chapter id="agent" n={3} eyebrow="The harness and the data" title="Meet the agent" intro={<p className="lead">{prose(body(/^the harness/i))}</p>}>
+              <div {...rv(1)}><Harness parts={items(body(/^the harness/i))} /></div>
+              <div className="pitchband" {...rv(2)}>
+                <h3>What it could see: six seasons of listone</h3>
+                <p>{prose(body(/^the data/i))}</p>
+                {sum ? (
+                  <>
+                    <div className="stats">
+                      <div className="stat"><span className="stat__n"><CountUp to={sum.n_rows} /></span><span className="stat__l">player-seasons</span></div>
+                      <div className="stat"><span className="stat__n"><CountUp to={sum.n_players} /></span><span className="stat__l">players</span></div>
+                      <div className="stat"><span className="stat__n"><CountUp to={sum.seasons.length} /></span><span className="stat__l">seasons, {seasonLabel(sum.seasons[0])} to {seasonLabel(sum.seasons[sum.seasons.length - 1])}</span></div>
+                      <div className="stat"><span className="stat__n"><CountUp to={sum.share_zero_apps * 100} decimals={0} suffix="%" /></span><span className="stat__l">bought, then never played</span></div>
+                    </div>
+                    <ul className="squad">
+                      {ROLES.map((r) => (
+                        <li key={r}>
+                          <RoleBadge role={r} size="lg" />
+                          <span className="squad__n">{sum.counts.reduce((a, c) => a + c[r], 0).toLocaleString('en-GB')}</span>
+                          <span className="squad__l">{ROLE_NAME[r]}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : <Empty>Data summary not exported.</Empty>}
+              </div>
+            </Chapter>
 
-            <Slide id="matches" title="Three seasons, three matches" kicker="Real points of each squad" tone="pitch">
+            <Chapter id="call" n={4} tone="paper2" eyebrow="Before kick-off" title="My expectation, your call">
+              <div className="split split--call">
+                <ol className="expect" {...rv(1)}>
+                  {prose(body(/^the expectation/i)).split(/\n\s*\n/).map((t) => <li key={t}><Md text={t} inline /></li>)}
+                </ol>
+                <div className="call__wrap" {...rv(2)}><YourCall call={call} onCall={setCall} /></div>
+              </div>
+            </Chapter>
+
+            <Chapter id="result" n={5} tone="pitch" eyebrow="Real points of each squad" title="The result" intro={<p className="lead">The agent won two seasons of three. The referee asks a harder question: could chance alone do that?</p>}>
               {auction ? (
                 <>
-                  <div {...rv(2)}><SeasonsChart squads={auction.result.summary} random={auction.result.random} /></div>
+                  <div {...rv(1)}><SeasonsChart squads={auction.result.summary} random={auction.result.random} /></div>
+                  <Decision auction={auction} text={prose(body(/^the decision/i))} call={call} onReset={() => setCall(null)} />
                 </>
               ) : <Empty>The auction results are not exported.</Empty>}
-            </Slide>
+            </Chapter>
 
-            <Slide id="decision" title="The referee’s decision" kicker="Agent vs the real results: seasons, total, luck">
-              {auction ? <Decision auction={auction} text={prose(body(/^the decision/i))} /> : <Empty>The auction results are not exported.</Empty>}
-            </Slide>
-
-            <Slide id="bets" title="Where the points came from" kicker="Where the agent found points">
-              <div className="lead" {...rv(1)}><Md text={prose(body(/^where the points/i))} /></div>
+            <Chapter id="breakdown" n={6} eyebrow="Where the points came from" title="Inside the score" intro={<div className="lead"><Md text={prose(body(/^where the points/i))} /></div>}>
               {auction ? (
                 <>
-                  <Bets auction={auction} />
-                  <div {...rv(5)}><RoleChart rows={auction.byRole.filter((r) => r.strategy !== 'hindsight')} /></div>
+                  <div {...rv(1)}><SeasonBreakdown auction={auction} /></div>
+                  <div className="split split--role">
+                    <div {...rv(2)}>
+                      <h3 className="minihead">By role</h3>
+                      <div className="lead lead--sm"><Md text={prose(body(/^by role/i))} /></div>
+                    </div>
+                    <div {...rv(3)}><RoleChart rows={auction.byRole.filter((r) => r.strategy === 'agent' || r.strategy === 'listone')} /></div>
+                  </div>
+                  <div className="note" {...rv(4)}>
+                    <h3 className="minihead">Player by player</h3>
+                    <Md text={prose(body(/^player by player/i))} />
+                  </div>
                 </>
               ) : <Empty>The auction results are not exported.</Empty>}
-            </Slide>
+            </Chapter>
 
-            <Slide id="players" title="Player by player" kicker="Every player it valued, against the real season" tone="pitch">
-              <div className="lead" {...rv(1)}><Md text={prose(body(/^player by player/i))} /></div>
-              {auction ? <Players auction={auction} /> : <Empty>The auction results are not exported.</Empty>}
-            </Slide>
-
-            <Slide id="play" title="How the agent played" kicker="The agent at work, one fresh session per season">
-              <div className="teams teams--3">
-                {subsections(body(/^how the agent played/i)).map((t, i) => (
-                  <article key={t.heading} className="team team--agent" {...rv(i + 1)}>
-                    <header className="team__head"><span className="team__kit" aria-hidden="true" />{t.heading}</header>
-                    <ol className="team__list">{items(t.body).map((x) => <li key={x}><Md text={x} inline /></li>)}</ol>
-                  </article>
-                ))}
+            <Chapter id="review" n={7} tone="night" eyebrow="How it played, what was checked, what went wrong" title="Post-match review">
+              <div {...rv(1)}>
+                <Tabs
+                  label="Post-match review"
+                  tone="dark"
+                  tabs={[
+                    {
+                      id: 'play',
+                      label: 'How it played',
+                      panel: (
+                        <>
+                          <p className="lead">{prose(body(/^how the agent played/i)?.split(/^### /m)[0] ?? null)}</p>
+                          <div className="teams teams--3">
+                            {subsections(body(/^how the agent played/i)).map((t) => (
+                              <article key={t.heading} className="team team--agent">
+                                <header className="team__head"><span className="team__kit" aria-hidden="true" />{plain(t.heading)}</header>
+                                <ol className="team__list">{items(t.body).map((x) => <li key={x}><Md text={x} inline /></li>)}</ol>
+                              </article>
+                            ))}
+                          </div>
+                        </>
+                      ),
+                    },
+                    {
+                      id: 'var',
+                      label: <>VAR check <span className="tabs__badge">{items(body(/^var check/i)).length}</span></>,
+                      panel: (
+                        <>
+                          <p className="lead">{prose(body(/^var check/i))}</p>
+                          <ol className="checks checks--var">
+                            {items(body(/^var check/i)).map((t, i) => {
+                              const m = t.match(/^(ok|no|mid):\s*(.*)$/);
+                              const v = m?.[1] ?? 'mid';
+                              return (
+                                <li key={t} className={`check check--${v}`} style={{ '--i': i } as CSSProperties}>
+                                  <span className="check__stamp">{STAMP[v]}</span>
+                                  <div className="check__claim"><Md text={m?.[2] ?? t} inline /></div>
+                                </li>
+                              );
+                            })}
+                          </ol>
+                        </>
+                      ),
+                    },
+                    {
+                      id: 'cards',
+                      label: <>Cards <span className="tabs__badge">{items(body(/^what went wrong/i)).length}</span></>,
+                      panel: (
+                        <>
+                          <div className="cards">
+                            {items(body(/^what went wrong/i)).map((t, i) => {
+                              const { key, flag, text } = tagged(t);
+                              return (
+                                <article key={t} className={`ref ref--${flag ?? 'yellow'}`} style={{ '--i': i } as CSSProperties}>
+                                  <span className="ref__card" aria-hidden="true" />
+                                  <span className="ref__id">{key}<span className="visually-hidden">, {flag} card</span></span>
+                                  <Md text={text} inline />
+                                </article>
+                              );
+                            })}
+                          </div>
+                          <ul className="cards__key">
+                            <li><span className="ref__card ref__card--yellow" aria-hidden="true" />Yellow: weakness</li>
+                          </ul>
+                        </>
+                      ),
+                    },
+                  ]}
+                />
               </div>
-            </Slide>
+            </Chapter>
 
-            <Slide id="var" title="VAR check: was the match clean?" kicker="Verification: its output tested, not accepted" tone="night">
-              <ol className="checks checks--var">
-                {items(body(/^var check/i)).map((t, i) => {
-                  const m = t.match(/^(ok|no|mid):\s*(.*)$/);
-                  const v = m?.[1] ?? 'mid';
-                  return (
-                    <li key={t} className={`check check--${v}`} {...rv(i + 2)}>
-                      <span className="check__stamp">{STAMP[v]}</span>
-                      <div><p className="check__claim">{m?.[2] ?? t}</p></div>
-                    </li>
-                  );
-                })}
-              </ol>
-            </Slide>
-
-            <Slide id="wrong" title="Cards" kicker="Reflection: what went wrong, and why" tone="night">
-              <div className="cards">
-                {items(body(/^what went wrong/i)).map((t, i) => {
-                  const { key, flag, text } = tagged(t);
-                  return (
-                    <article key={t} className={`ref ref--${flag ?? 'yellow'}`} {...rv(i + 1)}>
-                      <span className="ref__card" aria-hidden="true" />
-                      <span className="ref__id">{key}<span className="visually-hidden">, {flag} card</span></span>
-                      <p>{text}</p>
-                    </article>
-                  );
-                })}
-              </div>
-              <ul className="cards__key" {...rv(8)}>
-                <li><span className="ref__card ref__card--yellow" aria-hidden="true" />Yellow: weakness</li>
-                <li><span className="ref__card ref__card--red" aria-hidden="true" />Red: would have changed the result</li>
-                <li>M agent, R me</li>
-              </ul>
-            </Slide>
-
-            <Slide id="fulltime" title="Full time: what to trust" kicker="Relying on the agent next time" tone="pitch">
+            <Chapter id="takeaways" n={8} tone="paper" eyebrow="What to trust, what I take to my auction, what comes next" title="Full time" intro={<p className="lead">{prose(body(/^full time/i))}</p>}>
               <div className="verdicts">
                 {(['trust', 'check', 'distrust'] as const).map((k, i) => (
                   <article key={k} className={`verdict verdict--${k}`} {...rv(i + 1)}>
                     <h3>{k === 'trust' ? 'Trust' : k === 'check' ? 'Check every time' : 'Do not trust'}</h3>
                     <ul>
-                      {items(body(/^full time/i)).filter((t) => t.startsWith(`${k}:`)).map((t) => <li key={t}>{t.slice(k.length + 1).trim()}</li>)}
+                      {items(body(/^full time/i)).filter((t) => t.startsWith(`${k}:`)).map((t) => <li key={t}><Md text={t.slice(k.length + 1).trim()} inline /></li>)}
                     </ul>
                   </article>
                 ))}
               </div>
-            </Slide>
-
-            <Slide id="auction" title="For my auction" kicker="What I take to my auction">
-              <ol className="tips">
-                {items(body(/^for my auction/i)).map((t, i) => <li key={t} {...rv(i + 1)}><Md text={t} inline /></li>)}
-              </ol>
-            </Slide>
+              <div className="cheat" {...rv(4)}>
+                <div className="cheat__head">
+                  <h3>For my auction</h3>
+                  <p>{prose(body(/^for my auction/i))}</p>
+                </div>
+                <ol className="tips">
+                  {items(body(/^for my auction/i)).map((t) => <li key={t}><Md text={t} inline /></li>)}
+                </ol>
+              </div>
+              <div className="cheat cheat--next" {...rv(5)}>
+                <div className="cheat__head">
+                  <h3>Next challenge</h3>
+                  <p>{prose(body(/^next challenge/i))}</p>
+                </div>
+                <ul className="next">
+                  {items(body(/^next challenge/i)).map((t) => <li key={t}><Md text={t} inline /></li>)}
+                </ul>
+              </div>
+            </Chapter>
 
             <section className="appendix" id="appendix" aria-labelledby="appendix-h">
               <div className="container">
                 <h2 id="appendix-h">Appendix: the full evidence</h2>
+                <p className="appendix__intro">Every chapter above comes from these files. Open one to read it in full.</p>
+
+                <h3 className="appendix__group">The setup</h3>
                 <details>
-                  <summary>How the agent built its values, season by season</summary>
+                  <summary>The plan <span className="appendix__what">question, design and win/draw rule, fixed before any run, with a dated change log</span></summary>
+                  {data.reports.plan ? <Md text={data.reports.plan} /> : <Empty>Not exported.</Empty>}
+                </details>
+                <details>
+                  <summary>What the agent received <span className="appendix__what">the task and its standing rules (AGENTS.md)</span></summary>
+                  {data.reports.task && <Md text={data.reports.task} />}
+                  {data.reports.rules && <Md text={data.reports.rules} />}
+                </details>
+
+                <h3 className="appendix__group">Analysis</h3>
+                <details>
+                  <summary>The agent’s method, season by season <span className="appendix__what">in its own words, with every choice it made without asking</span></summary>
                   {auction && auction.runs.length > 0 ? auction.runs.map((r) => (
                     <div key={r.run_id} className="answer">
                       <h3>{seasonLabel(r.season)} <span className="answer__mode">{r.model}, {r.coverage?.predicted ?? 'n/a'} of {r.coverage?.auction_players ?? 'n/a'} players valued</span></h3>
@@ -454,53 +557,22 @@ export default function App() {
                   )) : <Empty>Not exported.</Empty>}
                 </details>
                 <details>
-                  <summary>How the agent’s results compare with the real results</summary>
+                  <summary>The agent against the real results <span className="appendix__what">squads, luck, player-level accuracy, roles, overconfidence, power, the replication, the overall answer and next steps</span></summary>
                   {data.reports.why_different ? <Md text={data.reports.why_different} /> : <Empty>Not exported.</Empty>}
                 </details>
+
+                <h3 className="appendix__group">Reflection</h3>
                 <details>
-                  <summary>Where the agent went wrong, and how I found out</summary>
+                  <summary>What went wrong, and how I found out <span className="appendix__what">the agent’s errors (M01–M03) and process issues (P01–P05)</span></summary>
                   {data.reports.mistakes ? <Md text={data.reports.mistakes} /> : <Empty>Not exported.</Empty>}
                 </details>
+
+                <h3 className="appendix__group">Verification</h3>
                 <details>
-                  <summary>Session notes, written while the agent ran</summary>
+                  <summary>Session notes <span className="appendix__what">written while each agent ran: what it did, every scan, every answer I gave it</span></summary>
                   {data.reports.observations ? <Md text={data.reports.observations} /> : <Empty>Not exported.</Empty>}
                 </details>
-                <details>
-                  <summary>The plan, fixed before the results</summary>
-                  {data.reports.plan ? <Md text={data.reports.plan} /> : <Empty>Not exported.</Empty>}
-                </details>
-                <details>
-                  <summary>The task and the rules, as the agent received them</summary>
-                  {data.reports.task && <Md text={data.reports.task} />}
-                  {data.reports.rules && <Md text={data.reports.rules} />}
-                </details>
-                <h2 className="appendix__sub">Round 1: the first question</h2>
-                <details>
-                  <summary>Round 1 in one page: forecast, analysis, real answer, cards</summary>
-                  <Round1 data={data} body={body} />
-                </details>
-                <details>
-                  <summary>Round 1: the agent’s own answers, run by run</summary>
-                  {data.agents.map((a, i) => (
-                    <div key={a.run.run_id} className="answer">
-                      <h3>Analysis run {i + 1} <span className="answer__mode">{a.run.mode}</span></h3>
-                      <p>{a.findings.answer}</p>
-                      <h4>Choices it made on its own</h4>
-                      <ul>{a.findings.choices_made.map((c) => <li key={c}>{c}</li>)}</ul>
-                    </div>
-                  ))}
-                  {data.forecasts.map((f) => (
-                    <div key={f.run_id} className="answer">
-                      <h3>Forecast {seasonLabel(f.season)}</h3>
-                      <p>{f.overall_reasoning}</p>
-                    </div>
-                  ))}
-                </details>
-                <details>
-                  <summary>Round 1: the plan and the task</summary>
-                  {data.reports.plan_round1 ? <Md text={data.reports.plan_round1} /> : <Empty>Not exported.</Empty>}
-                  {data.reports.task_round1 && <Md text={data.reports.task_round1} />}
-                </details>
+
               </div>
             </section>
           </>

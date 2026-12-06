@@ -24,7 +24,7 @@ export function SeasonsChart({ squads, random }: { squads: AuctionSquad[]; rando
     <figure className="chart">
       <div className="legend" aria-hidden="true">
         <span className="legend__item"><i className="dot dot--b" />Agent</span>
-        <span className="legend__item"><i className="dot dot--a" />Listone</span>
+        <span className="legend__item"><i className="dot dot--a" /><em>Listone</em></span>
         <span className="legend__item"><i className="swatch swatch--tick" />Best possible</span>
         <span className="legend__item"><i className="swatch swatch--band" />Random squads (90%)</span>
       </div>
@@ -59,8 +59,8 @@ export function SeasonsChart({ squads, random }: { squads: AuctionSquad[]; rando
                   <circle className="mark mark--b" cx={x(a.real_points)} cy={cy} r={9} />
                   <text className="label label--sm" x={x(a.real_points)} y={cy - 18} textAnchor="middle">{int(a.real_points)}</text>
                   <text className="label label--sm label--muted" x={x(l.real_points)} y={cy + 30} textAnchor="middle">{int(l.real_points)}</text>
-                  <text className="gap" x={W - M.r + 20} y={cy - 2} dominantBaseline="middle">{signed(gap, 0)}</text>
-                  <text className="axis" x={W - M.r + 20} y={cy + 20} dominantBaseline="middle">{gap >= 0 ? 'agent' : 'listone'}</text>
+                  <text className={`gap gap--${gap >= 0 ? 'win' : 'loss'}`} x={W - M.r + 20} y={cy - 2} dominantBaseline="middle">{signed(gap, 0)}</text>
+                  <text className={`axis gap-note gap--${gap >= 0 ? 'win' : 'loss'}`} x={W - M.r + 20} y={cy + 20} dominantBaseline="middle">{gap >= 0 ? 'agent wins' : 'agent loses'}</text>
                   <rect
                     className="hit"
                     x={0}
@@ -73,7 +73,7 @@ export function SeasonsChart({ squads, random }: { squads: AuctionSquad[]; rando
                       <>
                         <strong>{seasonLabel(s)}</strong>
                         <span>Agent squad: {int(a.real_points)} points</span>
-                        <span>Listone squad: {int(l.real_points)} points</span>
+                        <span><em>Listone</em> squad: {int(l.real_points)} points</span>
                         <span>Best squad possible: {int(h.real_points)}</span>
                         <span>Random squads: {int(r.p5)} to {int(r.p95)}</span>
                       </>,

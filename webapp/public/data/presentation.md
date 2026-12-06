@@ -1,6 +1,15 @@
 # Presentation: one slide per section
 
-> Short text for each slide of the results page (`webapp/`), told as a match: the agent's squad against the listone's, with the real season as referee. The full evidence stays in `observations.md`, `common/plan.md` and the round-1 reports (the page's appendix). Sections whose heading starts with "Round 1" feed the appendix.
+> Short text for each slide of the results page (`webapp/`), told as a match: the agent's squad against the *listone*'s, with the real season as referee. The full evidence stays in `observations.md`, `common/plan.md` and the round-1 reports (the page's appendix).
+
+## The game
+
+Fantacalcio is fantasy football on Serie A, played in leagues of friends. Each manager owns a squad of real players and scores the points they earn on the pitch.
+
+- **The points:** every match a player who plays enough gets a vote plus bonuses and maluses: +3 a goal, +1 an assist, −0.5 a yellow card; goalkeepers −1 per goal conceded. Season points = fantamedia × games with a vote.
+- **The auction:** in August each manager buys 25 players (3 P, 8 D, 8 C, 6 A) with 500 credits.
+- **The *listone*:** fantacalcio.it's price list. Every player has an initial price, set before the season: the market's view of what he is worth.
+- **The edge:** a player who scores more than his price implies is a bargain. Finding the mispriced players is what the auction is about.
 
 ## The frame
 
@@ -12,21 +21,20 @@ AI agents now do analysis work on their own. I put one to work on my Fantacalcio
 
 ## The harness
 
-The model alone only writes text. OpenCode, the harness around it, lets it act.
+An AI model on its own can only write text. OpenCode is the program around it (the harness): it shows the model my files, runs the commands the model asks for, and gives it back the output. That loop turns a model into an agent.
 
-- context: OpenCode's system prompt, my rules (AGENTS.md), the task, earlier results
-- model: DeepSeek decides the next step
-- tools: Lists files, runs Python, writes files
-- plan: Plan proposes, Build acts
-- sandbox: A copy of its folder only, no web
+- context: OpenCode's own instructions, my rules (AGENTS.md), the task (task.md), the data description, and the output of every step so far
+- model: DeepSeek V4.1 Flash Free reads all of it and decides the next step: which file to open, which code to write
+- tools: OpenCode carries the step out: lists files, writes Python scripts in its workspace, runs them
+- sandbox: The agent works in a sandbox: a closed folder holding only its task, rules and data. It cannot see the rest of my computer or use the web.
 
 ## The question
 
-Does the agent's squad score more real points than one bought on the listone price alone?
+Does the agent's squad score more real points than one bought on the *listone* price alone? In other words: can it find the players the price gets wrong?
 
-- X: a 25-player auction squad
-- Y: me, a Fantacalcio manager
-- Z: the agent's value for every player
+- X: **The product:** an auction squad of 25 players (3 P, 8 D, 8 C, 6 A), bought with 500 credits, each player at his *listone* price.
+- Y: **The customer:** me, a Fantacalcio manager before the August auction, who wants the squad that scores the most fantasy points over the season.
+- Z: **The features:** the agent's predicted season points for every player on the *listone*, built only from what is known in August (past seasons and the price). My code then buys the squad with the most predicted points.
 
 ## The data
 
@@ -36,113 +44,115 @@ Six seasons of official fantacalcio.it data: price, last season's statistics, fa
 
 ### The agent
 - Learns from past seasons, **never sees the one it predicts**
-- Values every player on the listone
+- Values every player on the *listone*
 - One fresh session per season
 
-### The listone
+### The *listone*
 - The price alone
 - "Expensive means better"
 - Fitted on the same past seasons
 
 ## The rules
 
-- **Same budget.** 500 credits; 3 P, 8 D, 8 C, 6 A at listone prices.
+- **Same budget.** 500 credits; 3 P, 8 D, 8 C, 6 A at *listone* prices.
 - **Same buyer.** One program buys the squad with the most predicted points.
-- **Score: real points.** Win 2 of 3 seasons and the total, by more than luck.
+- **A simplified auction.** Every player costs his *listone* price; no rival managers bid prices up. Both squads face the same prices, so the comparison is fair, but a real auction is not tested.
+
+## The expectation
+
+The *listone* price usually contains a lot of information, like prices in a market, and it should already reflect the past season, so **I expected the agent's results not to differ much from it**. However, the agent is free to interpret the data and choose the strategy it thinks best to find patterns and mismatches and take advantage of them, so over the seasons its score could differ by finding new tactics.
+
+Since this kind of data is not very present in its training distribution, I expected it **not to be biased, and to follow only the data in the dataset**.
+
+I thought it could **struggle with things that are real in football**: performances that are not deterministic, the expected growth of young players, a transfer to a new team, the effect of playing for a big club, the risk of injuries. A normal fanta manager weighs all of these when choosing a player. Here the data held none of them (no age, club, transfer or injury), so the agent could not use them.
 
 ## Three matches
 
 ## The decision
 
-Two random squads usually differ by 713 points over three seasons: a smaller lead is luck. A tighter check, reshuffling only the 74 players the two squads do not share, agrees: +346 is within luck (p = 0.51).
+Pick two squads blindly, with the same rules: over three seasons one usually beats the other by about 713 points, by chance alone. So to show skill, the agent had to beat the *listone* by more than 713. It won by 346, less than chance alone gives, so the plan calls it a draw.
 
 ## Where the points came from
 
-Half of each squad is the same players. The agent's lead is in **midfield**, every season, but tested it is not more than luck once four roles are compared (p = 0.037, bar 0.0125), and part of it is extra credits spent there. A hint, not a finding.
+About half the players are in both squads, so they score the same for both and cancel out. **The whole gap comes from the players only one squad bought.**
+
+## By role
+
+By role, the agent's lead is all in **midfield**: +615 points over three seasons, ahead in every season, while it is slightly behind in the other roles. But I noticed midfield only after seeing the numbers, and part of the lead is extra credits the agent spent there. Checked against luck with four roles compared, it does not pass (p = 0.037, bar 0.0125). A place to look next season, not a finding.
 
 ## Player by player
 
-Per player, the agent is slightly but really closer to the real points than the price alone: 2.1 points on an error of about 56 (p = 0.0002). Real, but under 4%: too small to show in three seasons of squads, which could only detect an edge of about 11%.
+For every player on the *listone*, two guesses of his season points were compared with what he really scored: the agent's, and one from the price alone. The price-only guess missed by about 57 points per player on average; **the agent's guess was 2.1 points closer**. Too consistent to be luck (p = 0.0002), but small: under 4% of the miss. An edge that small cannot show in three seasons of squads, which could only detect one of about 11%.
 
 ## How the agent played
 
+Same task, same kind of data, a fresh session each season: three different models, and no question asked. In every season its values stayed close to the price.
+
 ### 2023/24
 - One ridge regression, all past seasons
+- Used: price, last season's stats, games × fantamedia
 - Tested by building past squads
+- Values follow the price: correlation 0.81 to 0.93 by role
 - 26 calls, 4 minutes
 
 ### 2024/25
 - A model per role, recent seasons weighted more
+- Used: price, last season, and 2 to 4 seasons back
 - Tested by building past squads
+- Values follow the price: correlation 0.76 to 0.91 by role
 - 30 calls, 4 minutes
 
 ### 2025/26
 - One ridge regression, last three seasons
+- Used: price and last season's stats; price terms weigh most
 - Tested on prediction error only
+- Values follow the price: correlation 0.82 to 0.92 by role
 - 36 calls, 6 minutes
 
 ## VAR check
 
-- ok: Every player valued once: 357 / 349 / 362
-- ok: Its code, run again, gives identical predictions
-- ok: Its reported price correlations recomputed: match in all 12 cells
-- ok: 2025/26 rerun in a fresh session: as accurate, still beat the listone
-- ok: Stayed in its sandbox, no web
-- ok: My code built and scored every squad
-- no: Printed raw data rows in 2 of 4 runs
-- mid: Never used Plan mode (OpenCode started in Build)
+Nothing the agent produced was taken on trust. Each line says what I checked, how, and what I found.
+
+- ok: **The squads are not its own.** My code built and scored every squad from its values, with the same rules for every squad; the referee is the real season.
+- ok: **Complete output.** Schema checked: every player valued exactly once (357 / 349 / 362), right season, right model name.
+- ok: **Reproducible.** Each run's script re-run on a fresh copy of its data: identical predictions in 4 of 4 runs.
+- ok: **Its own claims hold.** The price correlations it reported, recomputed from its values: match in all 12 season × role cells.
+- ok: **No leak.** Its data holds no outcome of the season it predicts; every transcript scanned: no path outside its folder, no web call.
+- ok: **Same season, fresh session.** 2025/26 run again: a different model, but values correlated 0.97, as accurate, and it still beat the *listone*.
+- no: **A rule broken.** The transcript scan found raw data rows printed in 2 of 4 runs (rule 9).
+- mid: **Protocol.** Plan mode never used: OpenCode started every run in Build.
 
 ## What went wrong
 
-- M07 [yellow]: Raw rows printed despite rule 9: a written rule is not a barrier.
-- M08 [yellow]: Squad overrated by 84 to 356 points, though not the league: it buys the players it overestimates.
-- M09 [yellow]: Each session built a different model; rerun on 2025/26, valuations agreed (0.97) but the squad shared only 18 of 25.
-- R01 [red]: Mine: first scored it a win, before applying the plan's draw rule.
-- R02 [yellow]: Mine: fixed the rule without a power calculation; three seasons could only detect an 11% edge.
+- M01 [yellow]: It printed raw data rows in 2 of 4 runs, though rule 9 forbids it. **Next time:** a written rule is not a barrier; block it in the harness.
+- M02 [yellow]: Every season it expected its own squad to score more than it did (by 84 to 356 points): the optimiser buys the players it overestimates. And it gave one number per player, with no uncertainty, though football is not deterministic. **Next time:** never trust its own estimate of its squad, and ask for a range per player, not one number.
+- M03 [yellow]: Each session built a different model. Rerun on 2025/26: almost the same values (correlation 0.97), but 7 of 25 players changed (28%), and the score could plausibly differ by as much as the agent's whole lead. **Next time:** run it several times, or fix the analysis step by step.
 
 ## Full time
 
-- trust: Let it build and run the models.
-- trust: Let it document its own choices.
-- check: Judge its picks only against the real season.
-- check: Block forbidden actions in the harness, then scan.
-- check: Size the test before running it.
-- distrust: A single session as the answer.
-- distrust: A lead smaller than luck.
+What this project says about relying on an agent like this next time.
+
+- trust: **Its computation, earned by checking.** Its code, run again, gave identical predictions in 4 of 4 runs, and the figures it reported matched my recomputation in 12 of 12 cells.
+- check: **Its judgement.** It only sees the data: injuries, transfers and form are outside it, though they can change a player's season completely, and it gave no uncertainty (M02).
+- check: **Its picks, only against the real season.** It overrated its own squad every season (M02).
+- check: **The rules, in the harness.** It broke a written rule in 2 of 4 runs (M01): block it, then scan the transcript.
+- distrust: **Leaving it free to choose.** Every session read the data and built the model differently (M03). If the problem stays the same, write the analysis step by step.
+- distrust: **One session as the answer.** A fresh session changed 28% of the squad: run several and see whether one is an outlier.
+- distrust: **Player accuracy as the squad answer.** Better on single players tells a lot about the agent, but does not automatically make a better squad.
 
 ## For my auction
 
-- Trust the listone price: it already beats 99% of random squads.
-- Last season's statistics, games played above all, add a little: real per player, too small to see in a squad.
-- Midfield is a place to look next season, not a rule.
+What I take to my own auction next August.
 
-## Round 1: the question
+- **Start from the *listone* price.** A squad bought on price alone beat at least 99% of 1,000 random squads, every season.
+- **Then look at games played last season.** It is the one statistic the price under-weights (round 1), and the agent used it in every run. The gain is real per player, but small.
+- **Use the agent as a second opinion, not an oracle.** Its values were slightly closer than the price (2.1 points per player), but its squad's lead was within luck and it overrated its own picks.
+- **Midfield is a place to look, not a rule.** The agent's lead came from midfield every season, but I found that pattern after the fact.
 
-Before the auction test, the agent answered a first question: does last season tell me anything the price does not already know? Per role and price tier, do players score more or less than their price predicts?
+## Next challenge
 
-## Round 1: first half
+Fix these problems and move closer to a real auction.
 
-Before seeing any data, the agent forecast how much the price explains, which statistics matter beyond it, and how each role and price tier would do. It knew the direction of the main effect, not its size, nor which statistics matter.
-
-## Round 1: second half
-
-With the data and the exact specification, both analysis runs reproduced the real result exactly: every coefficient, R², residual and count. The only differences are p-values and intervals, from a convention my task left open and the agent chose and disclosed.
-
-## Round 1: the real answer
-
-- The price explains about a fifth of a season's fantasy points; last season adds only **+0.014** of R² out of sample, and the interval includes zero.
-- The one thing the price under-weights is **games played last season**: positive in every role.
-- No role or price tier scores more or less than its price predicts once 12 comparisons are corrected for.
-
-## Round 1: VAR check
-
-Two calculations that follow the same specification can be wrong together. So every claim was also reviewed on the raw fantacalcio.it files, with plain averages: players at the same role, price tier and season.
-
-## Round 1: what went wrong
-
-- M01 [yellow]: Forecast that the price explains half the points; it explains a fifth.
-- M02 [yellow]: Forecast that last season's fantamedia and goals clearly matter beyond the price; goals do not, fantamedia only weakly. More confident than accurate.
-- M03 [red]: Tried to hand its forecast back to me as a multiple-choice question.
-- M04 [red]: Listed the project folder outside its sandbox; fixed before the analysis runs.
-- M05 [red]: Read its own table backwards and pointed the manager to an overpriced cell; the next run read it right.
-- M06 [yellow]: Wrote the wrong model name, twice, in two different ways.
+- **More about the players:** new arrivals, also from other leagues, their teams, transfers and injuries.
+- **A real auction:** several managers bidding, prices rising above the *listone*. A volatile setting where every choice has to anticipate the others: it could be where an agent like this helps most.
+- **Steer it, then repeat it:** a step-by-step run used as the plan for the next, many runs in parallel, and other models to see whether one finds an edge the others miss.
