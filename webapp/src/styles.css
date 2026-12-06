@@ -326,7 +326,7 @@ html.js [data-rv]:not(.is-in) { opacity: 0; transform: translateY(24px); }
 .decision { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
 .decision__scores { display: grid; gap: var(--space-md); }
 .decision__scores .match { max-width: none; }
-.decision__scores .match__val { font-size: clamp(1.5rem, 2.3vw, 2.2rem); padding: var(--space-xs) var(--space-sm); min-width: 0; }
+.decision__scores .match__val { font-size: clamp(1.5rem, 2.3vw, 2.2rem); padding: var(--space-xs) var(--space-sm); min-width: 0; white-space: nowrap; }
 .decision__scores .match__team { font-size: var(--text-lg); }
 .decision__scores .match__teams { gap: var(--space-sm); }
 .decision__luck { display: grid; gap: var(--space-md); padding: var(--space-lg); background: var(--color-chalk); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }

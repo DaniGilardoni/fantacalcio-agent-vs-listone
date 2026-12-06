@@ -4,9 +4,44 @@
 
 > **How this was made:** the questions, design decisions, sessions and answers given to the agent are the student's. DeepSeek V4.1 Flash Free was the evaluated model given the anonymised experimental input data. Scripts and reports outside the evaluated agent sessions were never shown to the agent.
 
-## Start here: reading the submission without running software
+## Start here: open the web app
 
-The submission is readable as UTF-8 Markdown, CSV and JSON. The website is an optional presentation; no browser, dependency installation or model call is needed to evaluate the saved evidence.
+The quickest way to see the analysis is the **web app**: an interactive walk-through of the auction test, with the three seasons, the squads, the verdict, the charts and the lessons, in the order of a match. It runs on your computer and reads results that are already in the repository; it computes nothing and calls no model.
+
+**To open it** (about two minutes, the first time):
+
+1. Install [Node.js](https://nodejs.org) version 18 or later (the LTS installer is fine).
+2. Get the repository: on GitHub, **Code → Download ZIP** and unzip it, or `git clone` it.
+3. Open a terminal in the project folder and run:
+
+   ```bash
+   cd webapp
+   npm install      # first time only
+   npm run dev
+   ```
+
+4. Open **<http://localhost:5173>** in a browser. Stop it with `Ctrl+C` in the terminal.
+
+**What is in it** (menu at the top, read left to right):
+
+| Section | What it shows |
+|---|---|
+| The game | Fantacalcio, the *listone* and the auction, in brief |
+| The matchup | The test: the agent's squad against the price-only squad, three seasons |
+| The agent | The harness (OpenCode), the model and the data it was given |
+| Your call | My expectation before the runs; guess the result before seeing it |
+| The result | Real points of each squad, season by season, and the verdict: a draw under the plan's rule |
+| Inside the score | Where the gap came from: contested players, accuracy player by player, roles |
+| Post-match | How the agent played, what I checked, and what went wrong |
+| Takeaways | What to trust, and what I would take to a real auction |
+| Next challenge | What to fix, and the real test: a live auction |
+| Evidence | The full reports, at the bottom of the page |
+
+The web app covers the auction test, the main study. Round 1, the earlier study, is in the reports' appendices.
+
+## Or read the reports directly
+
+Everything in the web app is also readable as plain Markdown, CSV and JSON, with no software:
 
 1. Read the [brief as plain text](common/brief/Individual-AI-Project-Brief.txt), extracted from the original PDF.
 2. Read the [main findings](results/report/why_different.md), then the [reflection](results/report/mistakes.md). Their appendices contain the earlier study, not additional auction seasons.
@@ -119,15 +154,7 @@ The earlier version of this project (telecom churn) is not included; it is kept 
 
 ## 4. To only view the results
 
-No Python needed. Install [Node.js](https://nodejs.org) (≥ 18), then:
-
-```bash
-cd webapp
-npm install
-npm run dev        # open the printed http://localhost address
-```
-
-The results are already committed as aggregates in `webapp/public/data/`.
+See [Start here: open the web app](#start-here-open-the-web-app). No Python needed; the results are already committed as aggregates in `webapp/public/data/`.
 
 ## 5. To reproduce computations or collect new runs
 

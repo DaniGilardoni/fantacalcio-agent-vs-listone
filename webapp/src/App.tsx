@@ -117,7 +117,7 @@ function Decision({ auction, text, call, onReset }: { auction: Auction; text: st
     <div className="decision">
       <div className="decision__scores" {...rv(1)}>
         <MatchScore minute="Seasons won" home="Agent" away="Listone" agent={String(v.agent_wins)} real={String(v.seasons_compared - v.agent_wins)} verdict="two of three" ok />
-        <MatchScore minute="Real points, three seasons" home="Agent" away="Listone" agent={fmt(tot('agent'), 2)} real={fmt(tot('listone'), 2)} verdict="draw under the rule" ok={null} />
+        <MatchScore minute="Real points, three seasons" home="Agent" away="Listone" agent={fmt(tot('agent'), 0)} real={fmt(tot('listone'), 0)} verdict="draw under the rule" ok={null} />
       </div>
       <div className="decision__luck" {...rv(2)}>
         <h3>The project's draw threshold</h3>
